@@ -7,7 +7,7 @@ export default function About() {
       <section className="grid border-t border-ink/20 md:min-h-[80vh] md:grid-cols-12">
         <div className="relative order-1 min-h-[52vh] overflow-hidden bg-paper-2 md:order-2 md:col-span-7 md:min-h-[80vh]">
           <img
-            src="/images/about-mpho-hero-slim.jpg"
+            src="/images/about-mpho-hero-16x9-detail.jpg"
             alt="A man in a dark suit seated against a light studio background"
             className="img-mono absolute inset-0 h-full w-full object-cover object-[center_12%]"
           />
