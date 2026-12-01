@@ -4,14 +4,20 @@ export default function About() {
   return (
     <>
       {/* ABOUT HERO */}
-      <section className="relative min-h-[80vh] border-t border-ink/20">
-        <img src="/images/wan2.7-image-pro_a_create_an_accurate_i.jpg" alt="Mpho Madikwane" className="img-mono absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/20 to-transparent" />
-        <div className="relative z-10 flex min-h-[80vh] flex-col justify-end px-6 pb-12 pt-28 md:px-12 md:pb-16 md:pt-36">
-          <div className="mx-auto max-w-[1600px] w-full">
-            <p className="eyebrow text-paper/70">About Mpho Madikwane</p>
-            <h1 className="display mt-4 text-6xl text-paper md:text-[10vw] md:leading-[0.85]">Social-science rooted. Community-connected. Evidence-led.</h1>
-          </div>
+      <section className="grid border-t border-ink/20 md:min-h-[80vh] md:grid-cols-12">
+        <div className="relative order-1 min-h-[52vh] overflow-hidden bg-paper-2 md:order-2 md:col-span-7 md:min-h-[80vh]">
+          <img
+            src="/images/about-mpho-hero-slim.jpg"
+            alt="A man in a dark suit seated against a light studio background"
+            className="img-mono absolute inset-0 h-full w-full object-cover object-[center_12%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent" />
+        </div>
+        <div className="order-2 flex min-h-[42vh] flex-col justify-end bg-ink px-6 pb-10 pt-12 text-paper md:order-1 md:col-span-5 md:min-h-[80vh] md:px-10 md:pb-14 lg:px-14">
+          <p className="eyebrow text-paper/60">About Mpho Madikwane</p>
+          <h1 className="display mt-5 text-5xl leading-[0.9] sm:text-6xl md:text-[5.2vw] md:leading-[0.88]">
+            Social-science rooted.<br />Community-connected.<br />Evidence-led.
+          </h1>
         </div>
       </section>
 
