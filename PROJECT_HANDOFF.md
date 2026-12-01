@@ -115,7 +115,7 @@ Dependencies added: `react-router-dom`. (clsx, tailwind-merge already present.) 
 ## 6. Website — page-by-page current state
 
 ### Nav / Footer (`WebsiteNav.tsx`)
-Fixed top bar, `bg-paper/80 backdrop-blur`, Mark + "MPHO MADIKWANE" wordmark, links: Home, About, Programmes, Impact, Partners, Contact (hidden on mobile — no hamburger yet). `<main className="pt-[72px]">`. Footer: lockup, Explore / Connect columns, "hello@mphomadikwane.org", "Johannesburg, South Africa", tagline.
+Fixed top bar, `bg-paper/80 backdrop-blur`, Mark + "MPHO MADIKWANE" wordmark, links: Home, About, Programmes, Impact, Partners, Contact (hidden on mobile — no hamburger yet). `<main className="pt-[72px]">`. Footer: lockup, Explore / Connect columns, "mphomadikwanesdmz@gmail.com", "Johannesburg, South Africa", tagline.
 
 ### Home (`pages/Home.tsx`)
 1. **Hero** — full-screen, **two images crossfading in a loop** (`useState`/`useEffect`, 5.5 s interval, 1.5 s opacity transition): `website-hero.jpg` → `hero.jpg`. Gradient overlays. Headline "From social insight *to* opportunity." (ochre full stop). Eyebrow "Social Impact · Community Development · Skills · Partnerships". Sub-copy + "Our programmes" outlined button.
@@ -141,7 +141,7 @@ Hero (`research.jpg`) "From output to impact." → 5-col framework (Input/Activi
 Hero (`city.jpg`) "The ecosystem. Not the island." → inline SVG ecosystem diagram (Government top, Private Sector / Education sides, NPOs, Communities below, earth-coloured MPHO MADIKWANE centre) → 4 image-backed partner cards (Government, Private Sector, Education & Training, NPOs & CBOs).
 
 ### Contact (`pages/Contact.tsx`)
-Hero (`hero.jpg`) "Let's build something together." → ink contact block (Johannesburg · hello@mphomadikwane.org · +27 11 123 4567 — placeholder) | serif invitation + mailto button → "Build with us." closing.
+Hero (`hero.jpg`) "Let's build something together." → ink contact block (Johannesburg · mphomadikwanesdmz@gmail.com · +27 64 046 3912) | serif invitation + WhatsApp message and email actions → "Build with us." closing.
 
 ---
 

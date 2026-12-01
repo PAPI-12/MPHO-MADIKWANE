@@ -63,7 +63,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm font-medium">
               <li><Link to="/contact" className="opacity-60 hover:opacity-100">Contact</Link></li>
               <li><span className="opacity-60">Johannesburg, South Africa</span></li>
-              <li><span className="opacity-60">hello@mphomadikwane.org</span></li>
+              <li><a href="mailto:mphomadikwanesdmz@gmail.com" className="opacity-60 transition-opacity hover:opacity-100">mphomadikwanesdmz@gmail.com</a></li>
             </ul>
           </div>
         </div>

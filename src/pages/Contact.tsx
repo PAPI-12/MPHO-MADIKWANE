@@ -1,4 +1,11 @@
+const CONTACT_EMAIL = "mphomadikwanesdmz@gmail.com";
+const CONTACT_PHONE_DISPLAY = "+27 64 046 3912";
+const CONTACT_PHONE_LINK = "+27640463912";
+const WHATSAPP_NUMBER = "27640463912";
+
 export default function Contact() {
+  const messageText = encodeURIComponent("Hello Mpho, I would like to start a conversation.");
+
   return (
     <>
       {/* CONTACT HERO */}
@@ -25,11 +32,15 @@ export default function Contact() {
             </div>
             <div>
               <p className="eyebrow opacity-50">Email</p>
-              <p className="text-xl md:text-2xl">hello@mphomadikwane.org</p>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-xl transition-opacity hover:opacity-70 md:text-2xl">
+                {CONTACT_EMAIL}
+              </a>
             </div>
             <div>
               <p className="eyebrow opacity-50">Phone</p>
-              <p className="text-xl md:text-2xl">+27 11 123 4567</p>
+              <a href={`tel:${CONTACT_PHONE_LINK}`} className="text-xl transition-opacity hover:opacity-70 md:text-2xl">
+                {CONTACT_PHONE_DISPLAY}
+              </a>
             </div>
           </div>
         </div>
@@ -38,9 +49,22 @@ export default function Contact() {
             Whether you are a community leader, a government stakeholder, a corporate partner, an education institution, an NPO or a potential employer — the conversation begins with understanding.
           </p>
           <p className="serif-i mt-6 text-xl opacity-60 md:text-2xl">Don't start with the funding. Start with the problem.</p>
-          <a href="mailto:hello@mphomadikwane.org" className="mt-10 inline-block border border-ink px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
-            Send a message
-          </a>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${messageText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center border border-ink px-6 py-4 text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-paper"
+            >
+              Send a message
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Website enquiry")}`}
+              className="inline-flex items-center justify-center border border-ink px-6 py-4 text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-paper"
+            >
+              Send a email
+            </a>
+          </div>
         </div>
       </section>
 
