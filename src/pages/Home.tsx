@@ -67,30 +67,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — 4-image mixed grid (old+new arranged, permanent, slow motion) */}
+      {/* WHAT WE ARE — 2-side split with blended new images from GD */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        {/* GRID LAYOUT — 2x2 with specified pairing */}
-        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
-          {/* FIRST PAIR: old left / new right (top row) */}
-          <div className="relative overflow-hidden border-r border-b border-paper/20 group">
-            <img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-left" />
+        <div className="absolute inset-0 grid grid-cols-2">
+          {/* LEFT — old community + new gen-community blended */}
+          <div className="relative overflow-hidden border-r border-paper/20">
+            <img src="/images/community.jpg" alt="Community participation" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-left" />
+            <img src="/images/gen-community.jpg" alt="Soweto community — new GD" className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-curtain-diag-left" style={{animationDelay:"800ms"}} />
+            <div className="absolute inset-0 bg-gradient-to-tr from-ink/50 via-transparent to-paper/10" />
           </div>
-          <div className="relative overflow-hidden border-b border-paper/20 group">
-            <img src="/images/gen-research2.jpg" alt="Field insight — new GD" className="img-mono h-full w-full object-cover object-center opacity-55 mix-blend-overlay animate-curtain-diag-right" style={{animationDelay:'0ms'}} />
-          </div>
-          {/* SECOND PAIR: new left / old right (bottom row) */}
-          <div className="relative overflow-hidden border-r border-paper/20 group">
-            <img src="/images/gen-community.jpg" alt="Soweto community — new GD" className="img-mono h-full w-full object-cover object-center opacity-55 mix-blend-overlay animate-curtain-diag-right" style={{animationDelay:'1600ms'}} />
-          </div>
-          <div className="relative overflow-hidden group">
-            <img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-right" />
+          {/* RIGHT — old research + new gen-research2 blended */}
+          <div className="relative overflow-hidden">
+            <img src="/images/research.jpg" alt="Social insight" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-right" />
+            <img src="/images/gen-research2.jpg" alt="Field insight — new GD" className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-curtain-diag-right" style={{animationDelay:"800ms"}} />
+            <div className="absolute inset-0 bg-gradient-to-tl from-ink/50 via-transparent to-paper/10" />
           </div>
         </div>
-
-        {/* Slow continuous breath layer over all (very subtle, all stay visible) */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-ink/20 via-transparent to-ink/20" />
-
-        {/* Text overlay — stays permanently, very slow */}
         <div className="absolute inset-0 bg-ink/25" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
@@ -103,7 +95,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-
         <div className="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70">
           <span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span>
           <span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span>
