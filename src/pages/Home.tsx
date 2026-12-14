@@ -71,16 +71,16 @@ export default function Home() {
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
         {/* Old images always visible (base layer) */}
         <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover opacity-70" /></div>
-          <div className="relative overflow-hidden"><img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover opacity-70" /></div>
+          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="relative overflow-hidden"><img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
         {/* New image 1: slide fully horizontal (sec2-community — NOT hero) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img src="/images/sec2-community.jpg" alt="Soweto community — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-90 animate-slide-in-horizontal" />
+          <img src="/images/sec2-community.jpg" alt="Soweto community — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-55 animate-slide-in-horizontal" />
         </div>
         {/* New image 2: slide fully horizontal after (sec2-research — NOT hero) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <img src="/images/sec2-research.jpg" alt="Field insight — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-90 animate-slide-in-horizontal" style={{animationDelay:"3000ms"}} />
+          <img src="/images/sec2-research.jpg" alt="Field insight — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-55 animate-slide-in-horizontal" style={{animationDelay:"3000ms"}} />
         </div>
         <div className="absolute inset-0 bg-ink/30" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
