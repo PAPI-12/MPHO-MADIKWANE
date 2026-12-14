@@ -192,3 +192,8 @@ body {
   60%{transform:translateX(0) scale(1);opacity:1}
   100%{transform:translateX(0) scale(1);opacity:1}
 }
+/* WHAT WE ARE copy — fadePop only on desktop; always visible on mobile */
+.copy-reveal { opacity: 1; }
+@media (min-width: 768px) {
+  .copy-reveal { opacity: 0; animation: fadePop 0.6s ease-out 11s forwards; }
+}

@@ -51,7 +51,8 @@ export default function Home() {
   return (
     <>
       {/* HERO — full editorial bleed with transitioning images in loop */}
-      <section className="relative min-h-screen overflow-hidden">
+      <section className="relative min-h-screen overflow-hidden bg-ink md:bg-transparent">
+        <div className="relative h-[52svh] overflow-hidden md:absolute md:inset-0 md:h-full md:w-full">
         {heroImages.map((img, idx) => (
           <img
             key={img.src}
@@ -62,9 +63,11 @@ export default function Home() {
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20 pointer-events-none" />
-        <div className="relative z-10 flex min-h-screen flex-col justify-end px-6 pb-16 pt-28 md:justify-between md:px-12 md:pb-20 md:pt-36">
+        <div className="md:hidden absolute inset-x-0 bottom-0 z-[5] h-[30%] bg-gradient-to-t from-ink to-transparent pointer-events-none" />
+        </div>
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent pointer-events-none" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20 pointer-events-none" />
+        <div className="relative z-10 flex min-h-[52svh] flex-col justify-end px-5 pb-10 pt-6 md:min-h-screen md:justify-between md:px-12 md:pb-20 md:pt-36">
           <div className="max-w-[1600px] mx-auto w-full">
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-12 md:col-span-7">
@@ -94,6 +97,7 @@ export default function Home() {
 
       {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop */}
       <section class="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
+        <div class="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
         {/* 2 BASE IMAGES — always visible */}
         <div class="absolute inset-0 grid grid-cols-2">
           <div class="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
@@ -108,16 +112,17 @@ export default function Home() {
           <img src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"7s"}} />
         </div>
         <div class="absolute inset-0 bg-ink/20" />
-        <div class="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
+        <div class="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />
+        </div>
         {/* COPY — pops dramatically after 4th */}
-        <div class="relative z-20 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div class="max-w-4xl text-paper opacity-0" style={{animation:"fadePop 0.6s ease-out 11s forwards"}}>
+        <div class="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
+          <div class="max-w-4xl text-paper copy-reveal">
             <p class="eyebrow mb-6 text-paper/65">What we are</p>
             <h2 class="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
             <p class="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
           </div>
         </div>
-        <div class="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70"><span class="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span class="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
+        <div class="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0"><span class="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span class="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
       </section>
 
       {/* PROGRAMMES — three-panel sequence from the supplied reference */}
@@ -191,10 +196,13 @@ export default function Home() {
       </section>
 
       {/* IMPACT TEASER — large image with text overlay */}
-      <section className="relative border-t border-ink/20">
+      <section className="relative overflow-hidden border-t border-ink/20 bg-ink md:bg-transparent">
+        <div className="relative h-[42svh] overflow-hidden md:absolute md:inset-0 md:h-full">
         <img src="/images/gen-research2.jpg" alt="A community worker taking interview notes with an older woman — social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover object-left" />
-        <div className="absolute inset-0 bg-gradient-to-l from-ink/85 via-ink/40 to-transparent" />
-        <div className="relative z-10 px-6 py-24 md:px-12 md:py-36">
+        <div className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none" />
+        </div>
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-ink/85 via-ink/40 to-transparent" />
+        <div className="relative z-10 px-6 py-12 md:px-12 md:py-36">
           <div className="mx-auto max-w-[1600px] grid grid-cols-12 gap-8">
             <div className="col-span-12 md:col-span-4 md:col-start-9 md:pl-6">
               <p className="eyebrow text-paper/60">Impact</p>
