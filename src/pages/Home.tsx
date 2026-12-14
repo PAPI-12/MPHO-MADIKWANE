@@ -67,17 +67,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — 2x2 pure grid (4 images fully visible, no blend) */}
+      {/* WHAT WE ARE — 2-side layout, old + new images per side (not 4 tiles) */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
-          {/* 1st pair: old left / new right */}
-          <div className="relative overflow-hidden border-r border-b border-paper/20"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" /></div>
-          <div className="relative overflow-hidden border-b border-paper/20"><img src="/images/gen-research2.jpg" alt="Field insight — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" style={{animationDelay:"600ms"}} /></div>
-          {/* 2nd pair: new left / old right */}
-          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/gen-community.jpg" alt="Soweto — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" style={{animationDelay:"300ms"}} /></div>
-          <div className="relative overflow-hidden"><img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" style={{animationDelay:"900ms"}} /></div>
+        <div className="absolute inset-0 grid grid-cols-2">
+          {/* LEFT SIDE: old community + new gen-community arranged vertically */}
+          <div className="relative overflow-hidden border-r border-paper/20 flex flex-col">
+            <div className="h-1/2 relative overflow-hidden"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" /></div>
+            <div className="h-1/2 relative overflow-hidden"><img src="/images/gen-community.jpg" alt="Soweto — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" style={{animationDelay:"500ms"}} /></div>
+          </div>
+          {/* RIGHT SIDE: old research + new gen-research2 arranged vertically */}
+          <div className="relative overflow-hidden flex flex-col">
+            <div className="h-1/2 relative overflow-hidden"><img src="/images/research.jpg" alt="Social insight — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" /></div>
+            <div className="h-1/2 relative overflow-hidden"><img src="/images/gen-research2.jpg" alt="Field insight — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" style={{animationDelay:"500ms"}} /></div>
+          </div>
         </div>
-        <div className="absolute inset-0 bg-ink/20" />
+        <div className="absolute inset-0 bg-ink/25" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
           <div className="max-w-4xl text-paper animate-text-stay"><p className="eyebrow mb-6 text-paper/65">What we are</p><h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2><p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p></div>
