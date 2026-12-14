@@ -1,36 +1,118 @@
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Mark, Wordmark } from "./Logo";
 
+const LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/programmes", label: "Programmes" },
+  { to: "/impact", label: "Impact" },
+  { to: "/partners", label: "Partners" },
+  { to: "/contact", label: "Contact" },
+];
+
 export function WebsiteNav() {
   const loc = useLocation();
-  const links = [
-    { to: "/", label: "Home" },
-    { to: "/about", label: "About" },
-    { to: "/programmes", label: "Programmes" },
-    { to: "/impact", label: "Impact" },
-    { to: "/partners", label: "Partners" },
-    { to: "/contact", label: "Contact" },
-  ];
+  const [open, setOpen] = useState(false);
+
+  // Close the mobile menu on route change.
+  useEffect(() => {
+    setOpen(false);
+  }, [loc.pathname]);
+
+  // Lock body scroll while the mobile menu is open, and close on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
     <nav className="no-print fixed left-0 right-0 top-0 z-50 border-b border-ink/20 bg-paper/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-12">
-        <Link to="/" className="flex items-center gap-2.5 text-ink hover:opacity-70 transition-opacity">
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-2.5 text-ink hover:opacity-70 transition-opacity"
+        >
           <Mark className="h-7 w-auto" stroke={16} />
-          <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.22em]">MPHO MADIKWANE</span>
+          <span className="font-sans text-[0.65rem] font-semibold uppercase tracking-[0.22em]">
+            MPHO MADIKWANE
+          </span>
         </Link>
-        <div className="flex items-center gap-6 md:gap-10">
-          {links.map((l) => (
+
+        {/* Desktop links */}
+        <div className="hidden items-center gap-6 md:flex md:gap-10">
+          {LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className={`hidden text-[0.65rem] font-medium uppercase tracking-[0.18em] transition-opacity md:inline-block ${
-                loc.pathname === l.to ? "text-ink opacity-100" : "text-ink/40 hover:text-ink hover:opacity-100"
+              className={`text-[0.65rem] font-medium uppercase tracking-[0.18em] transition-opacity ${
+                loc.pathname === l.to
+                  ? "text-ink opacity-100"
+                  : "text-ink/40 hover:text-ink hover:opacity-100"
               }`}
             >
               {l.label}
             </Link>
           ))}
         </div>
+
+        {/* Mobile hamburger — three stacked lines */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] md:hidden"
+        >
+          <span
+            className={`block h-[2px] w-6 bg-ink transition-transform duration-300 ${
+              open ? "translate-y-[7px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`block h-[2px] w-6 bg-ink transition-opacity duration-300 ${
+              open ? "opacity-0" : "opacity-100"
+            }`}
+          />
+          <span
+            className={`block h-[2px] w-6 bg-ink transition-transform duration-300 ${
+              open ? "-translate-y-[7px] -rotate-45" : ""
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* Mobile menu panel */}
+      <div
+        id="mobile-menu"
+        className={`overflow-hidden border-t border-ink/10 bg-paper/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
+          open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <ul className="mx-auto flex max-w-[1600px] flex-col px-6 py-4">
+          {LINKS.map((l) => (
+            <li key={l.to}>
+              <Link
+                to={l.to}
+                className={`block border-b border-ink/10 py-4 font-sans text-lg font-medium uppercase tracking-[0.12em] transition-opacity ${
+                  loc.pathname === l.to ? "text-ink" : "text-ink/50 hover:text-ink"
+                }`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );
