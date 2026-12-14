@@ -4,12 +4,12 @@ import { Arrow } from "../components/Frame";
 
 const heroImages = [
   {
-    src: "/images/website-hero.jpg",
-    alt: "A South African community development workshop",
+    src: "/images/home-hero-a.jpg",
+    alt: "Mpho Madikwane — South African community development leader, wide editorial portrait",
   },
   {
-    src: "/images/hero.jpg",
-    alt: "Young South Africans collaborating in a training workshop",
+    src: "/images/home-hero-b.jpg",
+    alt: "Mpho Madikwane — leadership portrait, South African social impact portrait",
   },
 ];
 
