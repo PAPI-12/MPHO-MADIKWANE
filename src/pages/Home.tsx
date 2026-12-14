@@ -4,12 +4,12 @@ import { Arrow } from "../components/Frame";
 
 const heroImages = [
   {
-    src: "/images/website-hero.jpg",
-    alt: "A South African community development workshop",
+    src: "/images/home-hero-a.jpg",
+    alt: "Mpho Madikwane — South African community development leader, wide editorial portrait",
   },
   {
-    src: "/images/hero.jpg",
-    alt: "Young South Africans collaborating in a training workshop",
+    src: "/images/home-hero-b.jpg",
+    alt: "Mpho Madikwane — leadership portrait, South African social impact portrait",
   },
 ];
 
@@ -67,42 +67,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — exact split-screen structure from the supplied reference */}
-      <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20">
-            <img
-              src="/images/community.jpg"
-              alt="South African residents participating in a community meeting"
-              className="img-mono h-full w-full object-cover object-center"
-            />
-          </div>
-          <div className="relative overflow-hidden">
-            <img
-              src="/images/research.jpg"
-              alt="Field research and social insight in a South African community"
-              className="img-mono h-full w-full object-cover object-center"
-            />
-          </div>
+      {/* WHAT WE ARE — sequential: 2 shown > 3rd slide-in full > 4th fill > text pop */}
+      <section class="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
+        {/* 1st + 2nd images visible immediately (old left / new right) */}
+        <div class="absolute inset-0 grid grid-cols-2">
+          <div class="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover" /></div>
+          <div class="relative overflow-hidden"><img src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover" /></div>
         </div>
-        <div className="absolute inset-0 bg-ink/35" />
-        <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
-
-        <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div className="max-w-4xl text-paper">
-            <p className="eyebrow mb-6 text-paper/65">What we are</p>
-            <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
-            <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">
-              We sit between community need and institutional opportunity — connecting people, knowledge, resources
-              and institutions into practical pathways for development.
-            </p>
+        {/* 3rd image: slide fully horizontal after 2 shown */}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+          <img src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-100" style={{animation:"slide-in-horizontal 8s ease-in-out forwards","animationDelay":"2s"}} />
+        </div>
+        {/* 4th image: fully fill horizontal after 3rd */}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+          <img src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-100" style={{animation:"slide-in-horizontal 8s ease-in-out forwards","animationDelay":"6s"}} />
+        </div>
+        <div class="absolute inset-0 bg-ink/25" />
+        <div class="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
+        {/* Text pops after 4th reveals */}
+        <div class="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
+          <div class="max-w-4xl text-paper opacity-0" style={{animation:"fadePop 0.8s ease-out 10s forwards"}}>
+            <p class="eyebrow mb-6 text-paper/65">What we are</p>
+            <h2 class="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
+            <p class="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
           </div>
         </div>
-
-        <div className="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70">
-          <span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span>
-          <span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span>
-        </div>
+        <div class="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70"><span class="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span class="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
       </section>
 
       {/* PROGRAMMES — three-panel sequence from the supplied reference */}
@@ -146,7 +136,7 @@ export default function Home() {
                   <img
                     src={item.img}
                     alt={item.alt}
-                    className="img-mono h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
+                    className="img-mono h-full w-full object-cover" style={{animation:"reveal-once 7s ease-out forwards",animationDelay:item.n=="01"?"0ms":item.n=="02"?"900ms":"1800ms"}}
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
