@@ -1,15 +1,15 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Frame";
 
 const heroImages = [
   {
-    src: "/images/home-hero-a.jpg",
-    alt: "Mpho Madikwane — South African community development leader, wide editorial portrait",
+    src: "/images/gen-social.jpg",
+    alt: "Mpho Madikwane with a tablet, surrounded by children in a community courtyard",
   },
   {
-    src: "/images/home-hero-b.jpg",
-    alt: "Mpho Madikwane — leadership portrait, South African social impact portrait",
+    src: "/images/leader.jpg",
+    alt: "Mpho Madikwane — leadership portrait, speaking at a wooden podium to a seated audience",
   },
 ];
 
@@ -21,6 +21,31 @@ export default function Home() {
       setCurrentHeroIndex((prev) => (prev + 1) % heroImages.length);
     }, 5500);
     return () => clearInterval(timer);
+  }, []);
+
+  // Reveal effect for the three programme cards — fires once when the section enters the viewport
+  const programmesSectionRef = useRef<HTMLElement>(null);
+  const [cardsRevealed, setCardsRevealed] = useState(false);
+
+  useEffect(() => {
+    const node = programmesSectionRef.current;
+    if (!node) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      setCardsRevealed(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setCardsRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -96,7 +121,7 @@ export default function Home() {
       </section>
 
       {/* PROGRAMMES — three-panel sequence from the supplied reference */}
-      <section className="border-t border-ink/20 bg-paper px-2 py-5 md:px-3 md:py-7">
+      <section ref={programmesSectionRef} className="border-t border-ink/20 bg-paper px-2 py-5 md:px-3 md:py-7">
         <div className="mx-auto max-w-[1800px]">
           <div className="flex items-center justify-between gap-6 pb-5 md:pb-7">
             <h2 className="font-sans text-2xl font-medium tracking-[-0.04em] md:text-4xl">
@@ -126,17 +151,24 @@ export default function Home() {
               },
               {
                 n: "03",
-                img: "/images/outfit3.jpg",
+                img: "/images/enterprise.jpg",
                 title: "Community Development",
-                alt: "Circle group with someone standing up — community engagement",
+                alt: "Young entrepreneur working on a laptop inside a shipping container workshop",
               },
             ].map((item, index) => (
-              <Link key={item.n} to="/programmes" className="group block bg-paper">
+              <Link
+                key={item.n}
+                to="/programmes"
+                className={`group block bg-paper transition-all duration-[1800ms] ease-out will-change-transform ${
+                  cardsRevealed ? "translate-y-0 opacity-100 blur-0" : "translate-y-24 opacity-0 blur-md"
+                }`}
+                style={{ transitionDelay: cardsRevealed ? `${index * 450}ms` : "0ms" }}
+              >
                 <div className="aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[3/4]">
                   <img
                     src={item.img}
                     alt={item.alt}
-                    className="img-mono h-full w-full object-cover" style={{animation:"reveal-once 7s ease-out forwards",animationDelay:item.n=="01"?"0ms":item.n=="02"?"900ms":"1800ms"}}
+                    className="img-mono h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
@@ -160,14 +192,14 @@ export default function Home() {
 
       {/* IMPACT TEASER — large image with text overlay */}
       <section className="relative border-t border-ink/20">
-        <img src="/images/leader.jpg" alt="Social research and impact measurement — leadership portrait" className="img-mono absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 to-ink/20" />
+        <img src="/images/gen-research2.jpg" alt="A community worker taking interview notes with an older woman — social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover object-left" />
+        <div className="absolute inset-0 bg-gradient-to-l from-ink/85 via-ink/40 to-transparent" />
         <div className="relative z-10 px-6 py-24 md:px-12 md:py-36">
           <div className="mx-auto max-w-[1600px] grid grid-cols-12 gap-8">
-            <div className="col-span-12 md:col-span-5 md:col-start-7 md:pl-8">
+            <div className="col-span-12 md:col-span-4 md:col-start-9 md:pl-6">
               <p className="eyebrow text-paper/60">Impact</p>
-              <h2 className="display mt-6 text-5xl text-paper md:text-7xl">Evidence before action.</h2>
-              <p className="serif-i mt-6 text-xl text-paper/80 md:text-2xl">Every programme begins with understanding — and ends with measurement of real outcomes.</p>
+              <h2 className="display mt-6 text-4xl text-paper md:text-5xl lg:text-6xl">Evidence before action.</h2>
+              <p className="serif-i mt-6 max-w-md text-lg text-paper/85 md:text-xl">Every programme begins with understanding — and ends with measurement of real outcomes.</p>
               <Link to="/impact" className="mt-8 inline-block border border-paper/30 px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-paper hover:bg-paper hover:text-ink transition-all">Explore impact</Link>
             </div>
           </div>
