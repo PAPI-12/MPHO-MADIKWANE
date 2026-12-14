@@ -232,3 +232,18 @@ body {
 @media (min-width: 768px) {
   .copy-reveal { opacity: 0; animation: fadePop 0.6s ease-out 11s forwards; }
 }
+
+/* Typing caret for the hero title */
+@keyframes typing-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-caret {
+  display: inline-block;
+  width: 0.14em;
+  height: 0.72em;
+  margin-left: 0.07em;
+  border-radius: 2px;
+  background: currentColor;
+  animation: typing-caret 1.05s step-end infinite;
+}
