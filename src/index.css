@@ -185,3 +185,4 @@ body {
 .animate-slide-in-horizontal { animation: slide-in-horizontal 10000ms ease-in-out infinite alternate; }
 
 @keyframes fadePop{0%{opacity:0;transform:scale(0.96) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes reveal-once{0%{transform:translateX(-100%) scale(1.05);opacity:0}50%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}

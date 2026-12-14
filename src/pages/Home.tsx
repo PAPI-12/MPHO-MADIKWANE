@@ -136,7 +136,7 @@ export default function Home() {
                   <img
                     src={item.img}
                     alt={item.alt}
-                    className="img-mono h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
+                    className="img-mono h-full w-full object-cover" style={{animation:"reveal-once 7s ease-out forwards",animationDelay:item.n=="01"?"0ms":item.n=="02"?"900ms":"1800ms"}}
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
