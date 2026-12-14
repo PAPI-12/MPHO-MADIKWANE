@@ -67,52 +67,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — split-screen + 2 new GD images, unique diagonal-stagger reveal */}
+      {/* WHAT WE ARE — 4-image mixed grid (old+new arranged, permanent, slow motion) */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        <div className="absolute inset-0 grid grid-cols-2">
-          {/* Original pair — existing community + research */}
+        {/* GRID LAYOUT — 2x2 with specified pairing */}
+        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+          {/* FIRST PAIR: old left / new right (top row) */}
+          <div className="relative overflow-hidden border-r border-b border-paper/20 group">
+            <img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-left" />
+          </div>
+          <div className="relative overflow-hidden border-b border-paper/20 group">
+            <img src="/images/gen-research2.jpg" alt="Field insight — new GD" className="img-mono h-full w-full object-cover object-center opacity-55 mix-blend-overlay animate-curtain-diag-right" style={{animationDelay:'0ms'}} />
+          </div>
+          {/* SECOND PAIR: new left / old right (bottom row) */}
           <div className="relative overflow-hidden border-r border-paper/20 group">
-            <img
-              src="/images/community.jpg"
-              alt="Community participation — South African residents"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.05] animate-pulse-slow"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-paper/10" />
+            <img src="/images/gen-community.jpg" alt="Soweto community — new GD" className="img-mono h-full w-full object-cover object-center opacity-55 mix-blend-overlay animate-curtain-diag-right" style={{animationDelay:'1600ms'}} />
           </div>
           <div className="relative overflow-hidden group">
-            <img
-              src="/images/research.jpg"
-              alt="Social insight — field research"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.05] animate-pulse-slow"
-            />
-            <div className="absolute inset-0 bg-gradient-to-tl from-ink/40 via-transparent to-paper/10" />
+            <img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-right" />
           </div>
         </div>
 
-        {/* New GD images — MIXED over originals (all stay permanently, slow continuous motion) */}
-        <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20">
-            <img
-              src="/images/gen-community.jpg"
-              alt="Soweto community engagement (Google Drive Social) — blended over original"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-slow-breathe"
-            />
-          </div>
-          <div className="relative overflow-hidden">
-            <img
-              src="/images/gen-research2.jpg"
-              alt="Field insight (Google Drive Research) — blended over original"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-slow-breathe"
-              style={{ animationDelay: '1600ms' } as React.CSSProperties}
-            />
-          </div>
-        </div>
+        {/* Slow continuous breath layer over all (very subtle, all stay visible) */}
+        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-ink/20 via-transparent to-ink/20" />
 
-        {/* Text overlay — slides up with stagger */}
-        <div className="absolute inset-0 bg-ink/30" />
+        {/* Text overlay — stays permanently, very slow */}
+        <div className="absolute inset-0 bg-ink/25" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div className="max-w-4xl text-paper animate-text-rise">
+          <div className="max-w-4xl text-paper animate-text-stay">
             <p className="eyebrow mb-6 text-paper/65">What we are</p>
             <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
             <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">
