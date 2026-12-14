@@ -20,22 +20,18 @@ export function WebsiteNav() {
     setOpen(false);
   }, [loc.pathname]);
 
-  // Lock body scroll while the mobile menu is open, and close on Escape.
+  // Close the mobile menu on Escape (the root shell already prevents body scroll).
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <nav className="no-print fixed left-0 right-0 top-0 z-50 border-b border-ink/20 bg-paper/80 backdrop-blur-md">
+    <nav className="no-print flex-none border-b border-ink/20 bg-paper/80 backdrop-blur-md pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-12">
         <Link
           to="/"
@@ -95,8 +91,8 @@ export function WebsiteNav() {
       {/* Mobile menu panel */}
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-ink/10 bg-paper/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
-          open ? "max-h-[80vh] opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-y-auto border-t bg-paper/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
+          open ? "max-h-[90dvh] border-ink/10 opacity-100" : "max-h-0 border-transparent opacity-0"
         }`}
       >
         <ul className="mx-auto flex max-w-[1600px] flex-col px-6 py-4">

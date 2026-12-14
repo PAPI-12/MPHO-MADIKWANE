@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { WebsiteNav, Footer } from "./components/WebsiteNav";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -10,20 +11,34 @@ import Contact from "./pages/Contact";
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-paper text-ink font-sans selection:bg-ink selection:text-paper">
-        <WebsiteNav />
-        <main className="pt-[72px]">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/programmes" element={<Programmes />} />
-            <Route path="/impact" element={<Impact />} />
-            <Route path="/partners" element={<Partners />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <AppShell />
     </BrowserRouter>
+  );
+}
+
+function AppShell() {
+  const mainRef = useRef<HTMLElement | null>(null);
+  const { pathname } = useLocation();
+
+  // Reset the scroll position on route change (single scrollable <main>).
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [pathname]);
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden bg-paper font-sans text-ink selection:bg-ink selection:text-paper">
+      <WebsiteNav />
+      <main ref={mainRef} className="app-scroll min-h-0">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/programmes" element={<Programmes />} />
+          <Route path="/impact" element={<Impact />} />
+          <Route path="/partners" element={<Partners />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+        <Footer />
+      </main>
+    </div>
   );
 }

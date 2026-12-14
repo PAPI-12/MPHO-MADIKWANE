@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   Native app viewport lock — zero zoom, no rubber-band bounce, no h-shift
+--------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100dvh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  touch-action: pan-y;
+}
+
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* The single scrollable content region inside the fixed root shell */
+.app-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 @theme {
   --color-paper: #f2eee6;
   --color-paper-2: #e9e3d8;
