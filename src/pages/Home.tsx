@@ -67,16 +67,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — 2 tiles (left/right), pure, slow 6s loop */}
+      {/* WHAT WE ARE — 2 old base + 2 new slide-in fully horizontal (not hero) */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
+        {/* Old images always visible (base layer) */}
         <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/home-hero-a.jpg" alt="Mpho — left" className="img-mono h-full w-full object-cover object-center opacity-80 animate-curtain-diag-left" /></div>
-          <div className="relative overflow-hidden"><img src="/images/home-hero-b.jpg" alt="Mpho — right" className="img-mono h-full w-full object-cover object-center opacity-80 animate-curtain-diag-right" style={{animationDelay:"3000ms"}} /></div>
+          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover opacity-70" /></div>
+          <div className="relative overflow-hidden"><img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover opacity-70" /></div>
         </div>
-        <div className="absolute inset-0 bg-ink/20" />
+        {/* New image 1: slide fully horizontal (sec2-community — NOT hero) */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img src="/images/sec2-community.jpg" alt="Soweto community — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-90 animate-slide-in-horizontal" />
+        </div>
+        {/* New image 2: slide fully horizontal after (sec2-research — NOT hero) */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <img src="/images/sec2-research.jpg" alt="Field insight — new GD" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-90 animate-slide-in-horizontal" style={{animationDelay:"3000ms"}} />
+        </div>
+        <div className="absolute inset-0 bg-ink/30" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div className="max-w-4xl text-paper animate-text-stay"><p className="eyebrow mb-6 text-paper/65">What we are</p><h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2><p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p></div>
+          <div className="max-w-4xl text-paper"><p className="eyebrow mb-6 text-paper/65">What we are</p><h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2><p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p></div>
         </div>
         <div className="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70"><span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
       </section>

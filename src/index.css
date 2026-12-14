@@ -139,7 +139,15 @@ body {
   100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 .animate-curtain-diag-left  { animation: curtain-diag-left-loop  6000ms ease-in-out infinite alternate; }
-.animate-curtain-diag-right { animation: curtain-diag-right-loop 6000ms ease-in-out infinite alternate; }
+.animate-curtain-diag-right { animation: curtain-diag-right-loop  6000ms ease-in-out infinite alternate; }
+
+/* Horizontal slide-in reveal — new images enter fully across */
+@keyframes slide-in-horizontal {
+  0%   { transform: translateX(-105%); opacity: 0.4; }
+  45%  { transform: translateX(0); opacity: 1; }
+  55%  { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(105%); opacity: 0.4; }
+}
 .animate-text-rise        { animation: text-rise-loop 3600ms ease-in-out infinite; opacity: 0; animation-delay: 400ms; }
 @keyframes scale-settle {
   0% { transform: scale(1.12); }
@@ -174,3 +182,4 @@ body {
   section { break-after: page; }
 }
 @keyframes text-stay { 0%{opacity:0.35;transform:translateY(10px)} 40%{opacity:1;transform:translateY(0)} 100%{opacity:0.9;transform:translateY(4px)} } .animate-text-stay{animation:text-stay 10000ms ease-in-out infinite alternate}
+.animate-slide-in-horizontal { animation: slide-in-horizontal 6000ms ease-in-out infinite alternate; }
