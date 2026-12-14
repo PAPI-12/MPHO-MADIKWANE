@@ -25,11 +25,11 @@ export default function Contact() {
             </div>
             <div>
               <p className="eyebrow opacity-50">Email</p>
-              <p className="text-xl md:text-2xl">hello@mphomadikwane.org</p>
+              <p className="text-xl md:text-2xl">MPHOMADIKWANESDMZ@GMAIL.COM</p>
             </div>
             <div>
               <p className="eyebrow opacity-50">Phone</p>
-              <p className="text-xl md:text-2xl">+27 11 123 4567</p>
+              <p className="text-xl md:text-2xl">+27 64 046 3912</p>
             </div>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function Contact() {
             Whether you are a community leader, a government stakeholder, a corporate partner, an education institution, an NPO or a potential employer — the conversation begins with understanding.
           </p>
           <p className="serif-i mt-6 text-xl opacity-60 md:text-2xl">Don't start with the funding. Start with the problem.</p>
-          <a href="mailto:hello@mphomadikwane.org" className="mt-10 inline-block border border-ink px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
+          <a href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM" className="mt-10 inline-block border border-ink px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
             Send a message
           </a>
         </div>
