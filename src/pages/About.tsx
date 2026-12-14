@@ -4,8 +4,8 @@ export default function About() {
       {/* ABOUT HERO — full-bleed image, title overlaid cleanly at the base */}
       <section className="relative border-t border-ink/20 min-h-[82vh] w-full overflow-hidden md:min-h-[90vh]">
         <img
-          src="/images/about-mpho-hero-slim.jpg"
-          alt="Mpho Madikwane in a dark suit, seated against a light studio background"
+          src="/images/about-hero.jpg"
+          alt="Mpho Madikwane, dressed in a suit, smiling while listening to a woman as they plant a sapling, with workers in blue uniforms behind a Community Building banner"
           className="img-mono absolute inset-0 h-full w-full object-cover object-[center_20%]"
         />
         {/* gentle bottom scrim for legibility; upper area (the subject) stays bright */}
