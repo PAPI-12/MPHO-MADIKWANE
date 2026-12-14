@@ -1,21 +1,18 @@
-
-
 export default function About() {
   return (
     <>
-      {/* ABOUT HERO */}
-      <section className="grid border-t border-ink/20 md:min-h-[80vh] md:grid-cols-12">
-        <div className="relative order-1 min-h-[52vh] overflow-hidden bg-paper-2 md:order-2 md:col-span-7 md:min-h-[80vh]">
-          <img
-            src="/images/about-mpho-hero-slim.jpg"
-            alt="A man in a dark suit seated against a light studio background"
-            className="img-mono absolute inset-0 h-full w-full object-cover object-[center_12%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent" />
-        </div>
-        <div className="order-2 flex min-h-[42vh] flex-col justify-end bg-ink px-6 pb-10 pt-12 text-paper md:order-1 md:col-span-5 md:min-h-[80vh] md:px-10 md:pb-14 lg:px-14">
-          <p className="eyebrow text-paper/60">About Mpho Madikwane</p>
-          <h1 className="display mt-5 text-5xl leading-[0.9] sm:text-6xl md:text-[5.2vw] md:leading-[0.88]">
+      {/* ABOUT HERO — full-bleed image, title overlaid cleanly at the base */}
+      <section className="relative border-t border-ink/20 min-h-[82vh] w-full overflow-hidden md:min-h-[90vh]">
+        <img
+          src="/images/about-mpho-hero-slim.jpg"
+          alt="Mpho Madikwane in a dark suit, seated against a light studio background"
+          className="img-mono absolute inset-0 h-full w-full object-cover object-[center_20%]"
+        />
+        {/* gentle bottom scrim for legibility; upper area (the subject) stays bright */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-12 md:px-12 md:pb-16">
+          <p className="eyebrow text-paper/70">About Mpho Madikwane</p>
+          <h1 className="display mt-5 max-w-[18ch] text-5xl leading-[0.9] text-paper sm:text-6xl md:max-w-none md:text-[6vw] md:leading-[0.85]">
             Social-science rooted.<br />Community-connected.<br />Evidence-led.
           </h1>
         </div>
