@@ -28,10 +28,10 @@ export default function Impact() {
               ["Impact", "What longer-term difference?"],
             ].map(([k, v], i) => (
               <div key={k} className={`flex min-h-[220px] flex-col justify-between p-6 md:p-8 ${i === 4 ? "bg-ink text-paper" : "bg-paper"}`}>
-                <span className={`mono-num text-xs opacity-40 ${i === 4 ? "text-paper/40" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`mono-num text-sm opacity-40 ${i === 4 ? "text-paper/40" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display text-2xl md:text-3xl">{k}</h3>
-                  <p className={`serif-i mt-2 text-base ${i === 4 ? "text-paper/70" : "opacity-60"}`}>{v}</p>
+                  <p className={`serif-i mt-2 text-lg ${i === 4 ? "text-paper/70" : "opacity-60"}`}>{v}</p>
                 </div>
               </div>
             ))}

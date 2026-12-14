@@ -38,7 +38,7 @@ export default function Contact() {
             Whether you are a community leader, a government stakeholder, a corporate partner, an education institution, an NPO or a potential employer — the conversation begins with understanding.
           </p>
           <p className="serif-i mt-6 text-xl opacity-60 md:text-2xl">Don't start with the funding. Start with the problem.</p>
-          <a href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM" className="mt-10 inline-block border border-ink px-8 py-4 text-sm font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
+          <a href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM" className="mt-10 inline-block border border-ink px-8 py-4 text-base font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
             Send a message
           </a>
         </div>
@@ -52,7 +52,7 @@ export default function Contact() {
           </div>
           <div className="col-span-12 md:col-span-5 md:pl-8">
             <p className="serif-i text-2xl md:text-3xl">We don't just seek funding. We seek partners who want to create outcomes.</p>
-            <p className="mt-6 text-lg md:text-xl">If you have resources, expertise, networks or opportunity to share — start the conversation. We bring insight, people, programme capability and community access. Together, we build pathways.</p>
+            <p className="mt-6 text-xl md:text-xl">If you have resources, expertise, networks or opportunity to share — start the conversation. We bring insight, people, programme capability and community access. Together, we build pathways.</p>
           </div>
         </div>
       </section>
