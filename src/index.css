@@ -122,6 +122,20 @@ body {
   animation: marquee 40s linear infinite;
 }
 
+/* Unique diagonal-stagger reveal for 2nd section (not crossfade) */
+@keyframes diagonal-in-left {
+  0%   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0; }
+  60%  { clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%); opacity: 0.6; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes diagonal-in-right {
+  0%   { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); opacity: 0; }
+  60%  { clip-path: polygon(100% 0, 40% 0, 40% 100%, 100% 100%); opacity: 0.6; }
+  100% { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); opacity: 1; }
+}
+.animate-diagonal-in-left  { animation: diagonal-in-left  900ms ease-out forwards; }
+.animate-diagonal-in-right { animation: diagonal-in-right 900ms ease-out forwards; }
+
 @media print {
   .no-print { display: none !important; }
   section { break-after: page; }

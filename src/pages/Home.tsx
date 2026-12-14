@@ -67,27 +67,51 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — exact split-screen structure from the supplied reference */}
+      {/* WHAT WE ARE — split-screen + 2 new GD images, unique diagonal-stagger reveal */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
         <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20">
+          {/* Original pair — existing community + research */}
+          <div className="relative overflow-hidden border-r border-paper/20 group">
             <img
               src="/images/community.jpg"
-              alt="South African residents participating in a community meeting"
-              className="img-mono h-full w-full object-cover object-center"
+              alt="Community participation — South African residents"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-paper/10" />
+          </div>
+          <div className="relative overflow-hidden group">
+            <img
+              src="/images/research.jpg"
+              alt="Social insight — field research"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tl from-ink/40 via-transparent to-paper/10" />
+          </div>
+        </div>
+
+        {/* New GD images — diagonal reveal + stagger (unique effect) */}
+        <div className="absolute inset-0 grid grid-cols-2 pointer-events-none">
+          <div className="relative overflow-hidden border-r border-paper/20">
+            <img
+              src="/images/gen-community.jpg"
+              alt="New — Soweto community engagement (Google Drive Social)"
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-diagonal-in-left"
+              style={{ animationDelay: '200ms', animationFillMode: 'forwards' } as React.CSSProperties}
             />
           </div>
           <div className="relative overflow-hidden">
             <img
-              src="/images/research.jpg"
-              alt="Field research and social insight in a South African community"
-              className="img-mono h-full w-full object-cover object-center"
+              src="/images/gen-research2.jpg"
+              alt="New — field insight (Google Drive Research)"
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-diagonal-in-right"
+              style={{ animationDelay: '500ms', animationFillMode: 'forwards' } as React.CSSProperties}
             />
           </div>
         </div>
-        <div className="absolute inset-0 bg-ink/35" />
-        <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
 
+        {/* Text overlay — slides up with stagger */}
+        <div className="absolute inset-0 bg-ink/30" />
+        <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
           <div className="max-w-4xl text-paper">
             <p className="eyebrow mb-6 text-paper/65">What we are</p>
