@@ -128,8 +128,15 @@ export default function Home() {
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-12 md:col-span-7">
                 <p className="eyebrow mb-6 text-paper/70">Social Impact · Community Development · Skills · Partnerships</p>
-                <h1 aria-label="From social insight to opportunity." className="display min-h-[3em] text-[13vw] leading-[0.82] text-paper md:text-[9.5vw]">
-                  <span aria-hidden="true">
+                <h1 aria-label="From social insight to opportunity." className="display relative text-[13vw] leading-[0.82] text-paper md:text-[9.5vw]">
+                  {/* invisible placeholder — reserves the EXACT final size so typing never moves the layout */}
+                  <span aria-hidden="true" className="invisible">
+                    From social<br />
+                    insight <span className="serif-i font-normal tracking-normal text-paper/80">to</span> opportunity
+                    <span className="text-ochre">.</span>
+                  </span>
+                  {/* the typed text, laid on top of the placeholder */}
+                  <span aria-hidden="true" className="absolute inset-0">
                     {TITLE_CHARS.slice(0, titleVisibleCount).map((c, i) =>
                       c.ch === "\n" ? (
                         <br key={i} />
