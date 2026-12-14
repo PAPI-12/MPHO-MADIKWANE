@@ -147,6 +147,28 @@ body {
 }
 .animate-scale-settle { animation: scale-settle 3200ms ease-in-out infinite alternate; }
 
+/* All images stay — continuous very slow breath after reveal */
+@keyframes slow-breathe {
+  0%   { transform: scale(1); opacity: 0.35; }
+  50%  { transform: scale(1.06); opacity: 0.55; }
+  100% { transform: scale(1); opacity: 0.35; }
+}
+@keyframes pulse-slow {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.animate-slow-breathe { animation: slow-breathe 6000ms ease-in-out infinite; }
+.animate-pulse-slow  { animation: pulse-slow 5000ms ease-in-out infinite; }
+
+/* Text stays permanently — very slow rise/hold */
+@keyframes text-stay {
+  0%   { opacity: 0.4; transform: translateY(6px); }
+  50%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.85; transform: translateY(3px); }
+}
+.animate-text-rise { animation: text-stay 8000ms ease-in-out infinite alternate; }
+
 @media print {
   .no-print { display: none !important; }
   section { break-after: page; }

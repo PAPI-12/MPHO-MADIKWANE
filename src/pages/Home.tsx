@@ -75,7 +75,7 @@ export default function Home() {
             <img
               src="/images/community.jpg"
               alt="Community participation — South African residents"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.1] animate-scale-settle"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.05] animate-pulse-slow"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-paper/10" />
           </div>
@@ -83,26 +83,27 @@ export default function Home() {
             <img
               src="/images/research.jpg"
               alt="Social insight — field research"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.1] animate-scale-settle"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.05] animate-pulse-slow"
             />
             <div className="absolute inset-0 bg-gradient-to-tl from-ink/40 via-transparent to-paper/10" />
           </div>
         </div>
 
-        {/* New GD images — diagonal reveal + stagger (unique effect) */}
-        <div className="absolute inset-0 grid grid-cols-2 pointer-events-none">
+        {/* New GD images — MIXED over originals (all stay permanently, slow continuous motion) */}
+        <div className="absolute inset-0 grid grid-cols-2">
           <div className="relative overflow-hidden border-r border-paper/20">
             <img
               src="/images/gen-community.jpg"
-              alt="New — Soweto community engagement (Google Drive Social)"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-curtain-diag-left"
+              alt="Soweto community engagement (Google Drive Social) — blended over original"
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-slow-breathe"
             />
           </div>
           <div className="relative overflow-hidden">
             <img
               src="/images/gen-research2.jpg"
-              alt="New — field insight (Google Drive Research)"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-curtain-diag-right"
+              alt="Field insight (Google Drive Research) — blended over original"
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-slow-breathe"
+              style={{ animationDelay: '1600ms' } as React.CSSProperties}
             />
           </div>
         </div>
