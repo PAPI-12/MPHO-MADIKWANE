@@ -67,38 +67,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — 2-side split with blended new images from GD */}
+      {/* WHAT WE ARE — 2x2 pure grid (4 images fully visible, no blend) */}
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        <div className="absolute inset-0 grid grid-cols-2">
-          {/* LEFT — old community + new gen-community blended */}
-          <div className="relative overflow-hidden border-r border-paper/20">
-            <img src="/images/community.jpg" alt="Community participation" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-left" />
-            <img src="/images/gen-community.jpg" alt="Soweto community — new GD" className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-curtain-diag-left" style={{animationDelay:"800ms"}} />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ink/50 via-transparent to-paper/10" />
-          </div>
-          {/* RIGHT — old research + new gen-research2 blended */}
-          <div className="relative overflow-hidden">
-            <img src="/images/research.jpg" alt="Social insight" className="img-mono h-full w-full object-cover object-center opacity-60 animate-curtain-diag-right" />
-            <img src="/images/gen-research2.jpg" alt="Field insight — new GD" className="img-mono absolute inset-0 h-full w-full object-cover object-center mix-blend-overlay opacity-40 animate-curtain-diag-right" style={{animationDelay:"800ms"}} />
-            <div className="absolute inset-0 bg-gradient-to-tl from-ink/50 via-transparent to-paper/10" />
-          </div>
+        <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+          {/* 1st pair: old left / new right */}
+          <div className="relative overflow-hidden border-r border-b border-paper/20"><img src="/images/community.jpg" alt="Community — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" /></div>
+          <div className="relative overflow-hidden border-b border-paper/20"><img src="/images/gen-research2.jpg" alt="Field insight — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" style={{animationDelay:"600ms"}} /></div>
+          {/* 2nd pair: new left / old right */}
+          <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/gen-community.jpg" alt="Soweto — GD" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-left" style={{animationDelay:"300ms"}} /></div>
+          <div className="relative overflow-hidden"><img src="/images/research.jpg" alt="Research — original" className="img-mono h-full w-full object-cover object-center opacity-85 animate-curtain-diag-right" style={{animationDelay:"900ms"}} /></div>
         </div>
-        <div className="absolute inset-0 bg-ink/25" />
+        <div className="absolute inset-0 bg-ink/20" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div className="max-w-4xl text-paper animate-text-stay">
-            <p className="eyebrow mb-6 text-paper/65">What we are</p>
-            <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
-            <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">
-              We sit between community need and institutional opportunity — connecting people, knowledge, resources
-              and institutions into practical pathways for development.
-            </p>
-          </div>
+          <div className="max-w-4xl text-paper animate-text-stay"><p className="eyebrow mb-6 text-paper/65">What we are</p><h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2><p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p></div>
         </div>
-        <div className="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70">
-          <span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span>
-          <span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span>
-        </div>
+        <div className="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70"><span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
       </section>
 
       {/* PROGRAMMES — three-panel sequence from the supplied reference */}
