@@ -67,29 +67,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — sequential: 2 shown > 3rd slide-in full > 4th fill > text pop */}
+      {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop */}
       <section class="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        {/* 1st + 2nd images visible immediately (old left / new right) */}
+        {/* 2 BASE IMAGES — always visible */}
         <div class="absolute inset-0 grid grid-cols-2">
-          <div class="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover" /></div>
-          <div class="relative overflow-hidden"><img src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover" /></div>
+          <div class="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div class="relative overflow-hidden"><img src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
-        {/* 3rd image: slide fully horizontal after 2 shown */}
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <img src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-100" style={{animation:"slide-in-horizontal 8s ease-in-out forwards","animationDelay":"2s"}} />
+        {/* 3RD IMAGE — dramatic reveal (scale + slide + opacity pulse) */}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-10">
+          <img src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"2.5s"}} />
         </div>
-        {/* 4th image: fully fill horizontal after 3rd */}
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <img src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-0 left-0 h-full w-full object-cover opacity-100" style={{animation:"slide-in-horizontal 8s ease-in-out forwards","animationDelay":"6s"}} />
+        {/* 4TH IMAGE — full fill after 3rd */}
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-10">
+          <img src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"7s"}} />
         </div>
-        <div class="absolute inset-0 bg-ink/25" />
+        <div class="absolute inset-0 bg-ink/20" />
         <div class="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
-        {/* Text pops after 4th reveals */}
-        <div class="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div class="max-w-4xl text-paper opacity-0" style={{animation:"fadePop 0.8s ease-out 10s forwards"}}>
+        {/* COPY — pops dramatically after 4th */}
+        <div class="relative z-20 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
+          <div class="max-w-4xl text-paper opacity-0" style={{animation:"fadePop 0.6s ease-out 11s forwards"}}>
             <p class="eyebrow mb-6 text-paper/65">What we are</p>
             <h2 class="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
-            <p class="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
+            <p class="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
           </div>
         </div>
         <div class="eyebrow absolute bottom-5 left-0 right-0 z-10 grid grid-cols-2 text-paper/70"><span class="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span class="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
@@ -126,9 +126,9 @@ export default function Home() {
               },
               {
                 n: "03",
-                img: "/images/community.jpg",
+                img: "/images/outfit3.jpg",
                 title: "Community Development",
-                alt: "Residents participating in community development",
+                alt: "Circle group with someone standing up — community engagement",
               },
             ].map((item) => (
               <Link key={item.n} to="/programmes" className="group block bg-paper">
@@ -160,7 +160,7 @@ export default function Home() {
 
       {/* IMPACT TEASER — large image with text overlay */}
       <section className="relative border-t border-ink/20">
-        <img src="/images/research.jpg" alt="Social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover" />
+        <img src="/images/leader.jpg" alt="Social research and impact measurement — leadership portrait" className="img-mono absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 to-ink/20" />
         <div className="relative z-10 px-6 py-24 md:px-12 md:py-36">
           <div className="mx-auto max-w-[1600px] grid grid-cols-12 gap-8">
