@@ -75,7 +75,7 @@ export default function Home() {
             <img
               src="/images/community.jpg"
               alt="Community participation — South African residents"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.08] group-hover:scale-100"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.1] animate-scale-settle"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-paper/10" />
           </div>
@@ -83,7 +83,7 @@ export default function Home() {
             <img
               src="/images/research.jpg"
               alt="Social insight — field research"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.08] group-hover:scale-100"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.1] animate-scale-settle"
             />
             <div className="absolute inset-0 bg-gradient-to-tl from-ink/40 via-transparent to-paper/10" />
           </div>
