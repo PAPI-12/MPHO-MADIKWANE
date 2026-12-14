@@ -122,19 +122,25 @@ body {
   animation: marquee 40s linear infinite;
 }
 
-/* Unique diagonal-stagger reveal for 2nd section (not crossfade) */
-@keyframes diagonal-in-left {
-  0%   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0; }
-  60%  { clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%); opacity: 0.6; }
-  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+/* Strong visible diagonal-stagger reveal (NOT crossfade) — 2nd section */
+@keyframes curtain-diag-left {
+  0%   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: scale(1.15) rotate(-1deg); opacity: 0; }
+  30%  { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%); transform: scale(1.08) rotate(-0.5deg); opacity: 0.5; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1) rotate(0); opacity: 1; }
 }
-@keyframes diagonal-in-right {
-  0%   { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); opacity: 0; }
-  60%  { clip-path: polygon(100% 0, 40% 0, 40% 100%, 100% 100%); opacity: 0.6; }
-  100% { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); opacity: 1; }
+@keyframes curtain-diag-right {
+  0%   { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); transform: scale(1.15) rotate(1deg); opacity: 0; }
+  30%  { clip-path: polygon(100% 0, 65% 0, 65% 100%, 100% 100%); transform: scale(1.08) rotate(0.5deg); opacity: 0.5; }
+  100% { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); transform: scale(1) rotate(0); opacity: 1; }
 }
-.animate-diagonal-in-left  { animation: diagonal-in-left  900ms ease-out forwards; }
-.animate-diagonal-in-right { animation: diagonal-in-right 900ms ease-out forwards; }
+@keyframes text-rise {
+  0%   { opacity: 0; transform: translateY(28px); }
+  60%  { opacity: 0.7; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-curtain-diag-left  { animation: curtain-diag-left  1200ms cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-curtain-diag-right { animation: curtain-diag-right 1200ms cubic-bezier(0.22,1,0.36,1) forwards; }
+.animate-text-rise        { animation: text-rise 800ms ease-out 600ms forwards; opacity: 0; }
 
 @media print {
   .no-print { display: none !important; }

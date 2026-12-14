@@ -75,7 +75,7 @@ export default function Home() {
             <img
               src="/images/community.jpg"
               alt="Community participation — South African residents"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.08] group-hover:scale-100"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-transparent to-paper/10" />
           </div>
@@ -83,7 +83,7 @@ export default function Home() {
             <img
               src="/images/research.jpg"
               alt="Social insight — field research"
-              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+              className="img-mono h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out scale-[1.08] group-hover:scale-100"
             />
             <div className="absolute inset-0 bg-gradient-to-tl from-ink/40 via-transparent to-paper/10" />
           </div>
@@ -95,16 +95,14 @@ export default function Home() {
             <img
               src="/images/gen-community.jpg"
               alt="New — Soweto community engagement (Google Drive Social)"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-diagonal-in-left"
-              style={{ animationDelay: '200ms', animationFillMode: 'forwards' } as React.CSSProperties}
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-curtain-diag-left"
             />
           </div>
           <div className="relative overflow-hidden">
             <img
               src="/images/gen-research2.jpg"
               alt="New — field insight (Google Drive Research)"
-              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-diagonal-in-right"
-              style={{ animationDelay: '500ms', animationFillMode: 'forwards' } as React.CSSProperties}
+              className="img-mono absolute inset-0 h-full w-full object-cover object-center opacity-0 animate-curtain-diag-right"
             />
           </div>
         </div>
@@ -113,7 +111,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-ink/30" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
         <div className="relative z-10 flex min-h-[76vh] items-center justify-center px-6 py-20 text-center md:min-h-[88vh] md:px-12">
-          <div className="max-w-4xl text-paper">
+          <div className="max-w-4xl text-paper animate-text-rise">
             <p className="eyebrow mb-6 text-paper/65">What we are</p>
             <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
             <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.08] text-paper/90 md:text-4xl">
