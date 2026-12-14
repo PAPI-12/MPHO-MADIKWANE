@@ -71,7 +71,7 @@ export default function Home() {
       <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
         <div className="absolute inset-0 grid grid-cols-2">
           <div className="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100 animate-curtain-diag-left" /></div>
-          <div className="relative overflow-hidden"><img src="/images/sec2-research.jpg" alt="Social insight — new GD" className="img-mono h-full w-full object-cover opacity-100 animate-curtain-diag-right" style={{animationDelay:"5000ms"}} /></div>
+          <div className="relative overflow-hidden"><img src="/images/sec2-research.jpg" alt="Social insight — new GD" className="img-mono h-full w-full object-cover object-center" style={{animation:"slide-in-horizontal 6s ease-out forwards","animationDelay":"0.5s","opacity":1}} /></div>
         </div>
         <div className="absolute inset-0 bg-ink/20" />
         <div className="absolute inset-y-0 left-1/2 w-px bg-paper/20" />
