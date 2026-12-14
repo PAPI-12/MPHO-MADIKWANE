@@ -1,3 +1,5 @@
+import { Mark } from "../components/Logo";
+
 export default function Partners() {
   return (
     <>
@@ -21,34 +23,81 @@ export default function Partners() {
             <p className="serif-i mt-6 text-2xl opacity-70 md:text-3xl">We connect government, private sector, education, NPOs and communities — not above them, but between them.</p>
           </div>
           <div className="col-span-12 md:col-span-7">
-            <svg viewBox="0 0 600 540" className="w-full text-ink" fill="none">
-              {/* Connection lines */}
-              <line x1="300" y1="60" x2="300" y2="160" stroke="currentColor" strokeWidth={1} opacity={0.4} />
-              <line x1="300" y1="220" x2="300" y2="340" stroke="currentColor" strokeWidth={1} opacity={0.4} />
-              <line x1="300" y1="400" x2="300" y2="500" stroke="currentColor" strokeWidth={1} opacity={0.4} />
-              <line x1="120" y1="220" x2="300" y2="220" stroke="currentColor" strokeWidth={1} opacity={0.4} />
-              <line x1="480" y1="220" x2="300" y2="220" stroke="currentColor" strokeWidth={1} opacity={0.4} />
+            {/* DESKTOP — hub-and-spoke connector diagram */}
+            <div className="relative hidden min-h-[540px] w-full md:block lg:min-h-[600px]">
+              {/* spokes */}
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full text-ink/20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="50" y1="52" x2="50" y2="12" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                <line x1="50" y1="52" x2="17" y2="47" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                <line x1="50" y1="52" x2="83" y2="47" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                <line x1="50" y1="52" x2="25" y2="88" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                <line x1="50" y1="52" x2="75" y2="88" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              </svg>
 
-              {/* Nodes */}
-              <rect x="230" y="30" width="140" height="44" fill="#0a0a0a" />
-              <text x="300" y="56" textAnchor="middle" fontFamily="Archivo" fontSize="11" fontWeight="600" letterSpacing="2" fill="#f2eee6">GOVERNMENT</text>
+              {/* centre hub */}
+              <div className="absolute left-1/2 top-[52%] z-10 w-[28%] min-w-[168px] max-w-[240px] -translate-x-1/2 -translate-y-1/2">
+                <div className="flex h-full flex-col items-center gap-3 border border-ink bg-ink px-5 py-6 text-center text-paper">
+                  <span className="h-[3px] w-10 self-stretch bg-earth" aria-hidden="true" />
+                  <Mark className="h-8 w-auto text-paper" stroke={16} />
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em]">Mpho Madikwane</p>
+                  <p className="serif-i text-base text-paper/70">Not above — between them.</p>
+                </div>
+              </div>
 
-              <rect x="50" y="190" width="140" height="44" stroke="#0a0a0a" strokeWidth="1" fill="#f2eee6" />
-              <text x="120" y="216" textAnchor="middle" fontFamily="Archivo" fontSize="11" fontWeight="600" letterSpacing="2">PRIVATE SECTOR</text>
+              {/* sector nodes */}
+              {[
+                { n: "01", label: "Government", x: 50, y: 12 },
+                { n: "02", label: "Private Sector", x: 17, y: 47 },
+                { n: "03", label: "Education", x: 83, y: 47 },
+                { n: "04", label: "NPOs", x: 25, y: 89 },
+                { n: "05", label: "Communities", x: 75, y: 89 },
+              ].map((node) => (
+                <div
+                  key={node.label}
+                  className="absolute z-10 flex h-[78px] w-[34%] max-w-[220px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 border border-ink/25 bg-paper px-3 py-3 text-center transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper"
+                  style={{ left: `${node.x}%`, top: `${node.y}%` }}
+                >
+                  <span className="eyebrow mono-num text-xs opacity-50">{node.n}</span>
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] md:text-xs">{node.label}</span>
+                </div>
+              ))}
+            </div>
 
-              <rect x="410" y="190" width="140" height="44" stroke="#0a0a0a" strokeWidth="1" fill="#f2eee6" />
-              <text x="480" y="216" textAnchor="middle" fontFamily="Archivo" fontSize="11" fontWeight="600" letterSpacing="2">EDUCATION</text>
-
-              <rect x="230" y="340" width="140" height="44" stroke="#0a0a0a" strokeWidth="1" fill="#f2eee6" />
-              <text x="300" y="366" textAnchor="middle" fontFamily="Archivo" fontSize="11" fontWeight="600" letterSpacing="2">NPOs</text>
-
-              <rect x="230" y="470" width="140" height="44" stroke="#0a0a0a" strokeWidth="1" fill="#f2eee6" />
-              <text x="300" y="496" textAnchor="middle" fontFamily="Archivo" fontSize="11" fontWeight="600" letterSpacing="2">COMMUNITIES</text>
-
-              {/* Centre block */}
-              <rect x="240" y="160" width="120" height="56" fill="#b8461d" />
-              <text x="300" y="189" textAnchor="middle" fontFamily="Archivo" fontSize="9" fontWeight="600" letterSpacing="2" fill="#f2eee6">MPHO MADIKWANE</text>
-            </svg>
+            {/* MOBILE — stacked hub + node cards */}
+            <div className="flex flex-col items-center md:hidden">
+              <div className="flex w-full flex-col items-center gap-3 border border-ink bg-ink px-6 py-8 text-center text-paper">
+                <span className="h-[3px] w-10 bg-earth" aria-hidden="true" />
+                <Mark className="h-8 w-auto" stroke={16} />
+                <p className="font-sans text-sm font-semibold uppercase tracking-[0.22em]">Mpho Madikwane</p>
+                <p className="serif-i text-base text-paper/70">Not above — between them.</p>
+              </div>
+              <div className="h-8 w-px bg-ink/25" aria-hidden="true" />
+              <div className="grid w-full grid-cols-2 gap-3">
+                {[
+                  { n: "01", label: "Government" },
+                  { n: "02", label: "Private Sector" },
+                  { n: "03", label: "Education" },
+                  { n: "04", label: "NPOs" },
+                  { n: "05", label: "Communities" },
+                ].map((node, i) => (
+                  <div
+                    key={node.label}
+                    className={`flex flex-col items-center justify-center gap-1.5 border border-ink/25 bg-paper px-3 py-4 text-center transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-paper ${
+                      i === 4 ? "col-span-2" : ""
+                    }`}
+                  >
+                    <span className="eyebrow mono-num text-xs opacity-50">{node.n}</span>
+                    <span className="font-sans text-sm font-semibold uppercase tracking-[0.14em]">{node.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -70,7 +119,7 @@ export default function Partners() {
                   <span className="eyebrow opacity-40">Partner</span>
                   <div>
                     <h3 className="display text-3xl md:text-5xl">{p.title}</h3>
-                    <p className="serif-i mt-4 text-lg md:text-xl opacity-70">{p.desc}</p>
+                    <p className="serif-i mt-4 text-xl md:text-xl opacity-70">{p.desc}</p>
                   </div>
                 </div>
               </a>

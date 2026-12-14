@@ -24,7 +24,7 @@ export default function Programmes() {
               <span className="eyebrow">Pillar 01</span>
               <h2 className="display mt-4 text-4xl md:text-6xl">Youth & Human Development</h2>
               <p className="serif-i mt-4 text-xl opacity-70">Developing people and capabilities.</p>
-              <p className="mt-6 text-lg leading-relaxed md:text-xl">
+              <p className="mt-6 text-xl leading-relaxed md:text-xl">
                 We work with unemployed youth, students, graduates, under-skilled young people and aspiring entrepreneurs. Our programmes begin with understanding their lived realities — then design pathways that build real capability, not temporary activity.
               </p>
             </div>
@@ -40,7 +40,7 @@ export default function Programmes() {
               <span className="eyebrow">Pillar 02</span>
               <h2 className="display mt-4 text-4xl md:text-6xl">Skills & Economic Opportunity</h2>
               <p className="serif-i mt-4 text-xl opacity-70">Creating pathways into economic participation.</p>
-              <p className="mt-6 text-lg leading-relaxed md:text-xl">
+              <p className="mt-6 text-xl leading-relaxed md:text-xl">
                 Training alone is not enough. We design pathways that connect skills development to workplace exposure, experience, employment, enterprise or further education. Employers are part of the ecosystem — not an afterthought.
               </p>
             </div>
@@ -62,7 +62,7 @@ export default function Programmes() {
               <span className="eyebrow">Pillar 03</span>
               <h2 className="display mt-4 text-4xl md:text-6xl">Community Development</h2>
               <p className="serif-i mt-4 text-xl opacity-70">Supporting communities to shape their own future.</p>
-              <p className="mt-6 text-lg leading-relaxed md:text-xl">
+              <p className="mt-6 text-xl leading-relaxed md:text-xl">
                 Communities are not objects of development — they are participants in it. We work with NPOs, CBOs, youth organisations and grassroots groups to build capability, coordination and access — from within, not above.
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function Programmes() {
               <span className="eyebrow opacity-60">Pillar 04</span>
               <h2 className="display mt-4 text-4xl md:text-6xl">Partnerships & Social Investment</h2>
               <p className="serif-i mt-4 text-xl opacity-70">Connecting resources to measurable outcomes.</p>
-              <p className="mt-6 text-lg leading-relaxed opacity-90 md:text-xl">
+              <p className="mt-6 text-xl leading-relaxed opacity-90 md:text-xl">
                 We seek partners who want to create outcomes — not simply fund activities. Corporate, government, education, philanthropic and programme partnerships all feed into a single model: insight, design, connection, delivery, measurement, scale.
               </p>
             </div>

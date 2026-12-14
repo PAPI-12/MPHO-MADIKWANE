@@ -122,13 +122,13 @@ export function Footer() {
           <div className="col-span-12 md:col-span-4">
             <Link to="/" className="flex items-center gap-2 text-ink">
               <Mark className="h-10 w-auto" stroke={14} />
-              <Wordmark className="text-xs" />
+              <Wordmark className="text-sm" />
             </Link>
             <p className="serif-i mt-6 max-w-xs text-xl opacity-70">Social impact. Community development. Skills. Partnerships.</p>
           </div>
           <div className="col-span-6 md:col-span-3 md:col-start-6">
             <p className="eyebrow mb-4">Explore</p>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="space-y-2 text-base font-medium">
               <li><Link to="/" className="opacity-60 hover:opacity-100">Home</Link></li>
               <li><Link to="/about" className="opacity-60 hover:opacity-100">About</Link></li>
               <li><Link to="/programmes" className="opacity-60 hover:opacity-100">Programmes</Link></li>
@@ -138,7 +138,7 @@ export function Footer() {
           </div>
           <div className="col-span-6 md:col-span-3 md:col-start-10">
             <p className="eyebrow mb-4">Connect</p>
-            <ul className="space-y-2 text-sm font-medium">
+            <ul className="space-y-2 text-base font-medium">
               <li><Link to="/contact" className="opacity-60 hover:opacity-100">Contact</Link></li>
               <li><span className="opacity-60">Johannesburg, South Africa</span></li>
               <li><span className="opacity-60">MPHOMADIKWANESDMZ@GMAIL.COM</span></li>

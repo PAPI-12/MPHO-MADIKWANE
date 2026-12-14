@@ -32,46 +32,67 @@ export default function About() {
         </div>
       </section>
 
-      {/* PHILOSOPHY */}
-      <section className="border-t border-ink/20 bg-paper px-6 py-16 md:px-12 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="grid grid-cols-12 gap-8 md:gap-16">
-            <div className="col-span-12 md:col-span-4">
-              <h2 className="display text-5xl md:text-7xl">Our purpose</h2>
-              <p className="serif-i mt-4 text-xl opacity-60">Not charity. Connection.</p>
-            </div>
-            <div className="col-span-12 md:col-span-8 md:pl-8">
-              <p className="serif text-3xl leading-[1.05] md:text-5xl">
-                To understand the social and economic realities affecting communities — and turn that understanding into practical opportunities for development, skills, participation and sustainable change.
-              </p>
-              <p className="mt-8 text-xl leading-snug md:text-2xl">
-                We believe communities should not simply receive solutions. They should participate in creating them. That belief shapes every programme we design, every partnership we build, and every measurement we publish.
-              </p>
-            </div>
-          </div>
+      {/* PHILOSOPHY — mobile: full-bleed image with copy in front; desktop: split editorial layout */}
+      <section className="relative min-h-[84vh] overflow-hidden border-t border-ink/20 bg-ink lg:min-h-[88vh] lg:bg-paper">
+        {/* image — full-bleed on mobile, right-half on desktop */}
+        <div className="absolute inset-0 lg:left-[46%] lg:right-0 lg:w-auto">
+          <img
+            src="/images/about-purpose.jpg"
+            alt="Mpho Madikwane at his desk in an office, reviewing development plans and data on a laptop"
+            className="img-mono absolute inset-0 h-full w-full object-cover object-[center_22%] lg:object-[50%_center]"
+          />
+          {/* soft bottom scrim for legibility — subject (the man, upper frame) stays bright */}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent pointer-events-none lg:hidden" />
+        </div>
+        {/* copy — bottom overlay on mobile; full-height paper panel on desktop */}
+        <div className="relative z-10 flex min-h-[84vh] flex-col justify-end px-6 pb-14 pt-28 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:min-h-0 lg:max-w-[46%] lg:flex-col lg:justify-center lg:border-r lg:border-ink/10 lg:bg-paper lg:px-12 lg:py-24 xl:px-16">
+          <p className="eyebrow text-paper/60 lg:text-ink/55">Our purpose</p>
+          <h2 className="display mt-5 text-5xl leading-[0.88] text-paper lg:mt-6 lg:max-w-none lg:text-6xl xl:text-7xl lg:text-ink">
+            Not charity. Connection.
+          </h2>
+          <p className="serif mt-7 max-w-xl text-2xl leading-[1.12] text-paper/90 lg:mt-8 lg:max-w-none lg:text-[1.9rem] lg:text-ink/90">
+            To understand the social and economic realities affecting communities — and turn that understanding into practical opportunities for development, skills, participation and sustainable change.
+          </p>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-paper/75 lg:mt-8 lg:max-w-none lg:border-t lg:border-ink/10 lg:pt-8 lg:text-xl lg:text-ink/70">
+            We believe communities should not simply receive solutions. They should participate in creating them. That belief shapes every programme we design, every partnership we build, and every measurement we publish.
+          </p>
         </div>
       </section>
 
-      {/* OPERATING PHILOSOPHY — six-block grid */}
-      <section className="border-t border-ink/20 bg-ink px-6 py-16 md:px-12 md:py-24">
-        <div className="mx-auto max-w-[1600px]">
-          <h2 className="display text-5xl text-paper md:text-7xl">Operating philosophy</h2>
-          <p className="serif-i mt-4 max-w-xl text-xl text-paper/70">Six moves. One loop. Everything feeds back into understanding.</p>
-          <div className="mt-10 grid grid-cols-1 gap-px bg-paper/20 md:grid-cols-3 md:grid-rows-2">
-            {[
-              ["Understand", "Research the context. Know the people before designing anything."],
-              ["Design", "Build the appropriate response — not a generic template."],
-              ["Connect", "Bring government, business, education and communities together."],
-              ["Deliver", "Turn resources into action — with clarity and accountability."],
-              ["Measure", "Determine what changed — for participants, communities, partners."],
-              ["Scale", "Replicate what creates value. Leave what doesn't."],
-            ].map(([k, v], i) => (
-              <div key={k} className="flex min-h-[220px] flex-col justify-between bg-ink p-6 md:p-8">
-                <span className="block text-xs font-medium tracking-[0.2em] text-paper/30">STEP 0{i + 1}</span>
-                <h3 className="display text-3xl text-paper md:text-4xl">{k}</h3>
-                <p className="serif-i text-base text-paper/70">{v}</p>
-              </div>
-            ))}
+      {/* OPERATING PHILOSOPHY — full-bleed image, translucent rounded tiles in front */}
+      <section className="relative overflow-hidden border-t border-ink/20 bg-ink text-paper">
+        <img
+          src="/images/home-hero-a.jpg"
+          alt="Mpho Madikwane facilitating a community skills workshop"
+          className="img-mono absolute inset-0 h-full w-full object-cover object-[68%_center]"
+        />
+        {/* scrim — lighter, leaves the image visible while the copy stays legible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/10" />
+        <div className="relative z-10 flex min-h-[72vh] flex-col justify-end px-6 py-16 md:px-12 md:py-20 lg:px-16">
+          <div className="mx-auto w-full max-w-[1600px]">
+            <div className="pb-10 md:pb-12">
+              <h2 className="display text-4xl leading-[0.95] sm:text-5xl md:text-7xl">Operating<br />philosophy</h2>
+              <p className="serif-i mt-4 max-w-xl text-xl text-paper/85">Six moves. One loop. Everything feeds back into understanding.</p>
+            </div>
+            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:grid-rows-2">
+              {[
+                ["Understand", "Research the context. Know the people before designing anything."],
+                ["Design", "Build the appropriate response — not a generic template."],
+                ["Connect", "Bring government, business, education and communities together."],
+                ["Deliver", "Turn resources into action — with clarity and accountability."],
+                ["Measure", "Determine what changed — for participants, communities, partners."],
+                ["Scale", "Replicate what creates value. Leave what doesn't."],
+              ].map(([k, v], i) => (
+                <div
+                  key={k}
+                  className="flex min-h-[160px] flex-col justify-between gap-3 rounded-2xl border border-paper/20 bg-ink/50 p-6 backdrop-blur-md md:min-h-[200px] md:p-7"
+                >
+                  <span className="block text-sm font-medium tracking-[0.22em] text-paper/60">STEP 0{i + 1}</span>
+                  <h3 className="display text-2xl text-paper md:text-3xl">{k}</h3>
+                  <p className="serif-i text-lg leading-relaxed text-paper/90">{v}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -98,7 +119,7 @@ export default function About() {
           <div className="col-span-12 md:col-span-5 md:pl-8 md:border-l md:border-ink/10">
             <h2 className="display text-4xl md:text-6xl">What we are</h2>
             <p className="serif-i mt-6 text-2xl md:text-3xl">A social-impact connector and implementation partner.</p>
-            <p className="mt-6 text-lg leading-relaxed md:text-xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
+            <p className="mt-6 text-xl leading-relaxed md:text-xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
           </div>
         </div>
       </section>

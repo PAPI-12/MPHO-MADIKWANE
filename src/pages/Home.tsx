@@ -87,7 +87,7 @@ export default function Home() {
             </p>
             <Link
               to="/programmes"
-              className="group inline-flex items-center gap-3 border border-paper/40 px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-paper transition-all hover:bg-paper hover:text-ink"
+              className="group inline-flex items-center gap-3 border border-paper/40 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper transition-all hover:bg-paper hover:text-ink"
             >
               Our programmes <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -134,7 +134,7 @@ export default function Home() {
             </h2>
             <Link
               to="/programmes"
-              className="hidden shrink-0 border border-ink px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-paper sm:inline-block"
+              className="hidden shrink-0 border border-ink px-6 py-2.5 text-sm font-semibold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-paper sm:inline-block"
             >
               Explore programmes
             </Link>
@@ -177,8 +177,8 @@ export default function Home() {
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
-                  <span className="mono-num text-xs font-medium opacity-55">{item.n}</span>
-                  <h3 className="text-xs font-semibold uppercase leading-tight tracking-[0.08em] transition-colors group-hover:text-earth md:text-sm">
+                  <span className="mono-num text-sm font-medium opacity-55">{item.n}</span>
+                  <h3 className="text-sm font-semibold uppercase leading-tight tracking-[0.08em] transition-colors group-hover:text-earth md:text-base">
                     {item.title}
                   </h3>
                 </div>
@@ -188,7 +188,7 @@ export default function Home() {
 
           <Link
             to="/programmes"
-            className="mt-5 block border border-ink px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-paper sm:hidden"
+            className="mt-5 block border border-ink px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-paper sm:hidden"
           >
             Explore programmes
           </Link>
@@ -208,7 +208,7 @@ export default function Home() {
               <p className="eyebrow text-paper/60">Impact</p>
               <h2 className="display mt-6 text-4xl text-paper md:text-5xl lg:text-6xl">Evidence before action.</h2>
               <p className="serif-i mt-6 max-w-md text-lg text-paper/85 md:text-xl">Every programme begins with understanding — and ends with measurement of real outcomes.</p>
-              <Link to="/impact" className="mt-8 inline-block border border-paper/30 px-6 py-3 text-sm font-medium uppercase tracking-[0.18em] text-paper hover:bg-paper hover:text-ink transition-all">Explore impact</Link>
+              <Link to="/impact" className="mt-8 inline-block border border-paper/30 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper hover:bg-paper hover:text-ink transition-all">Explore impact</Link>
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between mb-12">
             <h2 className="display text-5xl md:text-7xl">Partners</h2>
-            <Link to="/partners" className="hidden items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] md:inline-flex hover:opacity-60 transition-opacity">
+            <Link to="/partners" className="hidden items-center gap-2 text-base font-medium uppercase tracking-[0.15em] md:inline-flex hover:opacity-60 transition-opacity">
               The ecosystem <Arrow className="h-4 w-4" />
             </Link>
           </div>
@@ -232,7 +232,7 @@ export default function Home() {
             ].map((p) => (
               <Link key={p.label} to="/partners" className="col-span-6 md:col-span-3 border-t border-ink pt-4 group">
                 <h4 className="display text-2xl md:text-4xl group-hover:text-earth transition-colors">{p.label}</h4>
-                <p className="serif-i mt-2 text-base opacity-60">{p.desc}</p>
+                <p className="serif-i mt-2 text-lg opacity-60">{p.desc}</p>
               </Link>
             ))}
           </div>
