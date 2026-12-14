@@ -130,7 +130,7 @@ export default function Home() {
                 title: "Community Development",
                 alt: "Circle group with someone standing up — community engagement",
               },
-            ].map((item) => (
+            ].map((item, index) => (
               <Link key={item.n} to="/programmes" className="group block bg-paper">
                 <div className="aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[3/4]">
                   <img
