@@ -14,6 +14,7 @@ const TITLE_CHARS: TitleChar[] = [
   { ch: ".", className: "text-ochre" },
 ];
 const HERO_TITLE_TOTAL = TITLE_CHARS.length;
+const WHAT_WE_ARE_COPY = "We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.";
 
 function useTypedTitle(totalChars: number) {
   const [visibleCount, setVisibleCount] = useState(0);
@@ -52,6 +53,45 @@ function useTypedTitle(totalChars: number) {
     timer = window.setTimeout(step, 0); // first character on the very first frame
     return () => clearTimeout(timer);
   }, [totalChars]);
+
+  return visibleCount;
+}
+
+function useTypedBody(enabled: boolean) {
+  const [visibleCount, setVisibleCount] = useState(0);
+
+  useEffect(() => {
+    if (!enabled) {
+      setVisibleCount(0);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleCount(WHAT_WE_ARE_COPY.length);
+      return;
+    }
+
+    let index = 0;
+    let timer: number | undefined;
+    const step = () => {
+      index += 1;
+      setVisibleCount(index);
+      if (index >= WHAT_WE_ARE_COPY.length) return;
+
+      // Keep the hero's human, slightly jittered typing feel, tuned for a paragraph.
+      const typed = WHAT_WE_ARE_COPY[index - 1];
+      const chance = Math.random();
+      let delay = 26 + Math.random() * 26;
+      if (chance < 0.035) delay = 210 + Math.random() * 130;
+      else if (chance < 0.14) delay = 85 + Math.random() * 75;
+      if (typed === " " && Math.random() < 0.16) delay = Math.max(delay, 95 + Math.random() * 70);
+      if (typed === "," || typed === "—") delay = Math.max(delay, 150 + Math.random() * 100);
+      if (typed === ".") delay = Math.max(delay, 230 + Math.random() * 120);
+      timer = window.setTimeout(step, delay);
+    };
+
+    timer = window.setTimeout(step, 0);
+    return () => clearTimeout(timer);
+  }, [enabled]);
 
   return visibleCount;
 }
@@ -108,26 +148,36 @@ export default function Home() {
   // already-finished animation by the time they scroll to it).
   const sec2Ref = useRef<HTMLElement>(null);
   const [sec2Phase, setSec2Phase] = useState<"idle" | "active" | "final">("idle");
+  const [sectionCopyReady, setSectionCopyReady] = useState(false);
+  const sectionCopyVisibleCount = useTypedBody(sectionCopyReady);
 
   useEffect(() => {
     const node = sec2Ref.current;
     if (!node) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !("IntersectionObserver" in window)) {
-      setSec2Phase("final"); // show every layer immediately — never blank
+      setSec2Phase("final");
+      setSectionCopyReady(true);
       return;
     }
+
+    let bodyTimer: number | undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           setSec2Phase("active");
           observer.disconnect();
+          // Let the four image wipes and title land before the paragraph types in.
+          bodyTimer = window.setTimeout(() => setSectionCopyReady(true), 6300);
         }
       },
       { threshold: 0.2 }
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (bodyTimer !== undefined) window.clearTimeout(bodyTimer);
+    };
   }, []);
 
   return (
@@ -222,12 +272,20 @@ export default function Home() {
           ))}
           <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-ink/40 to-ink/75" />
         </div>
-        {/* COPY — pops dramatically after 4th */}
+        {/* The heading fades in after the image sequence; body copy types in after the title settles. */}
         <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
-          <div className="max-w-4xl text-paper copy-reveal">
-            <p className="eyebrow mb-6 text-paper/65">What we are</p>
-            <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
-            <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
+          <div className="max-w-4xl text-paper">
+            <div className="copy-heading">
+              <p className="eyebrow mb-6 text-paper/65">What we are</p>
+              <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
+            </div>
+            <p className="serif-i relative mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl" aria-label={WHAT_WE_ARE_COPY}>
+              <span className="invisible" aria-hidden="true">{WHAT_WE_ARE_COPY}</span>
+              <span className={`copy-body-live absolute inset-0 ${sectionCopyReady ? "is-started" : ""}`} aria-hidden="true">
+                {WHAT_WE_ARE_COPY.slice(0, sectionCopyVisibleCount)}
+                {sectionCopyReady && sectionCopyVisibleCount < WHAT_WE_ARE_COPY.length && <span className="typing-caret" />}
+              </span>
+            </p>
           </div>
         </div>
         <div className="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0"><span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
