@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { apiPost, ApiError } from "../lib/api";
+import { useMemo, useState, type FormEvent } from "react";
+import { CONTACT_EMAIL, buildMailto, deliverContactMessage } from "../lib/contact";
 
-type Status = "idle" | "sending" | "sent" | "error" | "rate";
+type Status = "idle" | "sending" | "sent" | "pending" | "error" | "rate";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -12,6 +12,13 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [body, setBody] = useState("");
   const [honeypot, setHoneypot] = useState("");
+
+  // Live mailto draft — stays current with whatever is typed, so even the
+  // direct-email link carries the visitor's message.
+  const draftHref = useMemo(
+    () => buildMailto({ name, email, message: body }),
+    [name, email, body]
+  );
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,29 +41,42 @@ export default function Contact() {
 
     setStatus("sending");
     setMessage("");
-    try {
-      await apiPost("/api/contact", {
-        name: trimmedName,
-        email: trimmedEmail,
-        message: trimmedBody.slice(0, 4000),
-        company: honeypot, // honeypot — bots fill it, humans never see it
-      });
+    const result = await deliverContactMessage({
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedBody.slice(0, 4000),
+      company: honeypot, // honeypot — bots fill it, humans never see it
+    });
+
+    if (result.status === "sent") {
       setStatus("sent");
       setMessage("Message received — we'll come back to you within two working days.");
       setName("");
       setEmail("");
       setBody("");
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 429) {
-        setStatus("rate");
-        setMessage("Too many messages too quickly — give it a minute and try again.");
-      } else {
-        setStatus("error");
-        setMessage(
-          "Couldn't send right now. Email MPHOMADIKWANESDMZ@GMAIL.COM instead."
-        );
-      }
+      return;
     }
+    if (result.status === "pending-activation") {
+      setStatus("pending");
+      setMessage(
+        `Message queued — it lands in our inbox as soon as the one-time activation completes. To reach us immediately, email ${CONTACT_EMAIL}.`
+      );
+      return;
+    }
+    if (result.status === "rate") {
+      setStatus("rate");
+      setMessage("Too many messages too quickly — give it a minute and try again.");
+      return;
+    }
+    if (result.status === "invalid") {
+      setStatus("error");
+      setMessage(result.message);
+      return;
+    }
+    setStatus("error");
+    setMessage(
+      `Couldn't send right now. Use “Or email directly” or write to ${CONTACT_EMAIL}.`
+    );
   }
 
   const inputCls =
@@ -167,7 +187,7 @@ export default function Contact() {
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>
               <a
-                href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM"
+                href={draftHref}
                 className="text-sm font-medium uppercase tracking-[0.14em] opacity-55 transition-opacity hover:opacity-100"
               >
                 Or email directly
@@ -181,9 +201,11 @@ export default function Contact() {
               className={`mt-4 min-h-6 text-base ${
                 status === "sent"
                   ? "text-growth"
-                  : status === "error" || status === "rate"
+                  : status === "pending"
                     ? "text-earth"
-                    : "opacity-0"
+                    : status === "error" || status === "rate"
+                      ? "text-earth"
+                      : "opacity-0"
               }`}
             >
               {message}

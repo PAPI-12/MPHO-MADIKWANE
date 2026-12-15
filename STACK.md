@@ -40,7 +40,14 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
   `POST /api/client-errors`, `GET /api/health|ready`. (`server/app.js`, `server/routes/*`)
 - Contact flow: validation → honeypot → rate limit → persistent storage.
 - The Contact page form consumes the API with timeouts and friendly errors
-  (`src/lib/api.ts`, `src/pages/Contact.tsx`).
+  (`src/lib/contact.ts`, `src/pages/Contact.tsx`). Delivery is dual-channel so
+  "Send message" works on every host: `POST /api/contact` (stored) **and** a
+  browser-side email relay to the inbox (FormSubmit AJAX) run in parallel; if
+  both fail the page keeps a prefilled `mailto:` draft as the last resort.
+  Static hosts (no Node server) are covered by the relay alone.
+- `server/app.js` exports `createApiApp()` — the same `/api` surface is mounted
+  in-process by Vite (`vite.config.ts`) for `npm run dev` and `npm run preview`,
+  so the form works with a single command (no separate `npm run dev:api`).
 
 ## 3. Database and storage
 - Repository pattern over atomic JSON collections (`tmp file + rename`, so a
