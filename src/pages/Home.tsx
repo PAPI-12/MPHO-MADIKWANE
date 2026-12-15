@@ -31,21 +31,19 @@ function useTypedTitle(totalChars: number) {
       setVisibleCount(i);
       if (i >= totalChars) return;
 
-      // Pacing — like a real human, not a robot: jittered normal cadence,
-      // hesitations, a thinking pause now and then, and a longer beat
-      // when they press return to move the next line down.
-      // Kept tight so the full headline lands in ~2s — content first, personality second.
+      // A measured, human typing rhythm: clear character pacing, occasional
+      // hesitations, and a longer breath at the line break.
       const justTyped = TITLE_CHARS[i - 1];
       const r = Math.random();
-      let delay = 18 + Math.random() * 34;
-      if (r < 0.05) delay = 240 + Math.random() * 180;      // "thinking" pause
-      else if (r < 0.2) delay = 90 + Math.random() * 80;    // hesitation
+      let delay = 45 + Math.random() * 45;
+      if (r < 0.05) delay = 320 + Math.random() * 220;      // thinking pause
+      else if (r < 0.2) delay = 140 + Math.random() * 100;  // hesitation
 
       if (justTyped && justTyped.ch === " " && Math.random() < 0.3) {
-        delay = Math.max(delay, 110 + Math.random() * 110); // think at the word boundary
+        delay = Math.max(delay, 190 + Math.random() * 150); // breathe at the word boundary
       }
       if (justTyped && justTyped.ch === "\n") {
-        delay = 300 + Math.random() * 260;                  // return — think before the next line
+        delay = 500 + Math.random() * 300;                  // pause before the next line
       }
 
       timer = window.setTimeout(step, delay);
