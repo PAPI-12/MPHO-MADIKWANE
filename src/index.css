@@ -221,25 +221,57 @@ body {
 
 @keyframes fadePop{0%{opacity:0;transform:scale(0.96) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes reveal-once{0%{transform:translateX(-100%) scale(1.05);opacity:0}50%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
-@keyframes reveal-drama{
-  0%{transform:translateX(-60%) scale(1.25);opacity:0}
-  25%{transform:translateX(-30%) scale(1.08);opacity:0.5}
-  60%{transform:translateX(0) scale(1);opacity:1}
-  100%{transform:translateX(0) scale(1);opacity:1}
+/* WHAT WE ARE (Home 2nd section) — full-width portrait sequence.
+   Alternating horizontal curtains keep the transitions bold but controlled. */
+.sec2-full-image {
+  transform: scale(1.045);
+  filter: grayscale(1) contrast(1.06) brightness(0.72);
 }
-/* WHAT WE ARE (Home 2nd section) — every layer is sequenced from the moment the
-   viewer REACHES the section (.sec2-active, set by IntersectionObserver), never
-   from page load. Before arrival the copy is fully visible on mobile; desktop
-   copy pops ~0.8s after arrival. Reduced-motion / no-IO => .sec2-final = all visible. */
-.copy-reveal { opacity: 1; }
-.sec2-active .sec2-img-3 { animation: reveal-drama 5s ease-out forwards; animation-delay: 0.2s; }
-.sec2-active .sec2-img-4 { animation: reveal-drama 5s ease-out forwards; animation-delay: 1.6s; }
-@media (min-width: 768px) {
-  .sec2-active .copy-reveal { opacity: 0; animation: fadePop 0.5s ease-out 0.8s forwards; }
+.sec2-image-base {
+  opacity: 1;
+  transition: transform 7s ease-out, filter 1.4s ease-out;
 }
-.sec2-final .sec2-img-3,
-.sec2-final .sec2-img-4 { opacity: 1 !important; animation: none !important; transform: none !important; }
-.sec2-final .copy-reveal { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+.sec2-active .sec2-image-base {
+  transform: scale(1.11);
+  filter: grayscale(1) contrast(1.08) brightness(0.56);
+}
+.sec2-image-reveal {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+@keyframes sec2-curtain-from-left {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0.85; transform: scale(1.1) translateX(-1.5%); }
+  100% { clip-path: inset(0); opacity: 1; transform: scale(1) translateX(0); }
+}
+@keyframes sec2-curtain-from-right {
+  0% { clip-path: inset(0 0 0 100%); opacity: 0.85; transform: scale(1.1) translateX(1.5%); }
+  100% { clip-path: inset(0); opacity: 1; transform: scale(1) translateX(0); }
+}
+@keyframes sec2-curtain-from-center {
+  0% { clip-path: inset(0 50%); opacity: 0.85; transform: scale(1.12); }
+  100% { clip-path: inset(0); opacity: 1; transform: scale(1); }
+}
+.sec2-active .sec2-image-reveal-1 { animation: sec2-curtain-from-left 1.95s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
+.sec2-active .sec2-image-reveal-2 { animation: sec2-curtain-from-right 1.95s cubic-bezier(0.76, 0, 0.24, 1) 2.2s both; }
+.sec2-active .sec2-image-reveal-3 { animation: sec2-curtain-from-center 2.1s cubic-bezier(0.76, 0, 0.24, 1) 4s both; }
+@keyframes sec2-heading-entrance {
+  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.copy-heading { opacity: 0; transform: translateY(16px); filter: blur(3px); }
+.sec2-active .copy-heading { animation: sec2-heading-entrance 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) 6.25s forwards; }
+.copy-body-live { opacity: 0; }
+.copy-body-live.is-started { opacity: 1; transition: opacity 400ms ease-out; }
+.sec2-final .sec2-image-reveal { clip-path: none !important; opacity: 1 !important; animation: none !important; transform: none !important; }
+.sec2-final .sec2-image-base { transform: none !important; }
+.sec2-final .copy-heading { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+.sec2-final .copy-body-live { opacity: 1 !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sec2-active .sec2-image-reveal { clip-path: none !important; opacity: 1 !important; animation: none !important; transform: none !important; }
+  .sec2-active .sec2-image-base { transform: none !important; transition: none !important; }
+  .sec2-active .copy-heading { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+  .sec2-active .copy-body-live { opacity: 1 !important; transition: none !important; }
+}
 
 /* Typing caret for the hero title */
 @keyframes typing-caret {
