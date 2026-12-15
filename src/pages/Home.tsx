@@ -194,8 +194,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — split-screen, iris reveal, then a diamond-unfold transition.
-          All motion starts when this section is reached (IntersectionObserver). */}
+      {/* WHAT WE ARE — six-image contact sheet with staggered shutter reveals.
+          The tiles assemble only when this section is reached. */}
       <section
         ref={sec2Ref}
         className={`relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh] ${
@@ -203,21 +203,26 @@ export default function Home() {
         }`}
       >
         <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
-        {/* 2 BASE IMAGES — always visible */}
-        <div className="absolute inset-0 grid grid-cols-2">
-          <div className="sec2-base-panel sec2-base-left relative overflow-hidden border-r border-paper/20"><img loading="eager" src="/images/community.jpg" alt="Community members meeting and sharing ideas" className="sec2-base-photo img-mono h-full w-full object-cover opacity-100" /></div>
-          <div className="sec2-base-panel sec2-base-right relative overflow-hidden"><img loading="eager" src="/images/research.jpg" alt="Field research and community insight" className="sec2-base-photo img-mono h-full w-full object-cover opacity-100" /></div>
-        </div>
-        {/* 3RD IMAGE — an iris opens from the community scene */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="eager" src="/images/sec2-community.jpg" alt="Community members taking part in a discussion" className="img-mono sec2-img-3 absolute inset-0 h-full w-full object-cover opacity-0" />
-        </div>
-        {/* 4TH IMAGE — a diamond aperture unfolds into the research scene */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="eager" src="/images/sec2-research.jpg" alt="Field research and social insight" className="img-mono sec2-img-4 absolute inset-0 h-full w-full object-cover opacity-0" />
-        </div>
-        <div className="absolute inset-0 bg-ink/20" />
-        <div className="sec2-thread absolute inset-y-0 left-1/2 z-20 hidden w-px origin-top bg-ochre md:block" aria-hidden="true" />
+          {/* Six-image contact sheet, revealed tile-by-tile as the section enters view. */}
+          <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-[2px] bg-paper/20 p-[2px] md:gap-1 md:p-1">
+            {[
+              "/images/community.jpg",
+              "/images/research.jpg",
+              "/images/sec2-community.jpg",
+              "/images/gen-community.jpg",
+              "/images/sec2-research.jpg",
+              "/images/gen-social.jpg",
+            ].map((src, index) => (
+              <div
+                key={src}
+                className={`sec2-tile sec2-tile-${index + 1} relative min-h-0 overflow-hidden bg-ink`}
+                style={{ transitionDelay: sec2Phase === "active" ? `${index * 110}ms` : "0ms" }}
+              >
+                <img loading="eager" src={src} alt="" aria-hidden="true" className="sec2-tile-photo img-mono h-full w-full object-cover" />
+              </div>
+            ))}
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-ink/30 to-ink/65" />
         </div>
         {/* COPY — pops dramatically after 4th */}
         <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
