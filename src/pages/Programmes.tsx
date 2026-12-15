@@ -17,6 +17,12 @@ export default function Programmes() {
     video.play().catch(() => {});
   }, [reducedMotion]);
 
+  // as soon as the first frame is available, start playback right away
+  const handleLoadedData = () => {
+    if (reducedMotion) return;
+    videoRef.current?.play().catch(() => {});
+  };
+
   const handleVideoEnded = () => {
     loopsFinishedRef.current += 1;
     const video = videoRef.current;
@@ -43,11 +49,13 @@ export default function Programmes() {
           <video
             ref={videoRef}
             src="/images/programs-hero.mp4"
+            poster="/images/home-hero-b.jpg"
             muted
             autoPlay
             playsInline
             controls={false}
             preload="auto"
+            onLoadedData={handleLoadedData}
             onEnded={handleVideoEnded}
             aria-hidden="true"
             className={`img-mono absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
