@@ -205,8 +205,8 @@ export default function Home() {
         <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
         {/* 2 BASE IMAGES — always visible */}
         <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20"><img loading="eager" src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
-          <div className="relative overflow-hidden"><img loading="eager" src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="sec2-base-panel sec2-base-left relative overflow-hidden border-r border-paper/20"><img loading="eager" src="/images/community.jpg" alt="Community members meeting and sharing ideas" className="sec2-base-photo img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="sec2-base-panel sec2-base-right relative overflow-hidden"><img loading="eager" src="/images/research.jpg" alt="Field research and community insight" className="sec2-base-photo img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
         {/* 3RD IMAGE — an iris opens from the community scene */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
@@ -217,7 +217,7 @@ export default function Home() {
           <img loading="eager" src="/images/sec2-research.jpg" alt="Field research and social insight" className="img-mono sec2-img-4 absolute inset-0 h-full w-full object-cover opacity-0" />
         </div>
         <div className="absolute inset-0 bg-ink/20" />
-        <div className="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />
+        <div className="sec2-thread absolute inset-y-0 left-1/2 z-20 hidden w-px origin-top bg-ochre md:block" aria-hidden="true" />
         </div>
         {/* COPY — pops dramatically after 4th */}
         <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
