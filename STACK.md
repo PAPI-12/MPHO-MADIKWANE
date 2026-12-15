@@ -33,6 +33,15 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
   fallback. (`public/sw.js`, `src/lib/sw.ts`)
 - `ErrorBoundary` guarantees a styled fallback instead of a blank screen.
   (`src/components/ErrorBoundary.tsx`)
+- Home programme cards are animated three-photo **decks** built from the Drive
+  "Programmes" folder images. Every photo change is a 3×3 **assembly** — the
+  incoming frame arrives as nine pieces that settle into place (per-card
+  choreography: cascade / curtain / converge), the blueprint seams dissolve,
+  the last piece clicks home with an ochre outline, and a sweep of light
+  crosses the finished frame while the old photo recedes underneath. One
+  shared 4.6 s cycle drives all three cards, pausing off-screen and on hidden
+  tabs; `prefers-reduced-motion` falls back to a quiet crossfade.
+  (`src/components/ProgrammeDeck.tsx`, `src/pages/Home.tsx`, `src/index.css`)
 
 ## 2. APIs and backend logic
 - Express app with a strict middleware pipeline and versioned JSON API:

@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Frame";
+import ProgrammeDeck, {
+  type DeckChoreography,
+  type DeckImage,
+} from "../components/ProgrammeDeck";
 
 type TitleChar = { ch: string; className?: string };
 
@@ -107,6 +111,79 @@ const heroImages = [
   },
 ];
 
+type ProgrammeCard = {
+  n: string;
+  title: string;
+  choreography: DeckChoreography;
+  images: DeckImage[];
+};
+
+/**
+ * The three home programme cards, each a deck of three photos from the
+ * Drive "Programmes" folder. The shared cycle shows index 1 of card 01 and
+ * index 2 of card 03 at the same time, so the one photo they share
+ * (b1-youth) never appears on two cards at once.
+ */
+const PROGRAMME_CARDS: ProgrammeCard[] = [
+  {
+    n: "01",
+    title: "Youth & Human Development",
+    choreography: "cascade",
+    images: [
+      {
+        src: "/images/programmes/pillar-01.jpg",
+        alt: "Young graduates embracing in celebration after their graduation ceremony",
+      },
+      {
+        src: "/images/programmes/b1-youth.jpg",
+        alt: "Young learners taking part in a youth session at a community hall",
+      },
+      {
+        src: "/images/programmes/b2-digital.jpg",
+        alt: "Students learning computer skills in a digital classroom",
+      },
+    ],
+  },
+  {
+    n: "02",
+    title: "Skills & Economic Opportunity",
+    choreography: "curtain",
+    images: [
+      {
+        src: "/images/programmes/b1-skills.jpg",
+        alt: "A young welder practising in a technical skills workshop",
+      },
+      {
+        src: "/images/programmes/pillar-02.jpg",
+        alt: "A learner wiring an electrical panel during technical training",
+      },
+      {
+        src: "/images/programmes/pillar-04.jpg",
+        alt: "A walkthrough of a busy skills development workshop floor",
+      },
+    ],
+  },
+  {
+    n: "03",
+    title: "Community Development",
+    choreography: "converge",
+    images: [
+      {
+        src: "/images/programmes/pillar-03.jpg",
+        alt: "Community members tending a shared vegetable garden",
+      },
+      {
+        src: "/images/programmes/b1-partnership.jpg",
+        alt: "Community members and partners meeting around a shared table",
+      },
+      {
+        src: "/images/programmes/b1-youth.jpg",
+        alt: "Young people learning together at a community programme",
+      },
+    ],
+  },
+];
+
 export default function Home() {
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
   const titleVisibleCount = useTypedTitle(HERO_TITLE_TOTAL);
@@ -118,23 +195,31 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  // Reveal effect for the three programme cards — fires once when the section enters the viewport
+  // Reveal effect for the three programme cards — fires when the section
+  // enters the viewport. The same observer keeps tracking visibility so the
+  // shared photo cycle can pause whenever the section is off-screen.
   const programmesSectionRef = useRef<HTMLElement>(null);
   const [cardsRevealed, setCardsRevealed] = useState(false);
+  const [sectionInView, setSectionInView] = useState(false);
 
   useEffect(() => {
     const node = programmesSectionRef.current;
     if (!node) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !("IntersectionObserver" in window)) {
+    if (reduced) setCardsRevealed(true);
+    if (!("IntersectionObserver" in window)) {
       setCardsRevealed(true);
+      setSectionInView(true);
       return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
+        const entry = entries[0];
+        if (entry.isIntersecting) {
           setCardsRevealed(true);
-          observer.disconnect();
+          setSectionInView(true);
+        } else {
+          setSectionInView(false);
         }
       },
       { threshold: 0.25 }
@@ -142,6 +227,29 @@ export default function Home() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  // One shared cycle drives all three programme decks: a new photo every
+  // 4.6s while the section is on screen and the tab is visible — paused
+  // otherwise (off-screen or hidden tab), so no assemblies run unseen.
+  const [cycleIndex, setCycleIndex] = useState(0);
+  const [tabVisible, setTabVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden
+  );
+
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const cycleActive = sectionInView && tabVisible;
+  useEffect(() => {
+    if (!cycleActive) return;
+    const timer = window.setInterval(() => {
+      setCycleIndex((prev) => (prev + 1) % PROGRAMME_CARDS.length);
+    }, 4600);
+    return () => window.clearInterval(timer);
+  }, [cycleActive]);
 
   // WHAT WE ARE (2nd section) — the cinematic sequence must start the moment
   // the viewer REACHES the section, never on page load (no blank waiting, no
@@ -307,26 +415,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-px bg-ink/20 md:grid-cols-3">
-            {[
-              {
-                n: "01",
-                img: "/images/graduates.jpg",
-                title: "Youth & Human Development",
-                alt: "Young South African graduates moving into opportunity",
-              },
-              {
-                n: "02",
-                img: "/images/skills.jpg",
-                title: "Skills & Economic Opportunity",
-                alt: "A young South African woman developing technical skills",
-              },
-              {
-                n: "03",
-                img: "/images/enterprise.jpg",
-                title: "Community Development",
-                alt: "Young entrepreneur working on a laptop inside a shipping container workshop",
-              },
-            ].map((item, index) => (
+            {PROGRAMME_CARDS.map((item, index) => (
               <Link
                 key={item.n}
                 to="/programmes"
@@ -336,10 +425,11 @@ export default function Home() {
                 style={{ transitionDelay: cardsRevealed ? `${index * 450}ms` : "0ms" }}
               >
                 <div className="aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[3/4]">
-                  <img
-                    src={item.img}
-                    alt={item.alt}
-                    className="img-mono h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  <ProgrammeDeck
+                    images={item.images}
+                    choreography={item.choreography}
+                    index={cycleIndex}
+                    className="transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
