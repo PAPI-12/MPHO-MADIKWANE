@@ -1,13 +1,60 @@
+import { useEffect, useRef, useState } from "react";
+
+const MAX_LOOPS = 2;
+
 export default function About() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const loopsFinishedRef = useRef(0);
+  const [isFinished, setIsFinished] = useState(false);
+  const [reducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.play().catch(() => {});
+  }, [reducedMotion]);
+
+  const handleVideoEnded = () => {
+    loopsFinishedRef.current += 1;
+    const video = videoRef.current;
+    if (!video) return;
+    if (loopsFinishedRef.current >= MAX_LOOPS) {
+      setIsFinished(true);
+      return;
+    }
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  };
+
   return (
     <>
-      {/* ABOUT HERO — full-bleed image, title overlaid cleanly at the base */}
+      {/* ABOUT HERO — video plays in the background, 2 loops, then settles on the original image */}
       <section className="relative border-t border-ink/20 min-h-[82vh] w-full overflow-hidden md:min-h-[90vh]">
+        {/* original image — poster + final resting state */}
         <img
           src="/images/about-hero.jpg"
           alt="Mpho Madikwane, dressed in a suit, smiling while listening to a woman as they plant a sapling, with workers in blue uniforms behind a Community Building banner"
           className="img-mono absolute inset-0 h-full w-full object-cover object-[center_20%]"
         />
+        {!reducedMotion && (
+          <video
+            ref={videoRef}
+            src="/images/about-hero.mp4"
+            muted
+            autoPlay
+            playsInline
+            controls={false}
+            preload="auto"
+            onEnded={handleVideoEnded}
+            aria-hidden="true"
+            className={`img-mono absolute inset-0 h-full w-full object-cover object-[center_20%] transition-opacity duration-1000 ${
+              isFinished ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          />
+        )}
         {/* gentle bottom scrim for legibility; upper area (the subject) stays bright */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-12 md:px-12 md:pb-16">
