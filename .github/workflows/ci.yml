@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
-# CI/CD — every push: typecheck → unit/API tests → production build →
-# container image. On main, the image is published to GHCR and (when a
-# deploy webhook is configured) a rolling deploy is triggered.
+# CI/CD — every push/PR: dependency audit → typecheck → unit/API tests →
+# production build → container image (main only) → rolling deploy (main only,
+# when a deploy webhook is configured).
 # ---------------------------------------------------------------------------
 name: CI
 
@@ -10,14 +10,19 @@ on:
     branches: [main]
   pull_request:
 
+# Cancel superseded runs on the same ref — no wasted compute, faster feedback.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build-test:
     name: Build & test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -29,14 +34,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit dependencies (fails on high/critical in production deps)
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Typecheck (frontend foundations)
         run: npm run typecheck
 
-      - name: Test (backend: auth, rate limits, storage, RLS, API)
+      - name: Test (backend: auth, rate limits, storage, RLS, API, contact delivery)
         run: npm test
 
       - name: Production build
         run: npm run build
+
+      - name: Verify performance budgets (bundle, media, cache headers)
+        run: npm run audit:perf
 
       - name: Upload SPA artifact
         uses: actions/upload-artifact@v4
@@ -50,6 +61,10 @@ jobs:
     needs: build-test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
 
@@ -73,6 +88,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   deploy:
     name: Rolling deploy
@@ -81,7 +98,14 @@ jobs:
     # variable — CI stays green until the infrastructure exists.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_WEBHOOK != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: production
     steps:
       - name: Trigger rolling update
-        run: curl -fsS -X POST -H "X-Deploy-Key: ${{ secrets.DEPLOY_KEY }}" "${{ vars.DEPLOY_WEBHOOK }}"
+        env:
+          DEPLOY_WEBHOOK: ${{ vars.DEPLOY_WEBHOOK }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: >-
+          curl -fsS -X POST
+          -H "X-Deploy-Key: ${DEPLOY_KEY}"
+          "${DEPLOY_WEBHOOK}"

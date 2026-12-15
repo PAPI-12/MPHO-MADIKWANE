@@ -1,6 +1,34 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
+   Fonts — self-hosted, hashed, preloaded (zero external requests, zero
+   render-blocking CSS chains). Archivo is one variable file covering the
+   full wght 100–900 × wdth 62–125 space the editorial type uses.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-wdth.258a93fe.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-400.37ddf465.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-400-italic.24e6c99c.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------------------
    Native app viewport lock — zero zoom, no rubber-band bounce, no h-shift
 --------------------------------------------------------------------------- */
 *, *::before, *::after {
@@ -33,6 +61,8 @@ input, select, textarea {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   padding-bottom: env(safe-area-inset-bottom);
+  /* Keep scrolling on the compositor; never re-layout the page above it. */
+  contain: layout paint;
 }
 
 @theme {
@@ -85,14 +115,6 @@ body {
   line-height: 0.86;
   text-transform: uppercase;
 }
-.display-narrow {
-  font-family: var(--font-sans);
-  font-variation-settings: "wdth" 72;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 0.85;
-  text-transform: uppercase;
-}
 .serif {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -117,400 +139,262 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.strike {
-  position: relative;
+/* Hero entrance — content is visible on the first frame; a short, cheap
+   transform/opacity settle gives it life without delaying anything. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.rise-in { animation: rise-in 420ms cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+.rise-in-late { animation: rise-in 480ms cubic-bezier(0.2, 0.75, 0.25, 1) 90ms both; }
+
+/* Hero headline — each word rises in on its own beat (pure CSS, no JS
+   re-renders). `both` means the final frame is what non-animating
+   environments show, so the title is never invisible. */
+.ht-word {
   display: inline-block;
+  animation: ht-word-in 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation-delay: calc(var(--ht-i, 0) * 65ms + 60ms);
 }
-.strike::after {
-  content: "";
-  position: absolute;
-  left: -0.05em;
-  right: -0.05em;
-  top: 52%;
-  height: 0.06em;
-  background: currentColor;
-  transform: rotate(-2deg);
+@keyframes ht-word-in {
+  from { opacity: 0; transform: translate3d(0, 0.22em, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.img-mono {
-  filter: grayscale(1) contrast(1.05);
+/* Hero slideshow — crossfade between the two hero photos. */
+.hero-img {
+  transition: opacity 1400ms ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .rise-in-late, .ht-word { animation: none; }
+  .hero-img { transition: none; }
 }
 
-.grid-bg {
-  background-image:
-    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
-  background-size: 8.333% 100%, 100% 25vh;
-}
-.grid-bg-dark {
-  background-image:
-    linear-gradient(to right, var(--color-line-light) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line-light) 1px, transparent 1px);
-  background-size: 8.333% 100%, 100% 25vh;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-
-/* Strong visible diagonal-stagger reveal (NOT crossfade) — 2nd section */
-@keyframes curtain-diag-left-loop {
-  0%   { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: scale(1.12) rotate(-1.5deg); opacity: 0; }
-  50%  { clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%); transform: scale(1.05) rotate(-0.5deg); opacity: 0.9; }
-  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1) rotate(0); opacity: 1; }
-}
-@keyframes curtain-diag-right-loop {
-  0%   { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); transform: scale(1.12) rotate(1.5deg); opacity: 0; }
-  50%  { clip-path: polygon(100% 0, 40% 0, 40% 100%, 100% 100%); transform: scale(1.05) rotate(0.5deg); opacity: 0.9; }
-  100% { clip-path: polygon(100% 0, 0 0, 0 100%, 100% 100%); transform: scale(1) rotate(0); opacity: 1; }
-}
-@keyframes text-rise-loop {
-  0%   { opacity: 0; transform: translateY(32px); filter: blur(2px); }
-  50%  { opacity: 0.7; transform: translateY(4px); filter: blur(0); }
-  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-.animate-curtain-diag-left  { animation: curtain-diag-left-loop  10000ms ease-in-out infinite alternate; }
-.animate-curtain-diag-right { animation: curtain-diag-right-loop  10000ms ease-in-out infinite alternate; }
-
-/* Horizontal slide-in reveal — new images enter fully across */
-@keyframes slide-in-horizontal {
-  0%   { transform: translateX(-110%); opacity: 0.55; }
-  50%  { transform: translateX(0); opacity: 0.55; }
-  100% { transform: translateX(110%); opacity: 0.55; }
-}
-.animate-text-rise        { animation: text-rise-loop 3600ms ease-in-out infinite; opacity: 0; animation-delay: 400ms; }
-@keyframes scale-settle {
-  0% { transform: scale(1.12); }
-  100% { transform: scale(1); }
-}
-.animate-scale-settle { animation: scale-settle 3200ms ease-in-out infinite alternate; }
-
-/* All images stay — continuous very slow breath after reveal */
-@keyframes slow-breathe {
-  0%   { transform: scale(1); opacity: 0.35; }
-  50%  { transform: scale(1.06); opacity: 0.55; }
-  100% { transform: scale(1); opacity: 0.35; }
-}
-@keyframes pulse-slow {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-.animate-slow-breathe { animation: slow-breathe 6000ms ease-in-out infinite; }
-.animate-pulse-slow  { animation: pulse-slow 5000ms ease-in-out infinite; }
-
-/* Text stays permanently — very slow rise/hold */
-@keyframes text-stay {
-  0%   { opacity: 0.4; transform: translateY(6px); }
-  50%  { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0.85; transform: translateY(3px); }
-}
-.animate-text-rise { animation: text-stay 8000ms ease-in-out infinite alternate; }
-
-@media print {
-  .no-print { display: none !important; }
-  section { break-after: page; }
-}
-@keyframes text-stay { 0%{opacity:0.35;transform:translateY(10px)} 40%{opacity:1;transform:translateY(0)} 100%{opacity:0.9;transform:translateY(4px)} } .animate-text-stay{animation:text-stay 10000ms ease-in-out infinite alternate}
-.animate-slide-in-horizontal { animation: slide-in-horizontal 10000ms ease-in-out infinite alternate; }
-.animate-slide-in-horizontal { animation: slide-in-horizontal 10000ms ease-in-out infinite alternate; }
-
-@keyframes fadePop{0%{opacity:0;transform:scale(0.96) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-@keyframes reveal-once{0%{transform:translateX(-100%) scale(1.05);opacity:0}50%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
-/* WHAT WE ARE (Home 2nd section) — full-width portrait sequence.
-   Alternating horizontal curtains keep the transitions bold but controlled. */
+/* ---------------------------------------------------------------------------
+   WHAT WE ARE (Home 2nd section) — full-width portrait sequence.
+   Four photos revealed in a quick horizontal curtain sequence the moment the
+   section is reached; the copy is on-screen immediately (no timed waits).
+--------------------------------------------------------------------------- */
 .sec2-full-image {
-  transform: scale(1.045);
-  filter: grayscale(1) contrast(1.06) brightness(0.72);
+  transform: scale(1.03);
+  filter: brightness(0.82);
 }
 .sec2-image-base {
   opacity: 1;
-  transition: transform 7s ease-out, filter 1.4s ease-out;
+  transition: transform 3.2s ease-out, filter 1.1s ease-out;
 }
 .sec2-active .sec2-image-base {
-  transform: scale(1.11);
-  filter: grayscale(1) contrast(1.08) brightness(0.56);
+  transform: scale(1.08);
+  filter: brightness(0.66);
 }
-.sec2-image-reveal {
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-}
+.sec2-idle .sec2-image-base { transform: scale(1.03); filter: brightness(0.82); }
+/* Hidden state only while the section is ARMED (JS adds .sec2-idle before
+   it scrolls into view). Without JS — or if it is already on screen — every
+   photo and the copy are visible, so nothing ever waits on a script. */
+.sec2-idle .sec2-image-reveal { opacity: 0; clip-path: inset(0 100% 0 0); }
 @keyframes sec2-curtain-from-left {
-  0% { clip-path: inset(0 100% 0 0); opacity: 0.85; transform: scale(1.1) translateX(-1.5%); }
-  100% { clip-path: inset(0); opacity: 1; transform: scale(1) translateX(0); }
+  0% { clip-path: inset(0 100% 0 0); transform: scale(1.08) translateX(-1.5%); }
+  100% { clip-path: inset(0); transform: scale(1) translateX(0); }
 }
 @keyframes sec2-curtain-from-right {
-  0% { clip-path: inset(0 0 0 100%); opacity: 0.85; transform: scale(1.1) translateX(1.5%); }
-  100% { clip-path: inset(0); opacity: 1; transform: scale(1) translateX(0); }
+  0% { clip-path: inset(0 0 0 100%); transform: scale(1.08) translateX(1.5%); }
+  100% { clip-path: inset(0); transform: scale(1) translateX(0); }
 }
-@keyframes sec2-curtain-from-center {
-  0% { clip-path: inset(0 50%); opacity: 0.85; transform: scale(1.12); }
-  100% { clip-path: inset(0); opacity: 1; transform: scale(1); }
+@keyframes sec2-curtain-from-bottom {
+  0% { clip-path: inset(100% 0 0 0); transform: scale(1.06); }
+  100% { clip-path: inset(0); transform: scale(1); }
 }
-.sec2-active .sec2-image-reveal-1 { animation: sec2-curtain-from-left 1.95s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
-.sec2-active .sec2-image-reveal-2 { animation: sec2-curtain-from-right 1.95s cubic-bezier(0.76, 0, 0.24, 1) 2.2s both; }
-.sec2-active .sec2-image-reveal-3 { animation: sec2-curtain-from-center 2.1s cubic-bezier(0.76, 0, 0.24, 1) 4s both; }
+.sec2-active .sec2-image-reveal-1 { animation: sec2-curtain-from-left 1150ms cubic-bezier(0.76, 0, 0.24, 1) 120ms both; }
+.sec2-active .sec2-image-reveal-2 { animation: sec2-curtain-from-right 1150ms cubic-bezier(0.76, 0, 0.24, 1) 1050ms both; }
+.sec2-active .sec2-image-reveal-3 { animation: sec2-curtain-from-bottom 1250ms cubic-bezier(0.76, 0, 0.24, 1) 2000ms both; }
 @keyframes sec2-heading-entrance {
-  from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.copy-heading { opacity: 0; transform: translateY(16px); filter: blur(3px); }
-.sec2-active .copy-heading { animation: sec2-heading-entrance 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) 6.25s forwards; }
-.copy-body-live { opacity: 0; }
-.copy-body-live.is-started { opacity: 1; transition: opacity 400ms ease-out; }
+.sec2-idle .copy-heading { opacity: 0; transform: translateY(14px); }
+.sec2-active .copy-heading { animation: sec2-heading-entrance 560ms cubic-bezier(0.2, 0.75, 0.25, 1) 260ms both; }
+.sec2-idle .copy-body-live { opacity: 0; }
+.sec2-active .copy-body-live { animation: sec2-heading-entrance 620ms cubic-bezier(0.2, 0.75, 0.25, 1) 620ms both; }
 .sec2-final .sec2-image-reveal { clip-path: none !important; opacity: 1 !important; animation: none !important; transform: none !important; }
 .sec2-final .sec2-image-base { transform: none !important; }
-.sec2-final .copy-heading { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-.sec2-final .copy-body-live { opacity: 1 !important; transition: none !important; }
+.sec2-final .copy-heading { opacity: 1 !important; animation: none !important; transform: none !important; }
+.sec2-final .copy-body-live { opacity: 1 !important; animation: none !important; transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .sec2-active .sec2-image-reveal { clip-path: none !important; opacity: 1 !important; animation: none !important; transform: none !important; }
   .sec2-active .sec2-image-base { transform: none !important; transition: none !important; }
-  .sec2-active .copy-heading { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  .sec2-active .copy-body-live { opacity: 1 !important; transition: none !important; }
+  .sec2-active .copy-heading,
+  .sec2-active .copy-body-live { opacity: 1 !important; animation: none !important; transform: none !important; }
 }
 
-/* Typing caret for the hero title */
-@keyframes typing-caret {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-.typing-caret {
-  display: inline-block;
-  width: 0.14em;
-  height: 0.72em;
-  margin-left: 0.07em;
-  border-radius: 2px;
-  background: currentColor;
-  animation: typing-caret 1.05s step-end infinite;
-}
-
-
-/* Programme pillars use a full-frame horizontal push between images. */
+/* Programme pillars — a full-frame horizontal push between images. */
 .pillar-slide-image {
-  will-change: transform;
-  transition: transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform: translate3d(0, 0, 0);
+  transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   .pillar-slide-image { transition: none; }
 }
 
+/* Programme cards on Home — one fast lift instead of a 1.8s blur transition. */
+.card-reveal {
+  transition: opacity 520ms ease-out, transform 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.card-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
 /* ===========================================================================
-   Programme decks — "connecting the pieces"
-   Every photo change on the home programme cards is an assembly: the
-   incoming frame arrives as a 3×3 grid of pieces that settle into place,
-   the faint blueprint seams dissolve, the last piece clicks home with an
-   ochre outline, and a sweep of light passes over the finished frame while
-   the outgoing photo recedes underneath. Each card has its own
-   choreography — cascade (diagonal deal), curtain (columns drop like
-   blinds), converge (pieces fly inward, centre snaps in last).
+   Programme decks — cinematic directional wipe
+   The incoming photo is revealed through a sweeping clip-path wipe while the
+   outgoing photo slides away underneath. Inside the wipe the image runs a
+   parallax settle (counter-sliding into place from a slight zoom), and a thin
+   ochre edge rides the reveal boundary. Each card wipes from its own
+   direction: right → left, bottom → top, left → right.
 =========================================================================== */
 
 .pd-frame {
   position: relative;
   overflow: hidden;
   background: var(--color-ink);
-  transform-origin: center;
+  isolation: isolate;
 }
 
-.pd-base {
+.pd-img {
   position: absolute;
   inset: 0;
-  height: 100%;
   width: 100%;
+  height: 100%;
   object-fit: cover;
-  transform-origin: center;
 }
 
-/* Outgoing photo pulls back and dims while the pieces land on top. */
-.pd-base.pd-recede {
-  animation: pd-recede 1300ms cubic-bezier(0.3, 0.05, 0.3, 1) forwards;
-}
-@keyframes pd-recede {
-  from {
-    transform: scale(1);
-    filter: grayscale(1) contrast(1.05) brightness(1);
-  }
-  to {
-    transform: scale(0.965);
-    filter: grayscale(1) contrast(1.05) brightness(0.6);
-  }
-}
-
-/* Reduced motion: the incoming photo quietly fades in over the old one. */
-.pd-fade {
-  opacity: 0;
-  animation: pd-fade-in 650ms ease forwards;
-}
-@keyframes pd-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* --- The nine pieces ---------------------------------------------------- */
-
-.pd-tiles {
+/* Incoming layer: clipped to the reveal boundary, image parallax-settles. */
+.pd-in {
   position: absolute;
   inset: 0;
   z-index: 2;
-  pointer-events: none;
+  will-change: clip-path;
+}
+.pd-in-right { animation: pd-clip-right var(--pd-dur) var(--pd-ease) both; }
+.pd-in-left  { animation: pd-clip-left  var(--pd-dur) var(--pd-ease) both; }
+.pd-in-up    { animation: pd-clip-up    var(--pd-dur) var(--pd-ease) both; }
+
+@keyframes pd-clip-right {
+  from { clip-path: inset(0 0 0 100%); }
+  to   { clip-path: inset(0); }
+}
+@keyframes pd-clip-left {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0); }
+}
+@keyframes pd-clip-up {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0); }
 }
 
-.pd-tile {
+.pd-in .pd-img {
+  will-change: transform;
+}
+.pd-in-right .pd-img { animation: pd-settle-right var(--pd-dur) var(--pd-ease) both; }
+.pd-in-left .pd-img  { animation: pd-settle-left  var(--pd-dur) var(--pd-ease) both; }
+.pd-in-up .pd-img    { animation: pd-settle-up    var(--pd-dur) var(--pd-ease) both; }
+
+@keyframes pd-settle-right {
+  from { transform: translate3d(8%, 0, 0) scale(1.14); }
+  to   { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pd-settle-left {
+  from { transform: translate3d(-8%, 0, 0) scale(1.14); }
+  to   { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes pd-settle-up {
+  from { transform: translate3d(0, 8%, 0) scale(1.14); }
+  to   { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Outgoing layer: slides away in the opposite direction as it fades. */
+.pd-out {
   position: absolute;
-  background-repeat: no-repeat;
-  opacity: 0;
+  inset: 0;
+  z-index: 1;
   will-change: transform, opacity;
 }
+.pd-out-right { animation: pd-out-right var(--pd-dur) var(--pd-ease) both; }
+.pd-out-left  { animation: pd-out-left  var(--pd-dur) var(--pd-ease) both; }
+.pd-out-up    { animation: pd-out-up    var(--pd-dur) var(--pd-ease) both; }
 
-/* 01 — Cascade: tiles are dealt in diagonally from the top-left, tilted
-   like falling cards. */
-@keyframes pd-cascade-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(-45%, -60%, 0) rotate(-14deg) scale(0.9);
-  }
-  55% { opacity: 1; }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
+@keyframes pd-out-right {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  to   { transform: translate3d(-9%, 0, 0) scale(1.04); opacity: 0.25; }
 }
-.pd-cascade .pd-tile {
-  animation: pd-cascade-in 620ms cubic-bezier(0.22, 0.9, 0.3, 1) both;
+@keyframes pd-out-left {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  to   { transform: translate3d(9%, 0, 0) scale(1.04); opacity: 0.25; }
 }
-
-/* 02 — Curtain: columns roll down like blinds, staggered row by row. */
-@keyframes pd-curtain-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -104%, 0);
-  }
-  12% { opacity: 1; }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-.pd-curtain .pd-tile {
-  animation: pd-curtain-in 560ms cubic-bezier(0.32, 0.72, 0.25, 1) both;
+@keyframes pd-out-up {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  to   { transform: translate3d(0, 9%, 0) scale(1.04); opacity: 0.25; }
 }
 
-/* 03 — Converge: outer pieces start away from the centre (--tx/--ty set
-   inline) and fly inward; the centre piece is handed over last and snaps
-   home with a slight overshoot. */
-@keyframes pd-converge-in {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--tx, 0%), var(--ty, 0%), 0) scale(0.85);
-  }
-  55% { opacity: 1; }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-.pd-converge .pd-tile {
-  animation: pd-converge-in 640ms cubic-bezier(0.34, 1.1, 0.4, 1) both;
-}
-@keyframes pd-converge-centre {
-  0% {
-    opacity: 0;
-    transform: scale(1.24);
-  }
-  35% { opacity: 1; }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-.pd-converge .pd-tile-centre {
-  animation: pd-converge-centre 520ms cubic-bezier(0.3, 1.35, 0.45, 1) both;
-}
-
-/* --- Blueprint seams: the grid the pieces are laid out on ---------------- */
-
-.pd-seams {
+/* Leading accent edge — a thin ochre line riding the wipe boundary.
+   The container is card-sized so a translate of ±100% moves the line from
+   one edge to the other using compositor-only transforms. */
+.pd-edge {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(242, 238, 230, 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 238, 230, 0.55) 1px, transparent 1px);
-  background-size: 33.3334% 100%, 100% 33.3334%;
-  animation: pd-seams-fade 1300ms ease forwards;
+  will-change: transform;
 }
-@keyframes pd-seams-fade {
-  0% { opacity: 0; }
-  10% { opacity: 0.85; }
-  55% { opacity: 0.5; }
-  100% { opacity: 0; }
-}
-
-/* --- The last piece clicks home ----------------------------------------- */
-
-.pd-click {
-  position: absolute;
-  width: 33.3334%;
-  height: 33.3334%;
-  z-index: 4;
-  pointer-events: none;
-  border: 2px solid var(--color-ochre);
-  box-shadow:
-    0 0 14px rgba(201, 150, 43, 0.4),
-    inset 0 0 10px rgba(201, 150, 43, 0.16);
-  opacity: 0;
-  animation: pd-click 720ms ease-out forwards;
-}
-/* Cascade's diagonal deal finishes on the bottom-right piece. */
-.pd-click-cascade { right: 0; bottom: 0; animation-delay: 900ms; }
-/* Curtain's last column finishes on the bottom-right piece. */
-.pd-click-curtain { right: 0; bottom: 0; animation-delay: 860ms; }
-/* Converge's centre piece snaps home in the middle. */
-.pd-click-converge { left: 33.3333%; top: 33.3333%; animation-delay: 880ms; }
-@keyframes pd-click {
-  0% { opacity: 0; transform: scale(1.14); }
-  16% { opacity: 1; transform: scale(1); }
-  55% { opacity: 0.9; }
-  100% { opacity: 0; transform: scale(1); }
-}
-
-/* --- Sweep of light over the finished frame ------------------------------ */
-
-.pd-sweep {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  overflow: hidden;
-}
-.pd-sweep::after {
+.pd-edge::before {
   content: "";
   position: absolute;
-  top: -25%;
-  bottom: -25%;
-  left: -45%;
-  width: 38%;
+  background: var(--color-ochre);
+  box-shadow: 0 0 14px rgba(201, 150, 43, 0.55);
+}
+.pd-edge-right::before,
+.pd-edge-left::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
   background: linear-gradient(
-    100deg,
-    rgba(242, 238, 230, 0) 0%,
-    rgba(242, 238, 230, 0.3) 50%,
-    rgba(242, 238, 230, 0) 100%
+    to bottom,
+    rgba(201, 150, 43, 0) 0%,
+    var(--color-ochre) 10%,
+    var(--color-ochre) 90%,
+    rgba(201, 150, 43, 0) 100%
   );
-  transform: skewX(-16deg);
-  animation: pd-sweep-run 800ms cubic-bezier(0.4, 0.05, 0.25, 1) 1150ms forwards;
 }
-@keyframes pd-sweep-run {
-  from { left: -45%; }
-  to { left: 118%; }
+.pd-edge-up::before {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(201, 150, 43, 0) 0%,
+    var(--color-ochre) 10%,
+    var(--color-ochre) 90%,
+    rgba(201, 150, 43, 0) 100%
+  );
+}
+.pd-edge-left  { animation: pd-edge-left  var(--pd-dur) var(--pd-ease) both; }
+.pd-edge-right { animation: pd-edge-right var(--pd-dur) var(--pd-ease) both; }
+.pd-edge-up    { animation: pd-edge-up    var(--pd-dur) var(--pd-ease) both; }
+
+@keyframes pd-edge-left  { from { transform: translate3d(0, 0, 0); }      to { transform: translate3d(100%, 0, 0); } }
+@keyframes pd-edge-right { from { transform: translate3d(100%, 0, 0); }    to { transform: translate3d(0, 0, 0); } }
+@keyframes pd-edge-up    { from { transform: translate3d(0, 100%, 0); }    to { transform: translate3d(0, 0, 0); } }
+
+/* Reduced motion: a quiet crossfade instead of the wipe. */
+.pd-fade { animation: pd-fade-in 320ms ease both; }
+@keyframes pd-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
-/* --- Progress ticks + counter ------------------------------------------- */
-
+/* Progress ticks + counter. */
 .pd-meta {
   position: absolute;
   left: 10px;
@@ -521,20 +405,15 @@ body {
   gap: 8px;
   pointer-events: none;
 }
-.pd-ticks {
-  display: flex;
-  gap: 4px;
-}
+.pd-ticks { display: flex; gap: 4px; }
 .pd-tick {
   display: block;
   width: 14px;
   height: 2px;
   background: rgba(242, 238, 230, 0.42);
-  transition: background-color 400ms ease;
+  transition: background-color 300ms ease;
 }
-.pd-tick.is-on {
-  background: var(--color-ochre);
-}
+.pd-tick.is-on { background: var(--color-ochre); }
 .pd-count {
   font-size: 10px;
   letter-spacing: 0.14em;
@@ -542,22 +421,17 @@ body {
   text-shadow: 0 1px 3px rgba(10, 10, 10, 0.65);
 }
 
-/* Reduced motion: no pieces, no movement — the component falls back to the
-   crossfade above; hide any assembly layer that slips through. */
 @media (prefers-reduced-motion: reduce) {
-  .pd-base.pd-recede,
-  .pd-cascade .pd-tile,
-  .pd-curtain .pd-tile,
-  .pd-converge .pd-tile,
-  .pd-seams,
-  .pd-click,
-  .pd-sweep::after {
+  .pd-in-right, .pd-in-left, .pd-in-up,
+  .pd-in .pd-img,
+  .pd-out-right, .pd-out-left, .pd-out-up,
+  .pd-edge-left, .pd-edge-right, .pd-edge-up {
     animation: none !important;
   }
-  .pd-tiles,
-  .pd-seams,
-  .pd-click,
-  .pd-sweep {
-    display: none !important;
-  }
+  .pd-edge { display: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  section { break-after: page; }
 }

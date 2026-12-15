@@ -1,8 +1,12 @@
 # syntax=docker/dockerfile:1
 # ---------------------------------------------------------------------------
-# Multi-stage image: typecheck + build the SPA, then a slim runtime that runs
-# the API and serves the built site (single origin → no CORS, no CDN needed
-# for correctness — only for speed).
+# Multi-stage image: build the SPA (shared with Vite), then a slim runtime
+# that runs the API and serves the built site (single origin → no CORS, no
+# CDN needed for correctness — only for speed).
+#
+# The optimised media (public/images, public/fonts) and the generated
+# manifest (src/data/media.ts) are committed, so the build needs nothing
+# from options/ (the hi-res masters stay out of the image context entirely).
 # ---------------------------------------------------------------------------
 
 FROM node:22-alpine AS build
@@ -12,6 +16,7 @@ RUN npm ci
 COPY tsconfig.json vite.config.ts index.html ./
 COPY src ./src
 COPY public ./public
+COPY server ./server
 RUN npm run typecheck && npm run build
 
 FROM node:22-alpine AS runtime

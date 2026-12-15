@@ -47,6 +47,10 @@ export const config = {
   logsDir: ensureDir(path.join(dataDir, "logs")),
   backupsDir: ensureDir(path.join(dataDir, "backups")),
 
+  // Logging — stdout threshold ("debug" | "info" | "warn" | "error").
+  // The file log always keeps everything (forensics).
+  logLevel: (process.env.LOG_LEVEL ?? (isProd ? "info" : "debug")).toLowerCase(),
+
   // Auth & permissions
   adminPassword: process.env.ADMIN_PASSWORD ?? "mpho-admin-dev",
   usingDefaultPassword: !process.env.ADMIN_PASSWORD,

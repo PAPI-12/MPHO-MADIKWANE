@@ -11,8 +11,15 @@ export function requestContext(req, res, next) {
   const started = process.hrtime.bigint();
   res.on("finish", () => {
     const ms = Number(process.hrtime.bigint() - started) / 1e6;
+    const isAsset = /^\/(images|fonts)\//.test(req.path) || req.path === "/sw.js";
     const level =
-      res.statusCode >= 500 ? "error" : res.statusCode >= 400 ? "warn" : "info";
+      res.statusCode >= 500
+        ? "error"
+        : res.statusCode >= 400
+          ? "warn"
+          : isAsset
+            ? "debug" // asset traffic is noisy — keep stdout for real requests
+            : "info";
     log(level, "http", {
       id: req.id,
       method: req.method,
@@ -40,7 +47,12 @@ export function errorHandler(err, req, res, _next) {
     stack: err?.stack?.split("\n").slice(0, 5).join(" | "),
   });
   if (res.headersSent) return;
-  res
-    .status(err?.status ?? 500)
-    .json({ error: config.isProd ? "Internal server error." : err?.message });
+  const status = Number(err?.status ?? err?.statusCode ?? 500);
+  // 4xx errors (malformed JSON, payload too large) are the client's own
+  // request — say what's wrong. 5xx detail never leaks in production.
+  const clientSafe = status >= 400 && status < 500;
+  res.status(status).json({
+    error:
+      clientSafe || !config.isProd ? (err?.message ?? "Bad request.") : "Internal server error.",
+  });
 }

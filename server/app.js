@@ -2,12 +2,13 @@
  * Backend foundation — the HTTP app assembly.
  * Middleware pipeline (in order):
  *   request identity/log → security headers → CORS → JSON body (32kb cap)
- *   → API routers (rate-limited at the route level) → API 404
- *   → static SPA (cache-managed) → SPA fallback → error handler
+ *   → session → API routers (rate-limited at the route level) → API 404
+ *   → static SPA (compression + cache-managed) → SPA fallback → error handler
  */
 import path from "node:path";
 import fs from "node:fs";
 import express from "express";
+import compression from "compression";
 
 import { config } from "./config.js";
 import { requestContext, apiNotFound, errorHandler } from "./middleware/requestLog.js";
@@ -20,6 +21,10 @@ import contactRouter from "./routes/contact.js";
 import authRouter from "./routes/auth.js";
 import adminRouter from "./routes/admin.js";
 import clientErrorsRouter from "./routes/clientErrors.js";
+
+/** Content-hashed assets (e.g. city-960.28e74cd3.webp) can never change. */
+const HASHED_ASSET_RE = /\.[0-9a-f]{8}\.[a-z0-9]+$/i;
+const MEDIA_RE = /\.(?:mp4|webp|jpe?g|png|gif|svg|woff2?|ttf|otf)$/i;
 
 /** Shared middleware every request passes through (API and static alike). */
 function sharedMiddleware(app) {
@@ -64,16 +69,30 @@ export function createApiApp() {
   return api;
 }
 
-export function createApp() {
+export function createApp(options = {}) {
   const app = express();
 
   sharedMiddleware(app);
+
+  // Transfer compression for dynamic responses (nginx does this at the edge
+  // in the compose topology; this keeps `npm start` single-process just as
+  // fast). JSON and the inlined HTML bundle shrink ~70%.
+  app.use(
+    compression({
+      threshold: 1024,
+      // Images/video are already compressed — don't burn CPU re-encoding them.
+      filter: (req, res) => {
+        if (MEDIA_RE.test(req.path)) return false;
+        return compression.filter(req, res);
+      },
+    })
+  );
 
   // ---- API surface -------------------------------------------------------
   app.use("/api", apiRoutes());
 
   // ---- Static SPA (production: Express is the only server) ---------------
-  const distDir = path.join(config.root, "dist");
+  const distDir = options.distDir ?? path.join(config.root, "dist");
   const indexHtml = path.join(distDir, "index.html");
 
   if (fs.existsSync(indexHtml)) {
@@ -82,11 +101,14 @@ export function createApp() {
         index: false,
         etag: true,
         lastModified: true,
+        maxAge: 0,
         setHeaders(res, filePath) {
-          if (/\.(?:mp4|jpg|jpeg|png|webp|gif|svg|woff2?|ttf|otf)$/i.test(filePath)) {
-            // Immutable assets — a year of cache-first (0.0s repeat views)
+          const name = path.basename(filePath);
+          if (HASHED_ASSET_RE.test(name)) {
+            // Content-hashed → the URL changes whenever the bytes do, so a
+            // year of cache-first is always correct (0.0s repeat views).
             res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
-          } else if (filePath.endsWith(".html") || filePath.endsWith("sw.js")) {
+          } else if (name === "index.html" || name === "sw.js" || name === "csp.json") {
             res.setHeader("Cache-Control", "no-cache");
           } else {
             res.setHeader("Cache-Control", "public, max-age=3600");
@@ -98,7 +120,12 @@ export function createApp() {
     // SPA fallback — any non-API GET renders the app shell (fresh, never cached).
     app.get("*", (req, res, next) => {
       if (req.method !== "GET" || req.path.startsWith("/api")) return next();
-      res.sendFile(indexHtml, { headers: { "Cache-Control": "no-cache" } });
+      res.sendFile(indexHtml, {
+        headers: {
+          "Cache-Control": "no-cache",
+          "Content-Type": "text/html; charset=utf-8",
+        },
+      });
     });
   }
 

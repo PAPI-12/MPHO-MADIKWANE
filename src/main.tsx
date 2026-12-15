@@ -5,7 +5,6 @@ import App from "./App";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { reportClientError } from "./lib/report";
 import { registerServiceWorker } from "./lib/sw";
-import { warmVideosOnIdle } from "./lib/media";
 
 // Global error tracking — uncaught errors and rejections are beaconed to the API.
 window.addEventListener("error", (e) => {
@@ -15,10 +14,8 @@ window.addEventListener("unhandledrejection", (e) => {
   reportClientError("unhandledrejection", String(e.reason));
 });
 
-// Hero videos warm into cache right after first paint → they start at 0.0s.
-warmVideosOnIdle();
-
-// Client-side cache layer for repeat visits / offline.
+// Client-side cache layer for repeat visits / offline (registered after load,
+// so it never competes with first paint).
 registerServiceWorker();
 
 createRoot(document.getElementById("root")!).render(

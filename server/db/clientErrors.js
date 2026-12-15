@@ -1,19 +1,20 @@
 /** Client error store — bounded collection feeding the error-tracking layer. */
 import crypto from "node:crypto";
-import { readCollection, writeCollection } from "./store.js";
+import { readCollection, mutateCollection } from "./store.js";
 
 const COLLECTION = "client-errors";
 const MAX_ROWS = 1000;
 
 export function recordClientError(entry) {
-  const rows = readCollection(COLLECTION);
-  rows.push({
+  const row = {
     id: crypto.randomUUID(),
     ts: new Date().toISOString(),
     ...entry,
-  });
-  // Keep only the most recent rows — errors are diagnostics, not archives.
-  writeCollection(COLLECTION, rows.slice(-MAX_ROWS));
+  };
+  // Locked read-modify-write — concurrent beacons from multiple replicas
+  // queue on the collection lock instead of clobbering each other.
+  mutateCollection(COLLECTION, (rows) => [...rows, row].slice(-MAX_ROWS));
+  return row;
 }
 
 export function listClientErrors(limit = 100) {

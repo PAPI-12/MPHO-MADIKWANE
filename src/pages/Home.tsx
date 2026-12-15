@@ -1,103 +1,43 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Frame";
 import ProgrammeDeck, {
-  type DeckChoreography,
+  type DeckDirection,
   type DeckImage,
 } from "../components/ProgrammeDeck";
+import { Photo } from "../components/Photo";
 
-type TitleChar = { ch: string; className?: string };
-
-/* Flattened, per-character model of the hero title — line 1 plain, line 2 with styled fragments */
-const TITLE_CHARS: TitleChar[] = [
-  ..."From social".split("").map((ch) => ({ ch })),
-  { ch: "\n" },
-  ..."insight ".split("").map((ch) => ({ ch })),
-  ..."to".split("").map((ch) => ({ ch, className: "serif-i font-normal tracking-normal text-paper/80" })),
-  ..." opportunity".split("").map((ch) => ({ ch })),
-  { ch: ".", className: "text-ochre" },
-];
-const HERO_TITLE_TOTAL = TITLE_CHARS.length;
-const WHAT_WE_ARE_COPY = "We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.";
-
-function useTypedTitle(totalChars: number) {
-  const [visibleCount, setVisibleCount] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleCount(totalChars);
-      return;
-    }
-    let i = 0;
-    let timer: number | undefined;
-
-    const step = () => {
-      i += 1;
-      setVisibleCount(i);
-      if (i >= totalChars) return;
-
-      // A measured, human typing rhythm: clear character pacing, occasional
-      // hesitations, and a longer breath at the line break.
-      const justTyped = TITLE_CHARS[i - 1];
-      const r = Math.random();
-      let delay = 45 + Math.random() * 45;
-      if (r < 0.05) delay = 320 + Math.random() * 220;      // thinking pause
-      else if (r < 0.2) delay = 140 + Math.random() * 100;  // hesitation
-
-      if (justTyped && justTyped.ch === " " && Math.random() < 0.3) {
-        delay = Math.max(delay, 190 + Math.random() * 150); // breathe at the word boundary
-      }
-      if (justTyped && justTyped.ch === "\n") {
-        delay = 500 + Math.random() * 300;                  // pause before the next line
-      }
-
-      timer = window.setTimeout(step, delay);
-    };
-
-    timer = window.setTimeout(step, 0); // first character on the very first frame
-    return () => clearTimeout(timer);
-  }, [totalChars]);
-
-  return visibleCount;
-}
-
-function useTypedBody(enabled: boolean) {
-  const [visibleCount, setVisibleCount] = useState(0);
-
-  useEffect(() => {
-    if (!enabled) {
-      setVisibleCount(0);
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setVisibleCount(WHAT_WE_ARE_COPY.length);
-      return;
-    }
-
-    let index = 0;
-    let timer: number | undefined;
-    const step = () => {
-      index += 1;
-      setVisibleCount(index);
-      if (index >= WHAT_WE_ARE_COPY.length) return;
-
-      // Keep the hero's human, slightly jittered typing feel, tuned for a paragraph.
-      const typed = WHAT_WE_ARE_COPY[index - 1];
-      const chance = Math.random();
-      let delay = 26 + Math.random() * 26;
-      if (chance < 0.035) delay = 210 + Math.random() * 130;
-      else if (chance < 0.14) delay = 85 + Math.random() * 75;
-      if (typed === " " && Math.random() < 0.16) delay = Math.max(delay, 95 + Math.random() * 70);
-      if (typed === "," || typed === "—") delay = Math.max(delay, 150 + Math.random() * 100);
-      if (typed === ".") delay = Math.max(delay, 230 + Math.random() * 120);
-      timer = window.setTimeout(step, delay);
-    };
-
-    timer = window.setTimeout(step, 0);
-    return () => clearTimeout(timer);
-  }, [enabled]);
-
-  return visibleCount;
+/** Hero headline — present on the first frame; a cheap CSS stagger gives it life. */
+function HeroTitle() {
+  return (
+    <h1
+      aria-label="From social insight to opportunity."
+      className="display text-[13vw] leading-[0.82] text-paper md:text-[9.5vw]"
+    >
+      <span aria-hidden="true" className="block">
+        <span className="ht-word" style={{ "--ht-i": 0 } as React.CSSProperties}>
+          From
+        </span>{" "}
+        <span className="ht-word" style={{ "--ht-i": 1 } as React.CSSProperties}>
+          social
+        </span>
+        <br />
+        <span className="ht-word" style={{ "--ht-i": 2 } as React.CSSProperties}>
+          insight
+        </span>{" "}
+        <span
+          className="ht-word serif-i font-normal tracking-normal text-paper/80"
+          style={{ "--ht-i": 3 } as React.CSSProperties}
+        >
+          to
+        </span>{" "}
+        <span className="ht-word" style={{ "--ht-i": 4 } as React.CSSProperties}>
+          opportunity
+          <span className="text-ochre">.</span>
+        </span>
+      </span>
+    </h1>
+  );
 }
 
 const heroImages = [
@@ -111,24 +51,26 @@ const heroImages = [
   },
 ];
 
+const WHAT_WE_ARE_COPY =
+  "We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.";
+
 type ProgrammeCard = {
   n: string;
   title: string;
-  choreography: DeckChoreography;
+  direction: DeckDirection;
   images: DeckImage[];
 };
 
 /**
- * The three home programme cards, each a deck of three photos from the
- * Drive "Programmes" folder. The shared cycle shows index 1 of card 01 and
- * index 2 of card 03 at the same time, so the one photo they share
- * (b1-youth) never appears on two cards at once.
+ * The three home programme cards, each a deck of three photos. The shared
+ * cycle shows index 1 of card 01 and index 2 of card 03 at the same time, so
+ * the one photo they share (b1-youth) never appears on two cards at once.
  */
 const PROGRAMME_CARDS: ProgrammeCard[] = [
   {
     n: "01",
     title: "Youth & Human Development",
-    choreography: "cascade",
+    direction: "right",
     images: [
       {
         src: "/images/programmes/pillar-01.jpg",
@@ -147,7 +89,7 @@ const PROGRAMME_CARDS: ProgrammeCard[] = [
   {
     n: "02",
     title: "Skills & Economic Opportunity",
-    choreography: "curtain",
+    direction: "up",
     images: [
       {
         src: "/images/programmes/b1-skills.jpg",
@@ -166,7 +108,7 @@ const PROGRAMME_CARDS: ProgrammeCard[] = [
   {
     n: "03",
     title: "Community Development",
-    choreography: "converge",
+    direction: "left",
     images: [
       {
         src: "/images/programmes/pillar-03.jpg",
@@ -184,20 +126,26 @@ const PROGRAMME_CARDS: ProgrammeCard[] = [
   },
 ];
 
+const SECTION_IMAGES = [
+  "/images/home-section/portrait.jpg",
+  "/images/home-section/school-visit.jpg",
+  "/images/home-section/community-garden.jpg",
+  "/images/home-section/community-table.jpg",
+];
+
 export default function Home() {
   const [currentHeroIndex, setCurrentHeroIndex] = useState(0);
-  const titleVisibleCount = useTypedTitle(HERO_TITLE_TOTAL);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = window.setInterval(() => {
       setCurrentHeroIndex((prev) => (prev + 1) % heroImages.length);
     }, 5500);
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, []);
 
-  // Reveal effect for the three programme cards — fires when the section
-  // enters the viewport. The same observer keeps tracking visibility so the
-  // shared photo cycle can pause whenever the section is off-screen.
+  // Reveal for the three programme cards + shared photo cycle. The observer
+  // starts both the moment the section nears the viewport and pauses the
+  // cycle whenever it scrolls away (or the tab is hidden).
   const programmesSectionRef = useRef<HTMLElement>(null);
   const [cardsRevealed, setCardsRevealed] = useState(false);
   const [sectionInView, setSectionInView] = useState(false);
@@ -222,15 +170,12 @@ export default function Home() {
           setSectionInView(false);
         }
       },
-      { threshold: 0.25 }
+      { rootMargin: "200px 0px", threshold: 0.05 }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  // One shared cycle drives all three programme decks: a new photo every
-  // 4.6s while the section is on screen and the tab is visible — paused
-  // otherwise (off-screen or hidden tab), so no assemblies run unseen.
   const [cycleIndex, setCycleIndex] = useState(0);
   const [tabVisible, setTabVisible] = useState(
     () => typeof document === "undefined" || !document.hidden
@@ -251,13 +196,11 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [cycleActive]);
 
-  // WHAT WE ARE (2nd section) — the cinematic sequence must start the moment
-  // the viewer REACHES the section, never on page load (no blank waiting, no
-  // already-finished animation by the time they scroll to it).
+  // WHAT WE ARE (2nd section) — the curtain sequence starts the moment the
+  // viewer reaches the section; the copy is already on screen (CSS only, no
+  // timed waits), so nothing is ever blank or held back.
   const sec2Ref = useRef<HTMLElement>(null);
   const [sec2Phase, setSec2Phase] = useState<"idle" | "active" | "final">("idle");
-  const [sectionCopyReady, setSectionCopyReady] = useState(false);
-  const sectionCopyVisibleCount = useTypedBody(sectionCopyReady);
 
   useEffect(() => {
     const node = sec2Ref.current;
@@ -265,27 +208,28 @@ export default function Home() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || !("IntersectionObserver" in window)) {
       setSec2Phase("final");
-      setSectionCopyReady(true);
+      return;
+    }
+    // Already on screen at mount (large displays / deep link): never flash the
+    // hidden state — jump straight to the final frame synchronously.
+    const rect = node.getBoundingClientRect();
+    const viewportH = window.innerHeight || document.documentElement.clientHeight;
+    if (rect.top < viewportH + 200 && rect.bottom > -200) {
+      setSec2Phase("active");
       return;
     }
 
-    let bodyTimer: number | undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           setSec2Phase("active");
           observer.disconnect();
-          // Let the four image wipes and title land before the paragraph types in.
-          bodyTimer = window.setTimeout(() => setSectionCopyReady(true), 8100);
         }
       },
-      { threshold: 0.2 }
+      { rootMargin: "160px 0px", threshold: 0.05 }
     );
     observer.observe(node);
-    return () => {
-      observer.disconnect();
-      if (bodyTimer !== undefined) window.clearTimeout(bodyTimer);
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -293,19 +237,20 @@ export default function Home() {
       {/* HERO — full editorial bleed with transitioning images in loop */}
       <section className="relative min-h-screen overflow-hidden bg-ink md:bg-transparent">
         <div className="relative h-[52svh] overflow-hidden md:absolute md:inset-0 md:h-full md:w-full">
-        {heroImages.map((img, idx) => (
-          <img
-            key={img.src}
-            src={img.src}
-            alt={img.alt}
-            loading="eager"
-            fetchPriority={idx === 0 ? "high" : "auto"}
-            className={`img-mono absolute inset-0 h-full w-full object-cover transition-opacity duration-1500 ease-in-out ${
-              currentHeroIndex === idx ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          />
-        ))}
-        <div className="md:hidden absolute inset-x-0 bottom-0 z-[5] h-[30%] bg-gradient-to-t from-ink to-transparent pointer-events-none" />
+          {heroImages.map((img, idx) => (
+            <Photo
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              priority={idx === 0}
+              eager
+              sizes="100vw"
+              className={`hero-img absolute inset-0 h-full w-full object-cover ${
+                currentHeroIndex === idx ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            />
+          ))}
+          <div className="md:hidden absolute inset-x-0 bottom-0 z-[5] h-[30%] bg-gradient-to-t from-ink to-transparent pointer-events-none" />
         </div>
         <div className="hidden md:block absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent pointer-events-none" />
         <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-ink/20 pointer-events-none" />
@@ -313,40 +258,24 @@ export default function Home() {
           <div className="max-w-[1600px] mx-auto w-full">
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-12 md:col-span-7">
-                <p className="eyebrow mb-6 text-paper/70">Social Impact · Community Development · Skills · Partnerships</p>
-                <h1 aria-label="From social insight to opportunity." className="display relative text-[13vw] leading-[0.82] text-paper md:text-[9.5vw]">
-                  {/* invisible placeholder — reserves the EXACT final size so typing never moves the layout */}
-                  <span aria-hidden="true" className="invisible">
-                    From social<br />
-                    insight <span className="serif-i font-normal tracking-normal text-paper/80">to</span> opportunity
-                    <span className="text-ochre">.</span>
-                  </span>
-                  {/* the typed text, laid on top of the placeholder */}
-                  <span aria-hidden="true" className="absolute inset-0">
-                    {TITLE_CHARS.slice(0, titleVisibleCount).map((c, i) =>
-                      c.ch === "\n" ? (
-                        <br key={i} />
-                      ) : (
-                        <span key={i} className={c.className}>
-                          {c.ch}
-                        </span>
-                      )
-                    )}
-                    <span className="typing-caret" />
-                  </span>
-                </h1>
+                <p className="eyebrow rise-in mb-6 text-paper/70">
+                  Social Impact · Community Development · Skills · Partnerships
+                </p>
+                <HeroTitle />
               </div>
             </div>
           </div>
-          <div className="max-w-[1600px] mx-auto w-full mt-auto pt-16 md:pt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 border-t border-paper/20">
+          <div className="rise-in-late max-w-[1600px] mx-auto w-full mt-auto pt-16 md:pt-24 flex flex-col md:flex-row items-start md:items-end justify-between gap-8 border-t border-paper/20">
             <p className="serif-i max-w-lg text-xl text-paper/80 md:text-2xl">
-              Mpho Madikwane connects communities, institutions and resources to develop practical pathways toward skills, opportunity and sustainable social impact.
+              Mpho Madikwane connects communities, institutions and resources to develop
+              practical pathways toward skills, opportunity and sustainable social impact.
             </p>
             <Link
               to="/programmes"
-              className="group inline-flex items-center gap-3 border border-paper/40 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper transition-all hover:bg-paper hover:text-ink"
+              className="group inline-flex items-center gap-3 border border-paper/40 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper transition-colors hover:bg-paper hover:text-ink"
             >
-              Our programmes <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Our programmes{" "}
+              <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -356,51 +285,56 @@ export default function Home() {
       <section
         ref={sec2Ref}
         className={`relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh] ${
-          sec2Phase === "active" ? "sec2-active" : sec2Phase === "final" ? "sec2-final" : ""
+          sec2Phase === "active"
+            ? "sec2-active"
+            : sec2Phase === "final"
+              ? "sec2-final"
+              : "sec2-idle"
         }`}
       >
         <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
-          {/* Each photo owns the full frame; alternating horizontal shutters reveal them in sequence. */}
-          {[
-            "/images/home-section/portrait.jpg",
-            "/images/home-section/school-visit.jpg",
-            "/images/home-section/community-garden.jpg",
-            "/images/home-section/community-table.jpg",
-          ].map((src, index) => (
-            <img
+          {SECTION_IMAGES.map((src, index) => (
+            <Photo
               key={src}
-              loading="eager"
               src={src}
               alt=""
-              aria-hidden="true"
-              className={`sec2-full-image img-mono absolute inset-0 h-full w-full object-cover ${
-                index === 0 ? "sec2-image-base" : `sec2-image-reveal sec2-image-reveal-${index}`
+              eager
+              sizes="100vw"
+              className={`sec2-full-image absolute inset-0 h-full w-full object-cover ${
+                index === 0
+                  ? "sec2-image-base"
+                  : `sec2-image-reveal sec2-image-reveal-${index}`
               }`}
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-ink/40 to-ink/75" />
         </div>
-        {/* The heading fades in after the image sequence; body copy types in after the title settles. */}
         <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
           <div className="max-w-4xl text-paper">
             <div className="copy-heading">
               <p className="eyebrow mb-6 text-paper/65">What we are</p>
-              <h2 className="display text-5xl md:text-8xl">A connector.<br />Not a charity.</h2>
+              <h2 className="display text-5xl md:text-8xl">
+                A connector.
+                <br />
+                Not a charity.
+              </h2>
             </div>
-            <p className="serif-i relative mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl" aria-label={WHAT_WE_ARE_COPY}>
-              <span className="invisible" aria-hidden="true">{WHAT_WE_ARE_COPY}</span>
-              <span className={`copy-body-live absolute inset-0 ${sectionCopyReady ? "is-started" : ""}`} aria-hidden="true">
-                {WHAT_WE_ARE_COPY.slice(0, sectionCopyVisibleCount)}
-                {sectionCopyReady && sectionCopyVisibleCount < WHAT_WE_ARE_COPY.length && <span className="typing-caret" />}
-              </span>
+            <p className="copy-body-live serif-i relative mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">
+              {WHAT_WE_ARE_COPY}
             </p>
           </div>
         </div>
-        <div className="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0"><span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
+        <div className="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0">
+          <span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span>
+          <span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span>
+        </div>
       </section>
 
-      {/* PROGRAMMES — three-panel sequence from the supplied reference */}
-      <section ref={programmesSectionRef} className="border-t border-ink/20 bg-paper px-2 py-5 md:px-3 md:py-7">
+      {/* PROGRAMMES — three-panel sequence */}
+      <section
+        ref={programmesSectionRef}
+        className="border-t border-ink/20 bg-paper px-2 py-5 md:px-3 md:py-7"
+      >
         <div className="mx-auto max-w-[1800px]">
           <div className="flex items-center justify-between gap-6 pb-5 md:pb-7">
             <h2 className="font-sans text-2xl font-medium tracking-[-0.04em] md:text-4xl">
@@ -419,17 +353,17 @@ export default function Home() {
               <Link
                 key={item.n}
                 to="/programmes"
-                className={`group block bg-paper transition-all duration-[1800ms] ease-out will-change-transform ${
-                  cardsRevealed ? "translate-y-0 opacity-100 blur-0" : "translate-y-24 opacity-0 blur-md"
+                className={`card-reveal group block bg-paper ${
+                  cardsRevealed ? "" : "card-reveal-pending"
                 }`}
-                style={{ transitionDelay: cardsRevealed ? `${index * 450}ms` : "0ms" }}
+                style={{ transitionDelay: cardsRevealed ? `${index * 110}ms` : "0ms" }}
               >
                 <div className="aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[3/4]">
                   <ProgrammeDeck
                     images={item.images}
-                    choreography={item.choreography}
+                    direction={item.direction}
                     index={cycleIndex}
-                    className="transition-transform duration-700 ease-out group-hover:scale-105"
+                    className="transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">
@@ -454,28 +388,46 @@ export default function Home() {
       {/* IMPACT TEASER — large image with text overlay */}
       <section className="relative overflow-hidden border-t border-ink/20 bg-ink md:bg-transparent">
         <div className="relative h-[42svh] overflow-hidden md:absolute md:inset-0 md:h-full">
-        <img loading="lazy" src="/images/gen-research2.jpg" alt="A community worker taking interview notes with an older woman — social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover object-left" />
-        <div className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none" />
+          <Photo
+            src="/images/gen-research2.jpg"
+            alt="A community worker taking interview notes with an older woman — social research and impact measurement"
+            sizes="100vw"
+            className="absolute inset-0 h-full w-full object-cover object-left"
+          />
+          <div className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none" />
         </div>
         <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-ink/85 via-ink/40 to-transparent" />
         <div className="relative z-10 px-6 py-12 md:px-12 md:py-36">
           <div className="mx-auto max-w-[1600px] grid grid-cols-12 gap-8">
             <div className="col-span-12 md:col-span-4 md:col-start-9 md:pl-6">
               <p className="eyebrow text-paper/60">Impact</p>
-              <h2 className="display mt-6 text-4xl text-paper md:text-5xl lg:text-6xl">Evidence before action.</h2>
-              <p className="serif-i mt-6 max-w-md text-lg text-paper/85 md:text-xl">Every programme begins with understanding — and ends with measurement of real outcomes.</p>
-              <Link to="/impact" className="mt-8 inline-block border border-paper/30 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper hover:bg-paper hover:text-ink transition-all">Explore impact</Link>
+              <h2 className="display mt-6 text-4xl text-paper md:text-5xl lg:text-6xl">
+                Evidence before action.
+              </h2>
+              <p className="serif-i mt-6 max-w-md text-lg text-paper/85 md:text-xl">
+                Every programme begins with understanding — and ends with measurement of
+                real outcomes.
+              </p>
+              <Link
+                to="/impact"
+                className="mt-8 inline-block border border-paper/30 px-6 py-3 text-base font-medium uppercase tracking-[0.18em] text-paper transition-colors hover:bg-paper hover:text-ink"
+              >
+                Explore impact
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* PARTNERS STRIP — horizontal scroll feel */}
+      {/* PARTNERS STRIP */}
       <section className="border-t border-ink/20 bg-paper px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-[1600px]">
           <div className="flex items-end justify-between mb-12">
             <h2 className="display text-5xl md:text-7xl">Partners</h2>
-            <Link to="/partners" className="hidden items-center gap-2 text-base font-medium uppercase tracking-[0.15em] md:inline-flex hover:opacity-60 transition-opacity">
+            <Link
+              to="/partners"
+              className="hidden items-center gap-2 text-base font-medium uppercase tracking-[0.15em] transition-opacity hover:opacity-60 md:inline-flex"
+            >
               The ecosystem <Arrow className="h-4 w-4" />
             </Link>
           </div>
@@ -486,8 +438,14 @@ export default function Home() {
               { label: "Education", desc: "Access to participants & development." },
               { label: "NPOs", desc: "Collaboration, resources & co-funding." },
             ].map((p) => (
-              <Link key={p.label} to="/partners" className="col-span-6 md:col-span-3 border-t border-ink pt-4 group">
-                <h4 className="display text-2xl md:text-4xl group-hover:text-earth transition-colors">{p.label}</h4>
+              <Link
+                key={p.label}
+                to="/partners"
+                className="col-span-6 md:col-span-3 border-t border-ink pt-4 group"
+              >
+                <h4 className="display text-2xl transition-colors group-hover:text-earth md:text-4xl">
+                  {p.label}
+                </h4>
                 <p className="serif-i mt-2 text-lg opacity-60">{p.desc}</p>
               </Link>
             ))}

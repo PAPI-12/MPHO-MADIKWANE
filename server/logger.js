@@ -28,12 +28,17 @@ try {
   stream = null;
 }
 
+const LEVELS = { debug: 10, info: 20, warn: 30, error: 40 };
+const STDOUT_THRESHOLD = LEVELS[config.logLevel] ?? LEVELS.info;
+
 export function log(level, msg, fields = {}) {
   const entry = { ts: new Date().toISOString(), level, msg, ...fields };
   const line = JSON.stringify(entry);
   try {
-    if (level === "error" || level === "warn") process.stderr.write(line + "\n");
-    else process.stdout.write(line + "\n");
+    if ((LEVELS[level] ?? LEVELS.info) >= STDOUT_THRESHOLD) {
+      if (level === "error" || level === "warn") process.stderr.write(line + "\n");
+      else process.stdout.write(line + "\n");
+    }
   } catch {
     /* ignore */
   }

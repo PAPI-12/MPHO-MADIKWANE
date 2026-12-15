@@ -1,13 +1,20 @@
 /*
  * Service worker — caching/CDN layer on the client.
- *  - Navigations: network-first, cached copy only when offline (availability).
- *  - Media (images/video/fonts): cache-first with background refresh — repeat
- *    visits and page switches render at 0.0s from local cache.
- *  - /api/* and app modules: always network (never serve stale APIs).
+ *
+ *  - Navigations: network-first, cached copy only when offline (availability),
+ *    and the fresh HTML is cached for instant repeat loads.
+ *  - Content-hashed media/fonts (city-960.ab12cd34.webp, …): CACHE-FIRST with
+ *    background refresh — never revalidated, because the URL changes when the
+ *    bytes do. This is what makes repeat views and page switches 0.0s.
+ *  - Unhashed media: stale-while-revalidate.
+ *  - Range requests (video seeking) bypass the cache: the Cache API answers
+ *    full-body 200s only, so caching a 206 would break scrubbing.
+ *  - /api/*: always network — never serve stale APIs.
  */
-const VERSION = "mm-v1";
+const VERSION = "mm-v2";
 const STATIC_CACHE = "mm-static-" + VERSION;
 const MEDIA_RE = /\.(?:jpg|jpeg|png|webp|gif|svg|mp4|woff2?|ttf|otf)$/i;
+const HASHED_RE = /\.[0-9a-f]{8}\.[a-z0-9]+$/i;
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -35,6 +42,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return; // APIs: network only
 
+  // Video byte-ranges (seeking): let the browser's own HTTP cache handle it.
+  if (req.headers.has("range")) return;
+
   // Document navigation — fresh when online, cached when offline.
   if (req.mode === "navigate") {
     event.respondWith(
@@ -59,23 +69,34 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Media — serve from cache instantly, refresh in the background.
   if (MEDIA_RE.test(url.pathname)) {
+    // Content-hashed → immutable cache-first (no revalidation needed).
+    if (HASHED_RE.test(url.pathname)) {
+      event.respondWith(
+        (async () => {
+          const cache = await caches.open(STATIC_CACHE);
+          const hit = await cache.match(req);
+          if (hit) return hit;
+          const res = await fetch(req);
+          if (res.ok) void cache.put(req, res.clone()).catch(() => {});
+          return res;
+        })()
+      );
+      return;
+    }
+
+    // Unhashed media → stale-while-revalidate.
     event.respondWith(
       (async () => {
         const cache = await caches.open(STATIC_CACHE);
         const hit = await cache.match(req);
-        if (hit) {
-          void fetch(req)
-            .then((res) => {
-              if (res.ok) void cache.put(req, res.clone()).catch(() => {});
-            })
-            .catch(() => {});
-          return hit;
-        }
-        const res = await fetch(req);
-        if (res.ok) void cache.put(req, res.clone()).catch(() => {});
-        return res;
+        const network = fetch(req)
+          .then((res) => {
+            if (res.ok) void cache.put(req, res.clone()).catch(() => {});
+            return res;
+          })
+          .catch(() => null);
+        return hit || (await network) || Response.error();
       })()
     );
   }
