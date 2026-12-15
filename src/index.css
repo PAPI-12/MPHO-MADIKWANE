@@ -251,15 +251,15 @@ body {
   0% { clip-path: inset(0 50%); opacity: 0.85; transform: scale(1.12); }
   100% { clip-path: inset(0); opacity: 1; transform: scale(1); }
 }
-.sec2-active .sec2-image-reveal-1 { animation: sec2-curtain-from-left 1.6s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
-.sec2-active .sec2-image-reveal-2 { animation: sec2-curtain-from-right 1.6s cubic-bezier(0.76, 0, 0.24, 1) 2.05s both; }
-.sec2-active .sec2-image-reveal-3 { animation: sec2-curtain-from-center 1.8s cubic-bezier(0.76, 0, 0.24, 1) 3.6s both; }
+.sec2-active .sec2-image-reveal-1 { animation: sec2-curtain-from-left 1.95s cubic-bezier(0.76, 0, 0.24, 1) 0.45s both; }
+.sec2-active .sec2-image-reveal-2 { animation: sec2-curtain-from-right 1.95s cubic-bezier(0.76, 0, 0.24, 1) 2.2s both; }
+.sec2-active .sec2-image-reveal-3 { animation: sec2-curtain-from-center 2.1s cubic-bezier(0.76, 0, 0.24, 1) 4s both; }
 @keyframes sec2-heading-entrance {
   from { opacity: 0; transform: translateY(20px); filter: blur(4px); }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 .copy-heading { opacity: 0; transform: translateY(16px); filter: blur(3px); }
-.sec2-active .copy-heading { animation: sec2-heading-entrance 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) 5.1s forwards; }
+.sec2-active .copy-heading { animation: sec2-heading-entrance 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) 6.25s forwards; }
 .copy-body-live { opacity: 0; }
 .copy-body-live.is-started { opacity: 1; transition: opacity 400ms ease-out; }
 .sec2-final .sec2-image-reveal { clip-path: none !important; opacity: 1 !important; animation: none !important; transform: none !important; }

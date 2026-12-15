@@ -168,7 +168,7 @@ export default function Home() {
           setSec2Phase("active");
           observer.disconnect();
           // Let the four image wipes and title land before the paragraph types in.
-          bodyTimer = window.setTimeout(() => setSectionCopyReady(true), 6300);
+          bodyTimer = window.setTimeout(() => setSectionCopyReady(true), 8100);
         }
       },
       { threshold: 0.2 }
@@ -277,7 +277,7 @@ export default function Home() {
           <div className="max-w-4xl text-paper">
             <div className="copy-heading">
               <p className="eyebrow mb-6 text-paper/65">What we are</p>
-              <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
+              <h2 className="display text-5xl md:text-8xl">A connector.<br />Not a charity.</h2>
             </div>
             <p className="serif-i relative mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl" aria-label={WHAT_WE_ARE_COPY}>
               <span className="invisible" aria-hidden="true">{WHAT_WE_ARE_COPY}</span>
