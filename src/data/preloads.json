@@ -1,0 +1,8 @@
+{
+  "homeHero": {
+    "href": "/images/gen-social-960.33a4424d.webp",
+    "srcSet": "/images/gen-social-480.e039aad0.webp 480w, /images/gen-social-960.33a4424d.webp 960w, /images/gen-social-1600.387fab60.webp 1600w",
+    "sizes": "100vw",
+    "type": "image/webp"
+  }
+}
