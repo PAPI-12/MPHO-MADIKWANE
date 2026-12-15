@@ -1,4 +1,67 @@
+import { useState, type FormEvent } from "react";
+import { apiPost, ApiError } from "../lib/api";
+
+type Status = "idle" | "sending" | "sent" | "error" | "rate";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 export default function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [body, setBody] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending") return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedBody = body.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedBody) {
+      setStatus("error");
+      setMessage("Please complete every field.");
+      return;
+    }
+    if (!EMAIL_RE.test(trimmedEmail)) {
+      setStatus("error");
+      setMessage("That email address doesn't look right.");
+      return;
+    }
+
+    setStatus("sending");
+    setMessage("");
+    try {
+      await apiPost("/api/contact", {
+        name: trimmedName,
+        email: trimmedEmail,
+        message: trimmedBody.slice(0, 4000),
+        company: honeypot, // honeypot — bots fill it, humans never see it
+      });
+      setStatus("sent");
+      setMessage("Message received — we'll come back to you within two working days.");
+      setName("");
+      setEmail("");
+      setBody("");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 429) {
+        setStatus("rate");
+        setMessage("Too many messages too quickly — give it a minute and try again.");
+      } else {
+        setStatus("error");
+        setMessage(
+          "Couldn't send right now. Email MPHOMADIKWANESDMZ@GMAIL.COM instead."
+        );
+      }
+    }
+  }
+
+  const inputCls =
+    "w-full border-0 border-b border-ink/25 bg-transparent py-3 font-sans text-lg text-ink outline-none transition-colors placeholder:text-ink/30 focus:border-ink";
+
   return (
     <>
       {/* CONTACT HERO */}
@@ -13,7 +76,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* CONTACT DETAILS */}
+      {/* CONTACT DETAILS + FORM */}
       <section className="grid grid-cols-12 border-t border-ink/20">
         <div className="col-span-12 bg-ink px-6 py-16 text-paper md:col-span-5 md:px-12 md:py-24">
           <p className="eyebrow opacity-60">How to reach us</p>
@@ -38,9 +101,94 @@ export default function Contact() {
             Whether you are a community leader, a government stakeholder, a corporate partner, an education institution, an NPO or a potential employer — the conversation begins with understanding.
           </p>
           <p className="serif-i mt-6 text-xl opacity-60 md:text-2xl">Don't start with the funding. Start with the problem.</p>
-          <a href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM" className="mt-10 inline-block border border-ink px-8 py-4 text-base font-medium uppercase tracking-[0.18em] hover:bg-ink hover:text-paper transition-colors">
-            Send a message
-          </a>
+
+          {/* MESSAGE FORM — posts to /api/contact (validated + rate-limited) */}
+          <form onSubmit={handleSubmit} className="mt-10 max-w-xl" noValidate>
+            <p className="eyebrow mb-5 opacity-60">Send a message</p>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <label className="block">
+                <span className="eyebrow text-ink/45">Name</span>
+                <input
+                  type="text"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={120}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={inputCls}
+                  placeholder="Your name"
+                />
+              </label>
+              <label className="block">
+                <span className="eyebrow text-ink/45">Email</span>
+                <input
+                  type="email"
+                  name="email"
+                  autoComplete="email"
+                  maxLength={200}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={inputCls}
+                  placeholder="you@example.com"
+                />
+              </label>
+            </div>
+            <label className="mt-5 block">
+              <span className="eyebrow text-ink/45">Message</span>
+              <textarea
+                name="message"
+                rows={4}
+                maxLength={4000}
+                value={body}
+                onChange={(e) => setBody(e.target.value)}
+                className={`${inputCls} resize-none`}
+                placeholder="Tell us what you're working on…"
+              />
+            </label>
+
+            {/* honeypot — hidden from people, irresistible to bots */}
+            <input
+              type="text"
+              name="company"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+            />
+
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="border border-ink px-8 py-4 text-base font-medium uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-50"
+              >
+                {status === "sending" ? "Sending…" : "Send message"}
+              </button>
+              <a
+                href="mailto:MPHOMADIKWANESDMZ@GMAIL.COM"
+                className="text-sm font-medium uppercase tracking-[0.14em] opacity-55 transition-opacity hover:opacity-100"
+              >
+                Or email directly
+              </a>
+            </div>
+
+            {/* Status line — height reserved so nothing shifts */}
+            <p
+              role="status"
+              aria-live="polite"
+              className={`mt-4 min-h-6 text-base ${
+                status === "sent"
+                  ? "text-growth"
+                  : status === "error" || status === "rate"
+                    ? "text-earth"
+                    : "opacity-0"
+              }`}
+            >
+              {message}
+            </p>
+          </form>
         </div>
       </section>
 

@@ -1,0 +1,15 @@
+node_modules
+dist
+data
+.git
+.github
+.gitignore
+.DS_Store
+references
+options
+google_drive
+*.md
+!README.md
+Dockerfile
+docker-compose.yml
+deploy

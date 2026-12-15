@@ -34,23 +34,24 @@ function useTypedTitle(totalChars: number) {
       // Pacing — like a real human, not a robot: jittered normal cadence,
       // hesitations, a thinking pause now and then, and a longer beat
       // when they press return to move the next line down.
+      // Kept tight so the full headline lands in ~2s — content first, personality second.
       const justTyped = TITLE_CHARS[i - 1];
       const r = Math.random();
-      let delay = 40 + Math.random() * 55;
-      if (r < 0.09) delay = 500 + Math.random() * 450;       // "thinking" pause
-      else if (r < 0.26) delay = 180 + Math.random() * 160;  // hesitation
+      let delay = 18 + Math.random() * 34;
+      if (r < 0.05) delay = 240 + Math.random() * 180;      // "thinking" pause
+      else if (r < 0.2) delay = 90 + Math.random() * 80;    // hesitation
 
-      if (justTyped && justTyped.ch === " " && Math.random() < 0.4) {
-        delay = Math.max(delay, 220 + Math.random() * 200); // think at the word boundary
+      if (justTyped && justTyped.ch === " " && Math.random() < 0.3) {
+        delay = Math.max(delay, 110 + Math.random() * 110); // think at the word boundary
       }
       if (justTyped && justTyped.ch === "\n") {
-        delay = 750 + Math.random() * 650;                   // return — think before the next line
+        delay = 300 + Math.random() * 260;                  // return — think before the next line
       }
 
       timer = window.setTimeout(step, delay);
     };
 
-    timer = window.setTimeout(step, 1000); // let the entrance settle first
+    timer = window.setTimeout(step, 0); // first character on the very first frame
     return () => clearTimeout(timer);
   }, [totalChars]);
 
@@ -99,6 +100,33 @@ export default function Home() {
         }
       },
       { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // WHAT WE ARE (2nd section) — the cinematic sequence must start the moment
+  // the viewer REACHES the section, never on page load (no blank waiting, no
+  // already-finished animation by the time they scroll to it).
+  const sec2Ref = useRef<HTMLElement>(null);
+  const [sec2Phase, setSec2Phase] = useState<"idle" | "active" | "final">("idle");
+
+  useEffect(() => {
+    const node = sec2Ref.current;
+    if (!node) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || !("IntersectionObserver" in window)) {
+      setSec2Phase("final"); // show every layer immediately — never blank
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setSec2Phase("active");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -168,21 +196,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop */}
-      <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
+      {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop
+          All timing starts when this section is reached (IntersectionObserver), not on page load. */}
+      <section
+        ref={sec2Ref}
+        className={`relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh] ${
+          sec2Phase === "active" ? "sec2-active" : sec2Phase === "final" ? "sec2-final" : ""
+        }`}
+      >
         <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
         {/* 2 BASE IMAGES — always visible */}
         <div className="absolute inset-0 grid grid-cols-2">
-          <div className="relative overflow-hidden border-r border-paper/20"><img loading="lazy" src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
-          <div className="relative overflow-hidden"><img loading="lazy" src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="relative overflow-hidden border-r border-paper/20"><img loading="eager" src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="relative overflow-hidden"><img loading="eager" src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
-        {/* 3RD IMAGE — dramatic reveal (scale + slide + opacity pulse) */}
+        {/* 3RD IMAGE — dramatic reveal (scale + slide + opacity pulse), starts on arrival */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="lazy" src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"2.5s"}} />
+          <img loading="eager" src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono sec2-img-3 absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" />
         </div>
         {/* 4TH IMAGE — full fill after 3rd */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="lazy" src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"7s"}} />
+          <img loading="eager" src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono sec2-img-4 absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" />
         </div>
         <div className="absolute inset-0 bg-ink/20" />
         <div className="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />

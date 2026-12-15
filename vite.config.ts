@@ -14,6 +14,15 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     allowedHosts: true,
+    // Same-origin in the browser: dev requests to /api are proxied to the
+    // backend process (npm run dev:api) — never localhost from the client.
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:3001",
+        changeOrigin: false,
+        xfwd: true, // forward client IP so rate limiting stays per-visitor
+      },
+    },
   },
   resolve: {
     alias: {

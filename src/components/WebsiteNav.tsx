@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Mark, Wordmark } from "./Logo";
+import { warmRoute } from "../lib/media";
 
 const LINKS = [
   { to: "/", label: "Home" },
@@ -44,12 +45,15 @@ export function WebsiteNav() {
           </span>
         </Link>
 
-        {/* Desktop links */}
+        {/* Desktop links — hovering/focusing one warms that page's hero media
+            so navigation paints instantly (0.0s) */}
         <div className="hidden items-center gap-6 md:flex md:gap-10">
           {LINKS.map((l) => (
             <Link
               key={l.to}
               to={l.to}
+              onPointerEnter={() => warmRoute(l.to)}
+              onFocus={() => warmRoute(l.to)}
               className={`text-[0.65rem] font-medium uppercase tracking-[0.18em] transition-opacity ${
                 loc.pathname === l.to
                   ? "text-ink opacity-100"
@@ -100,6 +104,9 @@ export function WebsiteNav() {
             <li key={l.to}>
               <Link
                 to={l.to}
+                onPointerEnter={() => warmRoute(l.to)}
+                onFocus={() => warmRoute(l.to)}
+                onClick={() => warmRoute(l.to)}
                 className={`block border-b border-ink/10 py-4 font-sans text-lg font-medium uppercase tracking-[0.12em] transition-opacity ${
                   loc.pathname === l.to ? "text-ink" : "text-ink/50 hover:text-ink"
                 }`}
