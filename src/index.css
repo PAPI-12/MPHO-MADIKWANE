@@ -255,3 +255,13 @@ body {
   background: currentColor;
   animation: typing-caret 1.05s step-end infinite;
 }
+
+
+/* Programme pillars use a full-frame horizontal push between images. */
+.pillar-slide-image {
+  will-change: transform;
+  transition: transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-slide-image { transition: none; }
+}
