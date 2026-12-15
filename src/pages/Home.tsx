@@ -114,6 +114,8 @@ export default function Home() {
             key={img.src}
             src={img.src}
             alt={img.alt}
+            loading="eager"
+            fetchPriority={idx === 0 ? "high" : "auto"}
             className={`img-mono absolute inset-0 h-full w-full object-cover transition-opacity duration-1500 ease-in-out ${
               currentHeroIndex === idx ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
@@ -167,33 +169,33 @@ export default function Home() {
       </section>
 
       {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop */}
-      <section class="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
-        <div class="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
+      <section className="relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh]">
+        <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
         {/* 2 BASE IMAGES — always visible */}
-        <div class="absolute inset-0 grid grid-cols-2">
-          <div class="relative overflow-hidden border-r border-paper/20"><img src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
-          <div class="relative overflow-hidden"><img src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+        <div className="absolute inset-0 grid grid-cols-2">
+          <div className="relative overflow-hidden border-r border-paper/20"><img loading="lazy" src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
+          <div className="relative overflow-hidden"><img loading="lazy" src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
         {/* 3RD IMAGE — dramatic reveal (scale + slide + opacity pulse) */}
-        <div class="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"2.5s"}} />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
+          <img loading="lazy" src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"2.5s"}} />
         </div>
         {/* 4TH IMAGE — full fill after 3rd */}
-        <div class="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"7s"}} />
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
+          <img loading="lazy" src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" style={{animation:"reveal-drama 8s ease-out forwards","animationDelay":"7s"}} />
         </div>
-        <div class="absolute inset-0 bg-ink/20" />
-        <div class="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />
+        <div className="absolute inset-0 bg-ink/20" />
+        <div className="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />
         </div>
         {/* COPY — pops dramatically after 4th */}
-        <div class="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
-          <div class="max-w-4xl text-paper copy-reveal">
-            <p class="eyebrow mb-6 text-paper/65">What we are</p>
-            <h2 class="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
-            <p class="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
+        <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
+          <div className="max-w-4xl text-paper copy-reveal">
+            <p className="eyebrow mb-6 text-paper/65">What we are</p>
+            <h2 className="display text-5xl md:text-8xl">A connector. Not a charity.</h2>
+            <p className="serif-i mx-auto mt-7 max-w-3xl text-2xl leading-[1.1] text-paper/90 md:text-4xl">We sit between community need and institutional opportunity — connecting people, knowledge, resources and institutions into practical pathways for development.</p>
           </div>
         </div>
-        <div class="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0"><span class="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span class="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
+        <div className="eyebrow relative z-10 grid grid-cols-2 py-4 text-paper/70 md:absolute md:bottom-5 md:left-0 md:right-0 md:py-0"><span className="px-5 md:px-8">01&nbsp;&nbsp;Community participation</span><span className="px-5 md:px-8">02&nbsp;&nbsp;Social insight</span></div>
       </section>
 
       {/* PROGRAMMES — three-panel sequence from the supplied reference */}
@@ -269,7 +271,7 @@ export default function Home() {
       {/* IMPACT TEASER — large image with text overlay */}
       <section className="relative overflow-hidden border-t border-ink/20 bg-ink md:bg-transparent">
         <div className="relative h-[42svh] overflow-hidden md:absolute md:inset-0 md:h-full">
-        <img src="/images/gen-research2.jpg" alt="A community worker taking interview notes with an older woman — social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover object-left" />
+        <img loading="lazy" src="/images/gen-research2.jpg" alt="A community worker taking interview notes with an older woman — social research and impact measurement" className="img-mono absolute inset-0 h-full w-full object-cover object-left" />
         <div className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent pointer-events-none" />
         </div>
         <div className="hidden md:block absolute inset-0 bg-gradient-to-l from-ink/85 via-ink/40 to-transparent" />

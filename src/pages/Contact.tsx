@@ -3,7 +3,7 @@ export default function Contact() {
     <>
       {/* CONTACT HERO */}
       <section className="relative min-h-[60vh] border-t border-ink/20">
-        <img src="/images/hero.jpg" alt="Collaboration and connection" className="img-mono absolute inset-0 h-full w-full object-cover" />
+        <img loading="eager" fetchPriority="high" src="/images/hero.jpg" alt="Collaboration and connection" className="img-mono absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/40 to-transparent" />
         <div className="relative z-10 flex min-h-[60vh] flex-col justify-end px-6 pb-16 pt-28 md:px-12 md:pb-20 md:pt-36">
           <div className="mx-auto max-w-[1600px] w-full">

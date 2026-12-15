@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { WebsiteNav, Footer } from "./components/WebsiteNav";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -36,6 +36,7 @@ function AppShell() {
           <Route path="/impact" element={<Impact />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         <Footer />
       </main>

@@ -41,6 +41,8 @@ export default function Programmes() {
       <section className="relative min-h-[70vh] overflow-hidden border-t border-ink/20">
         {/* original image — poster + final resting state */}
         <img
+          loading="eager"
+          fetchPriority="high"
           src="/images/home-hero-b.jpg"
           alt="Mpho Madikwane mentoring a young trainee in a workshop"
           className="img-mono absolute inset-0 h-full w-full object-cover"
@@ -76,7 +78,7 @@ export default function Programmes() {
       <section className="border-t border-ink/20">
         <div className="grid grid-cols-12">
           <div className="col-span-12 relative min-h-[50vh] md:col-span-6 md:min-h-[80vh]">
-            <img src="/images/skills.jpg" alt="Youth skills development" className="img-mono absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" src="/images/skills.jpg" alt="Youth skills development" className="img-mono absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="col-span-12 bg-paper px-6 py-12 md:col-span-6 md:px-12 md:py-16">
             <div className="mx-auto max-w-xl">
@@ -105,7 +107,7 @@ export default function Programmes() {
             </div>
           </div>
           <div className="col-span-12 relative order-1 min-h-[50vh] md:order-2 md:col-span-6 md:min-h-[80vh]">
-            <img src="/images/enterprise.jpg" alt="Young entrepreneur at work" className="img-mono absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" src="/images/enterprise.jpg" alt="Young entrepreneur at work" className="img-mono absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>
@@ -114,7 +116,7 @@ export default function Programmes() {
       <section className="border-t border-ink/20">
         <div className="grid grid-cols-12">
           <div className="col-span-12 relative min-h-[50vh] md:col-span-6 md:min-h-[80vh]">
-            <img src="/images/community.jpg" alt="Community meeting" className="img-mono absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" src="/images/community.jpg" alt="Community meeting" className="img-mono absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="col-span-12 bg-paper px-6 py-12 md:col-span-6 md:px-12 md:py-16">
             <div className="mx-auto max-w-xl">
@@ -143,7 +145,7 @@ export default function Programmes() {
             </div>
           </div>
           <div className="col-span-12 relative order-1 min-h-[50vh] md:order-2 md:col-span-6 md:min-h-[80vh]">
-            <img src="/images/graduates.jpg" alt="Graduates — opportunity realised" className="img-mono absolute inset-0 h-full w-full object-cover" />
+            <img loading="lazy" src="/images/graduates.jpg" alt="Graduates — opportunity realised" className="img-mono absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>
