@@ -6,7 +6,7 @@ Run it with:
 ```bash
 npm ci
 npm run typecheck   # frontend foundations gate
-npm test            # 27 backend tests (auth, RLS, rate limits, storage, API)
+npm test            # 45 tests (auth, RLS, rate limits, storage, API, contact delivery)
 npm run build       # production SPA (single-file)
 npm run dev:api     # backend on :3001  (terminal 1)
 npm run dev         # frontend on :5173, proxies /api → :3001 (terminal 2)
@@ -42,9 +42,17 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
 - The Contact page form consumes the API with timeouts and friendly errors
   (`src/lib/contact.ts`, `src/pages/Contact.tsx`). Delivery is dual-channel so
   "Send message" works on every host: `POST /api/contact` (stored) **and** a
-  browser-side email relay to the inbox (FormSubmit AJAX) run in parallel; if
-  both fail the page keeps a prefilled `mailto:` draft as the last resort.
-  Static hosts (no Node server) are covered by the relay alone.
+  browser-side email relay to the inbox (FormSubmit AJAX) run in parallel;
+  static hosts (no Node server) are covered by the relay alone.
+  The relay's reply body is parsed regardless of `Content-Type` (FormSubmit
+  labels its JSON `text/html`), only literal `true`/`"true"` counts as
+  delivered (a refusal is HTTP 200 with `success: "false"`), and the
+  activation notice surfaces as "Almost there" rather than an error.
+  If both channels are blocked the fields stay put and three visible fallbacks
+  appear: **Open email draft** (prefilled `mailto:`), **Copy message**, and
+  **Send via web form** (native POST to formsubmit.co in a new tab — no CORS;
+  CSP `form-action` allows `https://formsubmit.co`). Delivery failures beacon
+  to `/api/client-errors`. Regressions: `server/tests/contactDelivery.test.js`.
 - `server/app.js` exports `createApiApp()` — the same `/api` surface is mounted
   in-process by Vite (`vite.config.ts`) for `npm run dev` and `npm run preview`,
   so the form works with a single command (no separate `npm run dev:api`).
@@ -78,12 +86,14 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
 
 ## 7. CI/CD and version control
 - `.github/workflows/ci.yml`: on every push/PR → `npm ci` → typecheck →
-  27 tests → production build; on `main` → build & push the container image;
+  45 tests → production build; on `main` → build & push the container image;
   rolling deploy fires automatically once `DEPLOY_WEBHOOK` is configured.
 
 ## 8. Security and row level security
-- Headers on every response: CSP, `X-Frame-Options: DENY`, nosniff, referrer
-  policy, permissions policy, COOP/CORP, HSTS in production.
+- Headers on every response: CSP (incl. `form-action 'self' https://formsubmit.co`
+  and `connect-src ... https://formsubmit.co` for the contact relay),
+  `X-Frame-Options: DENY`, nosniff, referrer policy, permissions policy,
+  COOP/CORP, HSTS in production.
   (`server/middleware/security.js`)
 - 32 kB JSON body cap, control-char stripping + length limits + email
   validation on every write (`server/util/validate.js`), honeypot on contact,
@@ -140,6 +150,6 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
 | Gate | Command | Status |
 |---|---|---|
 | Typecheck | `npm run typecheck` | ✅ clean |
-| Tests (27) | `npm test` | ✅ 27/27 |
+| Tests (45) | `npm test` | ✅ 45/45 |
 | Production build | `npm run build` | ✅ single-file `dist/index.html` |
 | Live API + site | `npm run dev:api` + `npm run dev` | ✅ proxied same-origin |

@@ -1,7 +1,21 @@
 import { useMemo, useState, type FormEvent } from "react";
-import { CONTACT_EMAIL, buildMailto, deliverContactMessage } from "../lib/contact";
+import {
+  CONTACT_EMAIL,
+  buildMailto,
+  copyText,
+  deliverContactMessage,
+  formatMessage,
+  submitWebForm,
+} from "../lib/contact";
 
-type Status = "idle" | "sending" | "sent" | "pending" | "error" | "rate";
+type Status =
+  | "idle"
+  | "sending"
+  | "sent"
+  | "pending"
+  | "error"
+  | "rate"
+  | "failed";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -12,6 +26,7 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [body, setBody] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  const [copied, setCopied] = useState(false);
 
   // Live mailto draft — stays current with whatever is typed, so even the
   // direct-email link carries the visitor's message.
@@ -19,6 +34,26 @@ export default function Contact() {
     () => buildMailto({ name, email, message: body }),
     [name, email, body]
   );
+
+  // Both automatic paths blocked (or activation pending): offer visible,
+  // manual ways to send — the fields stay put so nothing is retyped.
+  const showFallbacks = status === "failed" || status === "pending";
+
+  async function handleCopy() {
+    const ok = await copyText(
+      formatMessage({ name, email, message: body })
+    );
+    setCopied(ok);
+    if (ok) setTimeout(() => setCopied(false), 2500);
+  }
+
+  function handleWebForm() {
+    submitWebForm({
+      name: name.trim(),
+      email: email.trim(),
+      message: body.trim().slice(0, 4000),
+    });
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -59,7 +94,7 @@ export default function Contact() {
     if (result.status === "pending-activation") {
       setStatus("pending");
       setMessage(
-        `Message queued — it lands in our inbox as soon as the one-time activation completes. To reach us immediately, email ${CONTACT_EMAIL}.`
+        "Almost there — one step left. The first message to this inbox needs a one-time activation, so yours is queued and will be delivered once that's done. Want it there now? Use one of the options below."
       );
       return;
     }
@@ -73,9 +108,11 @@ export default function Contact() {
       setMessage(result.message);
       return;
     }
-    setStatus("error");
+    // Both automatic channels failed — never a dead end: the fields are
+    // intact and three manual options appear right below the status line.
+    setStatus("failed");
     setMessage(
-      `Couldn't send right now. Use “Or email directly” or write to ${CONTACT_EMAIL}.`
+      `We couldn't send automatically, but your message is still here. Choose one of the options below, or write to ${CONTACT_EMAIL}.`
     );
   }
 
@@ -203,13 +240,48 @@ export default function Contact() {
                   ? "text-growth"
                   : status === "pending"
                     ? "text-earth"
-                    : status === "error" || status === "rate"
+                    : status === "error" ||
+                        status === "rate" ||
+                        status === "failed"
                       ? "text-earth"
                       : "opacity-0"
               }`}
             >
               {message}
             </p>
+
+            {/* Manual fallbacks — appear only when both automatic paths are
+                blocked (or activation is pending). The fields above stay put,
+                so nothing the visitor typed is lost. */}
+            {showFallbacks && (
+              <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-ink/15 pt-5">
+                <a
+                  href={draftHref}
+                  className="border border-ink px-5 py-3 text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:bg-ink hover:text-paper"
+                >
+                  Open email draft
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="border border-ink/40 px-5 py-3 text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:border-ink"
+                >
+                  {copied ? "Copied ✓" : "Copy message"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleWebForm}
+                  disabled={!name.trim() || !email.trim() || !body.trim()}
+                  className="border border-ink/40 px-5 py-3 text-sm font-medium uppercase tracking-[0.14em] transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Send via web form
+                </button>
+                <span className="w-full text-sm opacity-60">
+                  “Send via web form” opens a new tab and posts your message
+                  directly to the inbox.
+                </span>
+              </div>
+            )}
           </form>
         </div>
       </section>
