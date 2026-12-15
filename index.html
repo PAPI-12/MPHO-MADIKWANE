@@ -10,16 +10,16 @@
     <title>Mpho Madikwane — Brand Development Strategy</title>
     <meta name="description" content="From Social Insight to Opportunity. Brand development strategy for Mpho Madikwane — social impact, community development, skills and partnerships." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160'%3E%3Crect width='100' height='160' fill='%230a0a0a'/%3E%3Cpath d='M7 80 V7 L50 52 L93 7 V80' stroke='%23f2eee6' stroke-width='14' fill='none' stroke-linejoin='miter'/%3E%3Cpath d='M7 80 V153 L50 108 L93 153 V80' stroke='%23f2eee6' stroke-width='14' fill='none' stroke-linejoin='miter'/%3E%3C/svg%3E" />
-    <!-- Never blank on launch: the shell paints with the paper color before CSS loads -->
+    <!-- Never blank on launch: the shell paints with the paper colour before CSS loads -->
     <style>
       html, body, #root { background: #f2eee6; margin: 0; padding: 0; min-height: 100dvh; }
     </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-blocking font load: paint with system fonts immediately, swap in brand fonts when ready -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <link rel="preload" as="image" href="/images/gen-social.jpg" fetchpriority="high" />
+    <!-- Self-hosted brand fonts (hashed, immutable) — no third-party requests.
+         Archivo is one variable file (wght 100–900 × wdth 62–125); the two
+         Instrument Serif files cover roman + italic. Preloaded so the first
+         paint uses the real typography. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/archivo-latin-wdth.258a93fe.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-latin-400-italic.24e6c99c.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

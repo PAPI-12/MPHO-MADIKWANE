@@ -4,5 +4,6 @@ dist/
 google_drive/
 .venv/
 
-# Runtime storage (database, logs, backups, session secret)
-data/
+# Runtime storage (database, logs, backups, session secret) — root only;
+# src/data/ is generated source (media manifest) and MUST be tracked.
+/data/

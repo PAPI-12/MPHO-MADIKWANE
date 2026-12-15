@@ -1,7 +1,27 @@
 /**
  * Security layer — response headers, CSP, CORS, and hardening defaults.
  */
+import fs from "node:fs";
+import path from "node:path";
 import { config } from "../config.js";
+
+/**
+ * Production ships one inlined module script (vite-plugin-singlefile writes
+ * the bundle into index.html). vite.config.ts hashes that exact script at
+ * build time into dist/csp.json, so the CSP can allow it by SHA-256 instead
+ * of 'unsafe-inline' — inline script injection is then impossible.
+ * Falls back to 'unsafe-inline' when no hash is found (dev, or a build
+ * without the plugin).
+ */
+function readScriptHash() {
+  try {
+    const raw = fs.readFileSync(path.join(config.root, "dist", "csp.json"), "utf8");
+    const hash = JSON.parse(raw).scriptHash;
+    return typeof hash === "string" && hash.startsWith("sha256-") ? hash : null;
+  } catch {
+    return null;
+  }
+}
 
 const BASE_DIRECTIVES = [
   "default-src 'self'",
@@ -13,21 +33,36 @@ const BASE_DIRECTIVES = [
   "form-action 'self' https://formsubmit.co",
   "img-src 'self' data: blob:",
   "media-src 'self'",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  // Fonts are self-hosted (public/fonts, immutable) — no third-party origins.
+  "font-src 'self'",
+  // React inline styles use the style attribute → style-src-attr; we allow
+  // inline styles (Tailwind utilities remain static self-hosted CSS).
+  "style-src 'self' 'unsafe-inline'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
 ];
 
-// Dev needs eval + inline scripts (React Fast Refresh) and websockets (HMR).
-// Prod ships a single inlined bundle, so inline scripts must stay allowed —
-// the tradeoff is documented in STACK.md.
-const scriptSrc = config.isProd
-  ? "script-src 'self' 'unsafe-inline'"
-  : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
-const connectSrc = config.isProd
-  ? "connect-src 'self' https://formsubmit.co"
-  : "connect-src 'self' ws: wss: https://formsubmit.co";
+/**
+ * Build the Content-Security-Policy string for an environment.
+ * Exported pure so the header policy can be unit-tested without booting.
+ *
+ * @param {{ isProd: boolean, scriptHash?: string | null }} opts
+ */
+export function buildCsp({ isProd, scriptHash = null }) {
+  // Dev needs eval + inline scripts (React Fast Refresh) and websockets (HMR).
+  const scriptSrc = isProd
+    ? scriptHash
+      ? `script-src 'self' '${scriptHash}'`
+      : "script-src 'self' 'unsafe-inline'"
+    : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
+  const connectSrc = isProd
+    ? "connect-src 'self' https://formsubmit.co"
+    : "connect-src 'self' ws: wss: https://formsubmit.co";
 
-const CSP = [...BASE_DIRECTIVES, scriptSrc, connectSrc].join("; ");
+  return [...BASE_DIRECTIVES, scriptSrc, connectSrc].join("; ");
+}
+
+const CSP = buildCsp({ isProd: config.isProd, scriptHash: readScriptHash() });
 
 export function securityHeaders(_req, res, next) {
   res.setHeader("X-Content-Type-Options", "nosniff");

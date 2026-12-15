@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Photo } from "../components/Photo";
+import { VIDEOS } from "../data/media";
 
 const MAX_LOOPS = 3;
 const PILLAR_SLIDE_INTERVAL = 4800;
@@ -25,14 +27,14 @@ function PillarSlideshow({ images, className }: { images: PillarImage[]; classNa
         const position = (index - activeIndex + images.length) % images.length;
         const offset = position === 0 ? "0%" : position === 1 ? "100%" : "-100%";
         return (
-          <img
+          <Photo
             key={image.src}
-            loading={index === 0 ? "eager" : "lazy"}
             src={image.src}
             alt={image.alt}
-            aria-hidden={index !== activeIndex}
+            eager={index === 0}
+            sizes="(min-width: 768px) 50vw, 100vw"
             style={{ transform: `translate3d(${offset}, 0, 0)`, zIndex: index === activeIndex ? 2 : 1 }}
-            className="pillar-slide-image img-mono absolute inset-0 h-full w-full object-cover"
+            className="pillar-slide-image absolute inset-0 h-full w-full object-cover"
           />
         );
       })}
@@ -91,22 +93,26 @@ export default function Programmes() {
     video.play().catch(() => {});
   };
 
+  const video = VIDEOS["/images/programs-hero.mp4"];
+
   return (
     <>
       {/* PROGRAMMES HERO — video plays in the background, loops 3x, then stops on the original image */}
       <section className="relative min-h-[70vh] overflow-hidden border-t border-ink/20">
-        <img
-          loading="eager"
-          fetchPriority="high"
+        <Photo
           src="/images/home-hero-b.jpg"
           alt="Mpho Madikwane mentoring a young trainee in a workshop"
-          className="img-mono absolute inset-0 h-full w-full object-cover"
+          priority
+          eager
+          sizes="100vw"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        {!reducedMotion && (
+        {!reducedMotion && video && (
           <video
             ref={videoRef}
-            src="/images/programs-hero.mp4"
-            poster="/images/home-hero-b.jpg"
+            src={video.src}
+            width={video.w}
+            height={video.h}
             muted
             autoPlay
             playsInline
@@ -115,7 +121,7 @@ export default function Programmes() {
             onLoadedData={handleLoadedData}
             onEnded={handleVideoEnded}
             aria-hidden="true"
-            className={`img-mono absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
               isFinished ? "pointer-events-none opacity-0" : "opacity-100"
             }`}
           />

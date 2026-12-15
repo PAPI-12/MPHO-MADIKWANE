@@ -1,5 +1,5 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "mpho-madikwane",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,15 +10,16 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test server/tests/*.test.js"
+    "test": "node --test server/tests/*.test.js",
+    "media": "node scripts/build-media.mjs",
+    "audit:perf": "node scripts/audit-perf.mjs"
   },
   "dependencies": {
-    "clsx": "2.1.1",
+    "compression": "^1.8.2",
     "express": "^4.22.3",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "react-router-dom": "^7.18.4",
-    "tailwind-merge": "3.4.0"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.17",

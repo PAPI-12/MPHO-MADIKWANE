@@ -1,11 +1,12 @@
 import { Mark } from "../components/Logo";
+import { Photo } from "../components/Photo";
 
 export default function Partners() {
   return (
     <>
       {/* PARTNERS HERO */}
       <section className="relative min-h-[70vh] border-t border-ink/20">
-        <img loading="eager" fetchPriority="high" src="/images/city.jpg" alt="South African urban landscape" className="img-mono absolute inset-0 h-full w-full object-cover" />
+        <Photo src="/images/city.jpg" alt="South African urban landscape" priority eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/60" />
         <div className="relative z-10 flex min-h-[70vh] flex-col justify-end px-6 pb-16 pt-28 md:px-12 md:pb-20 md:pt-36">
           <div className="mx-auto max-w-[1600px] w-full">
@@ -114,7 +115,7 @@ export default function Partners() {
               { title: "NPOs & CBOs", desc: "Not competitors. Implementation partners, community partners, specialist partners, knowledge partners and referral partners.", img: "/images/community.jpg" },
             ].map((p) => (
               <a key={p.title} href="#" className="group relative overflow-hidden bg-paper min-h-[380px] md:min-h-[520px]">
-                <img src={p.img} alt={p.title} className="img-mono absolute inset-0 h-full w-full object-cover opacity-20 transition-opacity duration-500 group-hover:opacity-10 group-hover:scale-[1.02]" />
+                <Photo src={p.img} alt={p.title} sizes="(min-width: 768px) 25vw, 100vw" className="absolute inset-0 h-full w-full object-cover opacity-20 transition-opacity duration-500 group-hover:opacity-10" />
                 <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-8">
                   <span className="eyebrow opacity-40">Partner</span>
                   <div>

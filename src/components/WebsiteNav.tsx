@@ -32,7 +32,7 @@ export function WebsiteNav() {
   }, [open]);
 
   return (
-    <nav className="no-print flex-none border-b border-ink/20 bg-paper/80 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+    <nav className="no-print flex-none border-b border-ink/20 bg-paper/95 pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-4 md:px-12">
         <Link
           to="/"
@@ -95,7 +95,7 @@ export function WebsiteNav() {
       {/* Mobile menu panel */}
       <div
         id="mobile-menu"
-        className={`overflow-y-auto border-t bg-paper/95 backdrop-blur-md transition-[max-height,opacity] duration-300 ease-out md:hidden ${
+        className={`overflow-y-auto border-t bg-paper transition-[max-height,opacity] duration-300 ease-out md:hidden ${
           open ? "max-h-[90dvh] border-ink/10 opacity-100" : "max-h-0 border-transparent opacity-0"
         }`}
       >
