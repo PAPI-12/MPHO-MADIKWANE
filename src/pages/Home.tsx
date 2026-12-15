@@ -1,6 +1,76 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Arrow } from "../components/Frame";
+import { ProgrammeDeck, type DeckImage, type DeckVariant } from "../components/ProgrammeDeck";
+
+/* Home · 3rd section — three programme cards, each with a deck of three photos
+   from the Google Drive "Programmes" folder. The photos rotate in step; each
+   card assembles the incoming photo with its own choreography. */
+const PROGRAMME_DECK_INTERVAL = 4600;
+const PROGRAMME_CARDS: {
+  n: string;
+  title: string;
+  variant: DeckVariant;
+  images: DeckImage[];
+}[] = [
+  {
+    n: "01",
+    title: "Youth & Human Development",
+    variant: "cascade",
+    images: [
+      {
+        src: "/images/programmes/pillar-01.jpg",
+        alt: "Young South African graduates embracing at a graduation ceremony",
+      },
+      {
+        src: "/images/programmes/b1-youth.jpg",
+        alt: "Four young South Africans walking together with books outside a community hall",
+      },
+      {
+        src: "/images/programmes/b2-digital.jpg",
+        alt: "Young people learning digital skills at computers with a mentor guiding them",
+      },
+    ],
+  },
+  {
+    n: "02",
+    title: "Skills & Economic Opportunity",
+    variant: "curtain",
+    images: [
+      {
+        src: "/images/programmes/b1-skills.jpg",
+        alt: "A young South African woman welding in a technical workshop",
+      },
+      {
+        src: "/images/programmes/pillar-02.jpg",
+        alt: "A young South African woman wiring an electrical panel in a workshop",
+      },
+      {
+        src: "/images/programmes/pillar-04.jpg",
+        alt: "A supervisor walking through a workshop with two apprentices",
+      },
+    ],
+  },
+  {
+    n: "03",
+    title: "Community Development",
+    variant: "converge",
+    images: [
+      {
+        src: "/images/programmes/pillar-03.jpg",
+        alt: "Neighbours harvesting vegetables at a community garden",
+      },
+      {
+        src: "/images/programmes/b1-partnership.jpg",
+        alt: "A community facilitator addressing residents at a community meeting",
+      },
+      {
+        src: "/images/programmes/b1-youth.jpg",
+        alt: "Four young South Africans walking together with books outside a community hall",
+      },
+    ],
+  },
+];
 
 type TitleChar = { ch: string; className?: string };
 
@@ -142,6 +212,52 @@ export default function Home() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  // Programme decks — one shared index keeps the three cards in step. The
+  // cycle runs only while the section is on screen and the tab is visible
+  // (the first card's three photos are preloaded, and the alternating
+  // 01 → 02 → 03 → 01 pattern means the second and third cards are already
+  // warm when their turn comes). With reduced motion the decks stay still.
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [decksInView, setDecksInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden
+  );
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      setDecksInView(true);
+      return;
+    }
+    const node = programmesSectionRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => setDecksInView(entries[0].isIntersecting),
+      { threshold: 0.12 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const onVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || !decksInView || !pageVisible) return;
+    const timer = window.setInterval(
+      () => setDeckIndex((i) => (i + 1) % 3),
+      PROGRAMME_DECK_INTERVAL
+    );
+    return () => window.clearInterval(timer);
+  }, [reducedMotion, decksInView, pageVisible]);
 
   // WHAT WE ARE (2nd section) — the cinematic sequence must start the moment
   // the viewer REACHES the section, never on page load (no blank waiting, no
@@ -307,26 +423,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-px bg-ink/20 md:grid-cols-3">
-            {[
-              {
-                n: "01",
-                img: "/images/graduates.jpg",
-                title: "Youth & Human Development",
-                alt: "Young South African graduates moving into opportunity",
-              },
-              {
-                n: "02",
-                img: "/images/skills.jpg",
-                title: "Skills & Economic Opportunity",
-                alt: "A young South African woman developing technical skills",
-              },
-              {
-                n: "03",
-                img: "/images/enterprise.jpg",
-                title: "Community Development",
-                alt: "Young entrepreneur working on a laptop inside a shipping container workshop",
-              },
-            ].map((item, index) => (
+            {PROGRAMME_CARDS.map((item, index) => (
               <Link
                 key={item.n}
                 to="/programmes"
@@ -336,10 +433,11 @@ export default function Home() {
                 style={{ transitionDelay: cardsRevealed ? `${index * 450}ms` : "0ms" }}
               >
                 <div className="aspect-[4/5] overflow-hidden bg-ink md:aspect-[4/5] lg:aspect-[3/4]">
-                  <img
-                    src={item.img}
-                    alt={item.alt}
-                    className="img-mono h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  <ProgrammeDeck
+                    images={item.images}
+                    variant={item.variant}
+                    index={deckIndex}
+                    reduced={reducedMotion}
                   />
                 </div>
                 <div className="flex min-h-16 items-start gap-4 bg-paper py-4 pr-4 md:min-h-20">

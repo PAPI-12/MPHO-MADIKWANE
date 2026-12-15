@@ -27,6 +27,19 @@ Production: `npm run build && npm start` (one process serves API + SPA), or
 - Above-the-fold media is `loading="eager"`; hero images of *other* pages are
   warmed on nav hover/focus so navigation paints instantly.
   (`src/lib/media.ts`, `src/components/WebsiteNav.tsx`)
+- **Home 3rd section — "connecting the pieces" programme decks** (images from
+  the Drive `Programmes` folder, shipped in `public/images/programmes/`): each
+  of the three programme cards holds three photos that rotate on one shared
+  cycle. Every photo change is an assembly — nine tiles (3 × 3) of the incoming
+  frame arrive, the seams close, the final corner piece "clicks" home with an
+  ochre outline and a light sweep passes over — and each card has its own
+  choreography: **cascade** (diagonal deal), **curtain** (columns drop like
+  blinds), **converge** (outer pieces fly inward, centre piece snaps in last).
+  Timing is a deterministic plan in `ProgrammeDeck.tsx` (the swap timer can
+  never drift from the CSS), the cycle pauses off-screen and on hidden tabs,
+  all nine images are pre-decoded, and `prefers-reduced-motion` degrades to a
+  quiet crossfade. (`src/components/ProgrammeDeck.tsx`, `src/index.css`,
+  `src/pages/Home.tsx`)
 - No route-level code splitting on purpose: all six pages ship in the single
   bundle — navigation can never wait on a chunk.
 - Service worker: media cache-first, navigation network-first with offline
