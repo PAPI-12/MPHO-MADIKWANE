@@ -194,8 +194,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — cinematic sequence: 2 base > 3rd dramatic reveal > 4th fill > text pop
-          All timing starts when this section is reached (IntersectionObserver), not on page load. */}
+      {/* WHAT WE ARE — split-screen, iris reveal, then a diamond-unfold transition.
+          All motion starts when this section is reached (IntersectionObserver). */}
       <section
         ref={sec2Ref}
         className={`relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh] ${
@@ -208,13 +208,13 @@ export default function Home() {
           <div className="relative overflow-hidden border-r border-paper/20"><img loading="eager" src="/images/community.jpg" alt="Community — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
           <div className="relative overflow-hidden"><img loading="eager" src="/images/research.jpg" alt="Social insight — old" className="img-mono h-full w-full object-cover opacity-100" /></div>
         </div>
-        {/* 3RD IMAGE — dramatic reveal (scale + slide + opacity pulse), starts on arrival */}
+        {/* 3RD IMAGE — an iris opens from the community scene */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="eager" src="/images/sec2-community.jpg" alt="Soweto — 3rd" className="img-mono sec2-img-3 absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" />
+          <img loading="eager" src="/images/sec2-community.jpg" alt="Community members taking part in a discussion" className="img-mono sec2-img-3 absolute inset-0 h-full w-full object-cover opacity-0" />
         </div>
-        {/* 4TH IMAGE — full fill after 3rd */}
+        {/* 4TH IMAGE — a diamond aperture unfolds into the research scene */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
-          <img loading="eager" src="/images/sec2-research.jpg" alt="Field insight — 4th" className="img-mono sec2-img-4 absolute top-[-10] left-0 h-[120%] w-[120%] object-cover opacity-0" />
+          <img loading="eager" src="/images/sec2-research.jpg" alt="Field research and social insight" className="img-mono sec2-img-4 absolute inset-0 h-full w-full object-cover opacity-0" />
         </div>
         <div className="absolute inset-0 bg-ink/20" />
         <div className="absolute inset-y-0 left-1/2 hidden md:block w-px bg-paper/20" />

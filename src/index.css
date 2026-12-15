@@ -221,25 +221,33 @@ body {
 
 @keyframes fadePop{0%{opacity:0;transform:scale(0.96) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes reveal-once{0%{transform:translateX(-100%) scale(1.05);opacity:0}50%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(0) scale(1);opacity:1}}
-@keyframes reveal-drama{
-  0%{transform:translateX(-60%) scale(1.25);opacity:0}
-  25%{transform:translateX(-30%) scale(1.08);opacity:0.5}
-  60%{transform:translateX(0) scale(1);opacity:1}
-  100%{transform:translateX(0) scale(1);opacity:1}
+/* WHAT WE ARE (Home 2nd section) — the collage animates only when reached.
+   First an iris opens onto community, then a diamond unfolds into research.
+   Reduced-motion / no-IO => .sec2-final shows the complete composition. */
+@keyframes community-iris {
+  0% { clip-path: circle(0% at 68% 48%); transform: scale(1.14); opacity: 0; }
+  18% { opacity: 1; }
+  100% { clip-path: circle(150% at 68% 48%); transform: scale(1); opacity: 1; }
 }
-/* WHAT WE ARE (Home 2nd section) — every layer is sequenced from the moment the
-   viewer REACHES the section (.sec2-active, set by IntersectionObserver), never
-   from page load. Before arrival the copy is fully visible on mobile; desktop
-   copy pops ~0.8s after arrival. Reduced-motion / no-IO => .sec2-final = all visible. */
+@keyframes insight-diamond {
+  0% { clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%); transform: scale(1.12) rotate(-2deg); opacity: 0; }
+  24% { opacity: 1; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1) rotate(0); opacity: 1; }
+}
 .copy-reveal { opacity: 1; }
-.sec2-active .sec2-img-3 { animation: reveal-drama 5s ease-out forwards; animation-delay: 0.2s; }
-.sec2-active .sec2-img-4 { animation: reveal-drama 5s ease-out forwards; animation-delay: 1.6s; }
+.sec2-active .sec2-img-3 { animation: community-iris 3.4s cubic-bezier(0.2, 0.75, 0.25, 1) 0.15s both; }
+.sec2-active .sec2-img-4 { animation: insight-diamond 3s cubic-bezier(0.2, 0.75, 0.25, 1) 1.4s both; }
 @media (min-width: 768px) {
-  .sec2-active .copy-reveal { opacity: 0; animation: fadePop 0.5s ease-out 0.8s forwards; }
+  .sec2-active .copy-reveal { opacity: 0; animation: fadePop 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) 1.8s forwards; }
 }
 .sec2-final .sec2-img-3,
-.sec2-final .sec2-img-4 { opacity: 1 !important; animation: none !important; transform: none !important; }
+.sec2-final .sec2-img-4 { opacity: 1 !important; animation: none !important; clip-path: none !important; transform: none !important; }
 .sec2-final .copy-reveal { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sec2-active .sec2-img-3,
+  .sec2-active .sec2-img-4,
+  .sec2-active .copy-reveal { animation: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+}
 
 /* Typing caret for the hero title */
 @keyframes typing-caret {
