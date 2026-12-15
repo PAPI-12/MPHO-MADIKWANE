@@ -1,9 +1,60 @@
+import { useEffect, useRef, useState } from "react";
+
+const MAX_LOOPS = 3;
+
 export default function Programmes() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const loopsFinishedRef = useRef(0);
+  const [isFinished, setIsFinished] = useState(false);
+  const [reducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.play().catch(() => {});
+  }, [reducedMotion]);
+
+  const handleVideoEnded = () => {
+    loopsFinishedRef.current += 1;
+    const video = videoRef.current;
+    if (!video) return;
+    if (loopsFinishedRef.current >= MAX_LOOPS) {
+      setIsFinished(true);
+      return;
+    }
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  };
+
   return (
     <>
-      {/* PROGRAMMES HERO */}
-      <section className="relative min-h-[70vh] border-t border-ink/20">
-        <img src="/images/graduates.jpg" alt="Graduates representing opportunity" className="img-mono absolute inset-0 h-full w-full object-cover" />
+      {/* PROGRAMMES HERO — video plays in the background, loops 3x, then stops on the original image */}
+      <section className="relative min-h-[70vh] overflow-hidden border-t border-ink/20">
+        {/* original image — poster + final resting state */}
+        <img
+          src="/images/home-hero-b.jpg"
+          alt="Mpho Madikwane mentoring a young trainee in a workshop"
+          className="img-mono absolute inset-0 h-full w-full object-cover"
+        />
+        {!reducedMotion && (
+          <video
+            ref={videoRef}
+            src="/images/programs-hero.mp4"
+            muted
+            autoPlay
+            playsInline
+            controls={false}
+            preload="auto"
+            onEnded={handleVideoEnded}
+            aria-hidden="true"
+            className={`img-mono absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+              isFinished ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-ink/70 to-ink/30" />
         <div className="relative z-10 flex min-h-[70vh] flex-col justify-end px-6 pb-16 pt-28 md:px-12 md:pb-20 md:pt-36">
           <div className="mx-auto max-w-[1600px] w-full">
