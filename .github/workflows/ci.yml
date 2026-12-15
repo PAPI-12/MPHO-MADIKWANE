@@ -3,7 +3,7 @@
 # production build → container image (main only) → rolling deploy (main only,
 # when a deploy webhook is configured).
 # ---------------------------------------------------------------------------
-name: CI
+name: "CI"
 
 on:
   push:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build-test:
-    name: Build & test
+    name: "Build & test"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,33 +31,33 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: "Install dependencies"
         run: npm ci
 
-      - name: Audit dependencies (fails on high/critical in production deps)
+      - name: "Audit dependencies (fails on high/critical in production deps)"
         run: npm audit --omit=dev --audit-level=high
 
-      - name: Typecheck (frontend foundations)
+      - name: "Typecheck (frontend foundations)"
         run: npm run typecheck
 
-      - name: Test (backend: auth, rate limits, storage, RLS, API, contact delivery)
+      - name: "Test (backend: auth, rate limits, storage, RLS, API, contact delivery)"
         run: npm test
 
-      - name: Production build
+      - name: "Production build"
         run: npm run build
 
-      - name: Verify performance budgets (bundle, media, cache headers)
+      - name: "Verify performance budgets (bundle, media, cache headers)"
         run: npm run audit:perf
 
-      - name: Upload SPA artifact
+      - name: "Upload SPA artifact"
         uses: actions/upload-artifact@v4
         with:
-          name: dist
+          name: "dist"
           path: dist/
           retention-days: 7
 
   docker:
-    name: Container image
+    name: "Container image"
     needs: build-test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -92,7 +92,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   deploy:
-    name: Rolling deploy
+    name: "Rolling deploy"
     needs: docker
     # Runs only on main when a deploy webhook has been configured as a repo
     # variable — CI stays green until the infrastructure exists.
@@ -101,7 +101,7 @@ jobs:
     timeout-minutes: 10
     environment: production
     steps:
-      - name: Trigger rolling update
+      - name: "Trigger rolling update"
         env:
           DEPLOY_WEBHOOK: ${{ vars.DEPLOY_WEBHOOK }}
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
