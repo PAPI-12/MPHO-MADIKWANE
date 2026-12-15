@@ -41,6 +41,8 @@ export default function About() {
       <section className="relative border-t border-ink/20 min-h-[82vh] w-full overflow-hidden md:min-h-[90vh]">
         {/* original image — poster + final resting state */}
         <img
+          loading="eager"
+          fetchPriority="high"
           src="/images/about-hero.jpg"
           alt="Mpho Madikwane, dressed in a suit, smiling while listening to a woman as they plant a sapling, with workers in blue uniforms behind a Community Building banner"
           className="img-mono absolute inset-0 h-full w-full object-cover object-[center_20%]"
@@ -92,7 +94,7 @@ export default function About() {
         {/* image — full-bleed on mobile, right-half on desktop */}
         <div className="absolute inset-0 lg:left-[46%] lg:right-0 lg:w-auto">
           <img
-            src="/images/about-purpose.jpg"
+            loading="lazy" src="/images/about-purpose.jpg"
             alt="Mpho Madikwane at his desk in an office, reviewing development plans and data on a laptop"
             className="img-mono absolute inset-0 h-full w-full object-cover object-[center_22%] lg:object-[50%_center]"
           />
@@ -117,7 +119,7 @@ export default function About() {
       {/* OPERATING PHILOSOPHY — full-bleed image, translucent rounded tiles in front */}
       <section className="relative overflow-hidden border-t border-ink/20 bg-ink text-paper">
         <img
-          src="/images/home-hero-a.jpg"
+          loading="lazy" src="/images/home-hero-a.jpg"
           alt="Mpho Madikwane facilitating a community skills workshop"
           className="img-mono absolute inset-0 h-full w-full object-cover object-[68%_center]"
         />

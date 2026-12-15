@@ -5,7 +5,7 @@ export default function Partners() {
     <>
       {/* PARTNERS HERO */}
       <section className="relative min-h-[70vh] border-t border-ink/20">
-        <img src="/images/city.jpg" alt="South African urban landscape" className="img-mono absolute inset-0 h-full w-full object-cover" />
+        <img loading="eager" fetchPriority="high" src="/images/city.jpg" alt="South African urban landscape" className="img-mono absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/60" />
         <div className="relative z-10 flex min-h-[70vh] flex-col justify-end px-6 pb-16 pt-28 md:px-12 md:pb-20 md:pt-36">
           <div className="mx-auto max-w-[1600px] w-full">
