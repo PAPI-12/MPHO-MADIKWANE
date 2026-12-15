@@ -194,8 +194,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WHAT WE ARE — six-image contact sheet with staggered shutter reveals.
-          The tiles assemble only when this section is reached. */}
+      {/* WHAT WE ARE — four full-bleed photographs, revealed in a clean horizontal sequence. */}
       <section
         ref={sec2Ref}
         className={`relative min-h-[76vh] overflow-hidden border-t border-ink/20 bg-ink md:min-h-[88vh] ${
@@ -203,26 +202,25 @@ export default function Home() {
         }`}
       >
         <div className="relative h-[46svh] overflow-hidden md:absolute md:inset-0 md:h-full">
-          {/* Six-image contact sheet, revealed tile-by-tile as the section enters view. */}
-          <div className="absolute inset-0 grid grid-cols-3 grid-rows-2 gap-[2px] bg-paper/20 p-[2px] md:gap-1 md:p-1">
-            {[
-              "/images/community.jpg",
-              "/images/research.jpg",
-              "/images/sec2-community.jpg",
-              "/images/gen-community.jpg",
-              "/images/sec2-research.jpg",
-              "/images/gen-social.jpg",
-            ].map((src, index) => (
-              <div
-                key={src}
-                className={`sec2-tile sec2-tile-${index + 1} relative min-h-0 overflow-hidden bg-ink`}
-                style={{ transitionDelay: sec2Phase === "active" ? `${index * 110}ms` : "0ms" }}
-              >
-                <img loading="eager" src={src} alt="" aria-hidden="true" className="sec2-tile-photo img-mono h-full w-full object-cover" />
-              </div>
-            ))}
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-ink/30 to-ink/65" />
+          {/* Each photo owns the full frame; alternating horizontal shutters reveal them in sequence. */}
+          {[
+            "/images/home-section/portrait.jpg",
+            "/images/home-section/school-visit.jpg",
+            "/images/home-section/community-garden.jpg",
+            "/images/home-section/community-table.jpg",
+          ].map((src, index) => (
+            <img
+              key={src}
+              loading="eager"
+              src={src}
+              alt=""
+              aria-hidden="true"
+              className={`sec2-full-image img-mono absolute inset-0 h-full w-full object-cover ${
+                index === 0 ? "sec2-image-base" : `sec2-image-reveal sec2-image-reveal-${index}`
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/15 via-ink/40 to-ink/75" />
         </div>
         {/* COPY — pops dramatically after 4th */}
         <div className="relative z-20 flex min-h-[32svh] items-center justify-center px-6 py-12 text-center md:min-h-[88vh] md:px-12 md:py-20">
