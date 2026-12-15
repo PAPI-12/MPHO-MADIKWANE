@@ -8,7 +8,9 @@ const BASE_DIRECTIVES = [
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "form-action 'self'",
+  // The Contact page's "Send via web form" fallback posts to the email relay
+  // in a new tab; without this the browser blocks the navigation.
+  "form-action 'self' https://formsubmit.co",
   "img-src 'self' data: blob:",
   "media-src 'self'",
   "font-src 'self' data: https://fonts.gstatic.com",

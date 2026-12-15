@@ -185,6 +185,8 @@ Hero (`hero.jpg`) "Let's build something together." → ink contact block (Johan
 - [ ] Mobile hamburger menu for `WebsiteNav` (links currently hidden below `md`).
 - [ ] `Insights` page (from strategy nav) not built.
 - [x] Contact form wired end-to-end (`src/lib/contact.ts`): API + email relay (FormSubmit) in parallel, live `mailto:` draft fallback. Real phone number added (+27 64 046 3912).
+- [x] Contact delivery hardened: relay reply parsed regardless of `Content-Type` (FormSubmit answers JSON labelled `text/html`), string `"false"` refusal never treated as success, activation reply shown as "Almost there", and when both channels are blocked the page offers **Open email draft / Copy message / Send via web form** with fields preserved (`server/tests/contactDelivery.test.js`).
+- [ ] Contact inbox activation: FormSubmit needs a one-time **Activate Form** click on the first email it sends to MPHOMADIKWANESDMZ@GMAIL.COM (check Spam/Promotions). Until then submissions are queued and the page says "Almost there".
 - [ ] More founder imagery once reference-conditioned generation or real photos are available.
 - [ ] Strategy document is no longer routed — consider adding it at `/strategy` (see §9).
 - [ ] BrowserRouter on a single-file static host: deep links may 404 on refresh; switch to `HashRouter` if needed.
