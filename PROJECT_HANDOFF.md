@@ -2,6 +2,11 @@
 
 Use this document to continue the project in a new chat. It records the brand, design system, file structure, all decisions made so far, known limitations, and the exact state of the code.
 
+> **Full tech stack:** the production stack (API, storage, auth, rate limits,
+> caching, LB, CI/CD, observability…) is documented in **`STACK.md`** — layer
+> by layer, with the exact files. Backend lives in `server/`, deploy in
+> `deploy/` + `Dockerfile` + `.github/workflows/ci.yml`.
+
 ---
 
 ## 1. What has been built
