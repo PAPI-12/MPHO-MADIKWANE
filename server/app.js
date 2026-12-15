@@ -21,9 +21,8 @@ import authRouter from "./routes/auth.js";
 import adminRouter from "./routes/admin.js";
 import clientErrorsRouter from "./routes/clientErrors.js";
 
-export function createApp() {
-  const app = express();
-
+/** Shared middleware every request passes through (API and static alike). */
+function sharedMiddleware(app) {
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
 
@@ -38,14 +37,40 @@ export function createApp() {
     res.setHeader("Cache-Control", "no-store");
     next();
   });
+}
 
+/** The /api routes + limiter + JSON 404 + error handler (paths without /api). */
+function apiRoutes() {
+  const router = express.Router();
   const apiLimiter = createRateLimiter({ name: "api", ...config.rateLimits.api });
 
+  router.use(apiLimiter, healthRouter, contactRouter, authRouter);
+  router.use(clientErrorsRouter);
+  router.use(adminRouter);
+  router.use(apiNotFound); // unknown /api/* → JSON 404
+  router.use(errorHandler);
+  return router;
+}
+
+/**
+ * The /api surface as a standalone express app (no static SPA). Mounted at
+ * `/api` by `createApp()`, and also mounted in-process by the Vite dev/preview
+ * servers (vite.config.ts) so "Send message" works with a single command.
+ */
+export function createApiApp() {
+  const api = express();
+  sharedMiddleware(api);
+  api.use(apiRoutes());
+  return api;
+}
+
+export function createApp() {
+  const app = express();
+
+  sharedMiddleware(app);
+
   // ---- API surface -------------------------------------------------------
-  app.use("/api", apiLimiter, healthRouter, contactRouter, authRouter);
-  app.use("/api", clientErrorsRouter);
-  app.use("/api", adminRouter);
-  app.use("/api", apiNotFound); // unknown /api/* → JSON 404 (before SPA fallback)
+  app.use("/api", apiRoutes());
 
   // ---- Static SPA (production: Express is the only server) ---------------
   const distDir = path.join(config.root, "dist");

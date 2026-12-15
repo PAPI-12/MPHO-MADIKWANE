@@ -184,7 +184,7 @@ Hero (`hero.jpg`) "Let's build something together." → ink contact block (Johan
 - [ ] Upload the real logo file and replace the SVG reconstruction in `Logo.tsx`.
 - [ ] Mobile hamburger menu for `WebsiteNav` (links currently hidden below `md`).
 - [ ] `Insights` page (from strategy nav) not built.
-- [ ] Contact form (currently mailto only); real phone number.
+- [x] Contact form wired end-to-end (`src/lib/contact.ts`): API + email relay (FormSubmit) in parallel, live `mailto:` draft fallback. Real phone number added (+27 64 046 3912).
 - [ ] More founder imagery once reference-conditioned generation or real photos are available.
 - [ ] Strategy document is no longer routed — consider adding it at `/strategy` (see §9).
 - [ ] BrowserRouter on a single-file static host: deep links may 404 on refresh; switch to `HashRouter` if needed.
